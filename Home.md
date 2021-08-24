@@ -20,7 +20,11 @@ Coming soon!
 ### 手動でのインストール
 #### 本体
 #### 付録
+##### TemsorRTのインストール
 ### ネットーワークインストーラでのインストール
+## アップデート方法
+### 手動でのアップデート
+### ネットーワークインストーラでのアップデート
 
 # 使い方１：モーションキャプチャするための準備編
 ## カメラの用意
@@ -30,6 +34,7 @@ Coming soon!
 ### どんなカメラ配置がいいの？
 #### 垂直方向：胸～目線の高さ
 #### 水平方向：正面左右45° + α
+#### カメラ台数と精度、負荷
 ## カメラ校正
 ### カメラ校正とは？
 #### 内部パラメータ：カメラ自体の情報
@@ -37,6 +42,8 @@ Coming soon!
 ### ARマーカの準備
 #### 印刷はできるだけ大きく
 #### 印刷されたサイズを測る
+### カメラの接続
+#### カメラ制御ライブラリによる挙動の違い
 ### 内部パラメータのカメラ校正手順
 ### 外部パラメータのカメラ校正手順
 #### 各方法の違いとおすすめの運用
@@ -85,9 +92,24 @@ Coming soon!
 ### 顔のモーフターゲット名の設定
 ## キャラクターの追随
 ## 言語
+## 設定のリセット
 
 # FAQ
+## カメラが認識されません
+## 同機種のカメラ複数が認識されません
+## 仮想カメラが認識されません
+## モノクロのカメラは使えますか
+## ARマーカが認識されません
+## 外部パラメータのカメラ校正がうまくいきません
+## カメラ校正をしてもモーションキャプチャができません
+## 複数人のキャプチャに対応していますか？
+## VMTが動きません
+## VMTの動きがおかしいです
+## Serial numberの入力欄がありません
 
+# 既知のバグ
+## TensorRT not working on RTX30xx series
+## 
 
 ## MocapForAllと他のツールとの違い
 ### VIVE tracker
@@ -100,3 +122,31 @@ Coming soon!
 - PC
 - ウェブカメラ２台（スマホ等をウェブカメラ化するアプリを使ってもOK）
 - 2m x 2mくらいの空間
+
+(I'm using Xiaomi Redmi Note 9S and Huawei MediaPad T2 8.0 Pro)
+
+カメラ画像から人のいる領域を切り出して例えば256x256ピクセルに縮小してAIへの入力とするという処理を、DirectShowの場合はCPUで、UE4 Media Playerの場合はGPUで行っています。
+この処理はふつうCPUの方が遅いため、DirectShowでは高解像度で動きがモタつきます。
+AIへの入力後は共通の処理になるため、UE4 Media Player と Direct show を混在させても問題はありません。
+
+https://discord.com/channels/846966449737433169/849531200384925736/865032161027686411
+
+FOV is important. Some people use 120 degree FOV cameras, and it seems they work very well. (However, fisheye lenses are not recommended as distortion can affect accuracy.)
+If you need hand tracking, resolution is important (In our experiments there was a noticeable difference between 640x480 and 1280x960). Otherwise, resolution is less important.
+Unfortunately, I only own a 30 fps camera, so I'm not sure how important fps is. However, running MocapForAll at 60fps is so difficult, I think 30fps cameras will suffice.
+
+魚眼レンズ×
+Since we use a simple pinhole model to calculate the positions of human body, lens distortion in fisheye lenses may affect the tracking result.
+So I do not recommend to use fisheye lens. Though, some people use cameras with 120 degree FOV, and it seems they works well.
+
+One of the possible reasons is your camera image is rotated. At the beginning, the AI only can find person standing straight.
+Also, check that at least 2 of your cameras can see your whole body.
+
+it does not work below 4 fps
+
+You should start with 2 cameras. If you find occlusion causes tracking problem, consider adding more.
+
+No, it must be RGB camera.
+
+
+Upper bodyとLower bodyで分けているのは、2次元のキャラクターは一般に生身の人間より足が長いので、上半身と下半身で分けてスケールを設定しないとどうやっても合わないからです…。（なので、Upper bodyとLower bodyの比は適用したいキャラクターに依存します）
