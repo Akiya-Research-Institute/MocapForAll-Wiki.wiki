@@ -1,5 +1,5 @@
 Coming soon!
-
+![aaa](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3.ico)
 #目次
 - MocapForAllって何？
   - 万人のためのモーションキャプチャシステム
