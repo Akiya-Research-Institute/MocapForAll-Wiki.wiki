@@ -205,7 +205,7 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 【画像】  
 
 3. Diamondクラスターを使うやり方  
-[このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/DiamondMarkers.zip)にある"Advanced\diamondMarker0.png"およびそれ以降を使います。1.ChArUcoボードと同様に、A2以上のサイズで印刷してください。  
+[このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/DiamondMarkers.zip)にある"diamondMarker0.png"およびそれ以降を使います。「1.ChArUcoボードを使うやり方」と同様に、A2以上のサイズで印刷してください。  
 
 4. 人の動きを使うやり方  
 特に準備するものはありません。
@@ -214,15 +214,14 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 外部パラメータの取得で使う画像については、実際に印刷されたマーカのサイズを測る必要があります。これがキャプチャされたモーションのスケールの基準になります。  
 先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、計測する箇所が異なります。  
 
-- 1. ChArUcoボードを使うやり方
-【画像】  
+1. ChArUcoボードを使うやり方  
+![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ChArUco_board_(default).png) 
 
+2. ArUcoクラスターを使うやり方  
+![Which_side_to_measure_-_ArUco_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ArUco_marker.png)
 
-- 2. ArUcoクラスターを使うやり方
-【画像】  
-
-- 3. Diamondクラスターを使うやり方
-【画像】  
+3. Diamondクラスターを使うやり方  
+![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)
 
 - 4. 人の動きを使うやり方
 あなたの身長を測ってください。
