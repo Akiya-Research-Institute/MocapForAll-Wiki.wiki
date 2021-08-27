@@ -223,10 +223,12 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 3. Diamondクラスターを使うやり方  
 ![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)
 
-- 4. 人の動きを使うやり方
+4. 人の動きを使うやり方  
 あなたの身長を測ってください。
 
 ### カメラの接続
+
+
 #### カメラ制御ライブラリによる挙動の違い
 ### 内部パラメータのカメラ校正手順
 ### 外部パラメータのカメラ校正手順
