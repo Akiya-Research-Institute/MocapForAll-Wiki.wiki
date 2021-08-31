@@ -1,183 +1,77 @@
-Coming soon!
-
-# 目次
-- MocapForAllって何？
-  - 万人のためのモーションキャプチャシステム
-    - 特別な装置不要
-    - ミドルクラスのPCでリアルタイム
-    - 安い（9999円）
-  - MocapForAllでできること
-    - リアルタイムかつ正確なモーションキャプチャ
-    - VMTによるSteamVR連携
-    - VMCプロトコルによるアプリ連携
-    - UE4, UE5, Unityへのデータ連携
-    - BVH形式での書き出し
-
-- MocapForAllのインストール方法
-  - ダウンロード方法
-    - 無料試用版
-    - 有料版
-  - インストール方法
-    - 手動でのインストール
-      - 本体
-      - 付録
-        - TemsorRTのインストール
-    - ネットーワークインストーラでのインストール
-  - アップデート方法
-    - 手動でのアップデート
-    - ネットーワークインストーラでのアップデート
-
-- 使い方１：モーションキャプチャするための準備編
-  - カメラの用意
-    - どんなカメラがいいの？
-      - ウェブカメラ or スマホ
-      - 視野角、フレームレート、画像サイズ
-    - どんなカメラ配置がいいの？
-      - 垂直方向：胸～目線の高さ
-      - 水平方向：正面左右45° + α
-      - カメラ台数と精度、負荷
-  - カメラ校正
-    - カメラ校正とは？
-      - 内部パラメータ：カメラ自体の情報
-      - 外部パラメータ：カメラの位置情報
-    - ARマーカの準備
-      - 印刷はできるだけ大きく
-      - 印刷されたサイズを測る
-    - カメラの接続
-      - カメラ制御ライブラリによる挙動の違い
-    - 内部パラメータのカメラ校正手順
-    - 外部パラメータのカメラ校正手順
-      - 各方法の違いとおすすめの運用
-      - 方法１：ChArUcoボードを使う方法（標準）
-      - 方法２：ArUcoクラスターを使う方法
-      - 方法３：Diamondクラスターを使う方法
-      - 方法４：体の動きを使う方法
-    - カメラ校正結果の保存と読み込み
-  - アプリ上での調整
-    - 視点の移動
-    - スケールの調整
-      - 下半身のスケールの効果
-      - 上半身のスケールの効果
-    - 動きの加工の調整
-      - 足の強制接地のオンオフ
-      - スムージングの調整
-    - 負荷対策
-      - 考慮すべき前提条件：インプットとアウトプットのフレームレート
-      - CPUよりGPU
-      - 速度優先モード
-      - 描画対象を減らす
-      - 内部解像度を下げる
-
-- 使い方２：キャプチャしたモーションの利用編
-  - VMTによるSteamVR連携
-    - Virtual Motion Trackerのインストール、設定
-    - MocapForAllのVMT送信設定
-    - SteamVRとMocapForAllの座標合わせ
-      - HMDへの追随設定をオフにする場合
-    - Oculus Quest 2利用時の注意点
-  - VMCプロトコルによるアプリ連携
-    - モーションデータの送信
-      - VRMモデル読み込み
-      - 動作確認済みアプリ
-    - 表情モーフデータの受信・送信
-  - BVH形式での書き出し
-    - ボーン構造はVRoid準拠
-    - スケールはメートル法
-  - UE4, UE5, Unityへのデータ連携具体例
-    - VMTプロトコルでの直接連携プラグイン
-    - VMC4UE、EVMC4Uによる連携
-
-- 使い方３：その他の設定編
-  - 手と顔のキャプチャ
-    - キャプチャ時のトリミングのサイズ
-    - 顔のモーフターゲット名の設定
-  - キャラクターの追随
-  - 言語
-  - 設定のリセット
-
-- FAQ
-  - カメラが認識されません
-  - 同機種のカメラ複数が認識されません
-  - 仮想カメラが認識されません
-  - モノクロのカメラは使えますか
-  - ARマーカが認識されません
-  - 外部パラメータのカメラ校正がうまくいきません
-  - カメラ校正をしてもモーションキャプチャができません
-  - 複数人のキャプチャに対応していますか？
-  - VMTが動きません
-  - VMTの動きがおかしいです
-  - Serial numberの入力欄がありません
-
-- 既知のバグ
-  - TensorRT not working on RTX30xx series
-
 
 # MocapForAllって何？
-# 仕掛中～  
 ## 万人のためのモーションキャプチャシステム
 ### 特別な装置不要
 ソフトウェアがインストールされたPCと、2台以上のウェブカメラがあれば、モーションキャプチャを利用することが出来ます。ウェブカメラはウェブ会議で使用するような一般的なものを使用できます。またスマートフォン、タブレットなどをアプリケーションを用いて、Wi-Fi接続の上ウェブカメラ化することで利用ことも出来ます。
 ### ミドルクラスのPCでリアルタイム
-必要なPCスペックは、ミドルクラスで十分動作可能です。例えばSurface Pro 7 で 17fps前後、GTX1080Ti なら 30～60fpsで動作します。
+ミドルクラスのPCでリアルタイムに動作します。例えば、専用のGPUを持たない Surface Pro 7 で 17fps前後、GTX1080Ti なら 30～60fpsで動作させることができます。
 ### 安い（9999円）
-予算が限られている環境でも、全身のモーションキャプチャが可能になります。インディーズ（アマチュア）での製作活動、教育目的や社内での利用などに選択肢として加えることが出来ます。	
+予算が限られている環境でも、全身のモーションキャプチャが可能になります。インディーズでの製作活動、教育目的や社内での利用などに選択肢として加えることができます。	
 ## MocapForAllでできること
 ### リアルタイムかつ正確なモーションキャプチャ
-キャプチャ結果を公開仕様で、ネットワーク上にリアルタイムで出力することが出来ます。また身体にマーカーの装着は必要ないにもかかわらず、従来の光学式に近い正確なモーションキャプチャが可能です。
+キャプチャ結果を公開仕様で、ネットワーク上にリアルタイムで出力することができます。複数カメラの情報を組み合わせることにより、奥行方向についても正確なキャプチャが可能です。
 ### VMTによるSteamVR連携
 Virtual Motion Trackerを介すことで、SteamVRでVRゲームを遊んだり、VRソフトウェアを製作したりすることが出来ます。
 ### VMCプロトコルによるアプリ連携
 VMCプロトコルを介して、様々なアプリケーションと連携しその機能を利用することが出来ます。
 ### UE4, UE5, Unityへのデータ連携
-OSC（VMCプロトコルやVMTプロトコル等）　UE4, UE5, Unityのゲームエンジンへキャプチャ結果のデータを送信し、ゲーム開発に利用することが出来ます。
+UE4, UE5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することが出来ます。
 ### BVH形式での書き出し
 BVH形式ファイルでのキャプチャ結果データのエクスポートが可能です。
 # MocapForAllのインストール方法
 ## ダウンロード方法
 ### 無料試用版
-無料体験版を用意しており、下記URLよりダウンロード可能です。  
-こちらで有料版購入前に、有用性をご確認いただけます。また有料版の購入には、無料体験版の試用が条件となります。購入をご検討の方は、まずはこちらをダウンロードください。  
-無料体験版配布には、BOOTHを利用しております。BOOTHの利用には、pixivのアカウントが必要となります。予めご了承ください。  
+BOOTHにて無料体験版配布しています。  
 https://akiya-souken.booth.pm/items/3026474
+
+こちらで有料版購入前に、有用性をご確認いただけます。また有料版の購入には、無料体験版の試用が条件となります。購入をご検討の方は、まずはこちらをダウンロードください。  
+
 ### 有料版
 購入前に、無料体験版でソフトウェアがお客様の環境で問題なく動作することを必ずご確認ください。  
 購入前に下記URLへお進みいただき、利用規約を必ずご確認ください。  
 同意いただける場合は、購入用パスワードが入手でき、BOOTHの購入ページへお進みいただけます。  
 https://vrlab.akiya-souken.co.jp/product#buy
+
+BOOTHでの購入には、pixivアカウントが必須です。ご了承ください。
+
 ## インストール方法
 ### 手動でのインストール
 #### 本体
-1.「MocapForAll_Full_v1.8.zip」をダウンロードして展開（解凍）します。  
-2.（省略可）Appendixに付属の機能が不要な場合はこの手順はスキップしてください。  
-「AppendixN_xxxxx_yyyyy.zip」をダウンロードして展開します。  
-「MocapForAll_Full_v1.9.1\MocapForAll」を「AppendixN_xxxxx_yyyyy\MocapForAll」で上書きします。  
-3.「MocapForAll_Full_v1.9.1」フォルダでMocapForAll.exeを実行します。  
-4.「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
-#### 付録
+1. 「MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
+2. 「MocapForAll_Full_vN.N.N」フォルダでMocapForAll.exeを実行します。  
+3. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
+
+#### 付録（省略可）
+
+Appendixに付属の機能が不要な場合はこの手順はスキップしてください。  
+
+1. 「AppendixN_xxxxx_yyyyy.zip」をダウンロードして展開します。 
+2. 「MocapForAll_Full_vN.N.N\MocapForAll」を「AppendixN_xxxxx_yyyyy\MocapForAll」で上書きします。  
+
 ##### TensorRTのインストール
-このセクションは、1ms/フレームでもパフォーマンスを向上させたい熟練した方のみを対象としています。  
+このセクションは、1ms/フレームでもパフォーマンスを向上させたいガチ勢のみを対象としています。  
 （例えば開発環境のGTX1080Tiだと、TensorRTはDirectMLに比べてPrecisionモードで 約1ms/フレーム/カメラ だけ優れた性能を発揮します）  
 CUDA、cuDNN、TensorRTをサポートするNvidia製のGPUが必要です。  
 RTX30**シリーズはサポートされていません。  
 
 1. 「CUDA11.0.3」を「[こちら（外部リンク）](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)」からインストールします。  
-インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
-  ![CUDA](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/CUDA.png)  
+  インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
+    ![CUDA](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png)  
 2. 「cuDNN v8.0.2 (July 24th, 2020), for CUDA 11.0」を「[こちら（外部リンク）](https://developer.nvidia.com/rdp/cudnn-archive)」からダウンロードして展開（解凍）します。　 
-  ![cuDNN](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/cuDNN.png)  
+    ![cuDNN](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/cuDNN.png)  
 3. 展開されてできた、  
 * cudnn-11.0-windows-x64-v8.0.2.39\cuda\bin
 * cudnn-11.0-windows-x64-v8.0.2.39\cuda\include
 * cudnn-11.0-windows-x64-v8.0.2.39\cuda\lib  
-の3つのフォルダをコピーもしくはカットして、「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」へペーストし下記同名フォルダを上書きします。  
+の3つのフォルダをコピーして、「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」へ貼り付け下記同名フォルダを上書きします。  
 * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\bin
 * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\include
 * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\lib  
 4. システム環境変数に、変数名「CUDNN_PATH」を新規で追加し、その際に変数値を「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」に設定します。  
 ※システム環境変数は、「スタートメニュー→設定→システム→詳細情報→関連設定：システムの詳細設定→環境変数」で、新規追加が可能です。  
 5. 「TensorRT7.1.3.4」を「[こちら（外部リンク）](https://developer.nvidia.com/nvidia-tensorrt-7x-download)」からダウンロードして展開（解凍）します。  
-※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
-  ![TensorRT](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/TensorRT.png)  
+  ※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
+    ![TensorRT](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png)  
 6. 上記Zipを展開したフォルダの中のlibフォルダを環境変数「Path」に編集で変数値を新規で追加します。  
 （変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
 7. システム環境変数に、変数名「ORT_TENSORRT_ENGINE_CACHE_ENABLE」を新規で追加し、その際に変数値を「1」に設定します。  
@@ -187,49 +81,57 @@ RTX30**シリーズはサポートされていません。
 （環境変数「Path」は「Path.png」のようになります。）  
 MocapForAll内の設定で、DNNの実行環境を「GPU_TensorRT」  
 ### ネットーワークインストーラでのインストール
-1.「Network_Installer_-_MocapForAll_Full_v1.9.1.zip」をダウンロードして展開（解凍）します。  
-2.「Network_Installer_-_MocapForAll_Full_v1.9.1.exe」を実行します。  
+1. 「Network_Installer_-_MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
+2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。  
 3. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。  
-4.「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
-# ～仕掛中  
+4. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
+
 ## アップデート方法
 ### 手動でのアップデート
 ### ネットーワークインストーラでのアップデート
 
-# 使い方１：モーションキャプチャするための準備編
-## カメラの用意
-PCに接続可能なWebカメラ等を最低2台ご用意ください。 
 
-### どんなカメラがいいの？
-MocapForAllがインストールされたPCに接続可能なWEBカメラやスマートフォンをご用意ください。接続方法は有線・無線を問いません。  
+
+# 使い方１：モーションキャプチャするための準備編
+
+## カメラの用意
+MocapForAllがインストールされたPCに接続可能なWEBカメラやスマートフォンをご用意ください。  
 スマートフォンを使用する場合は[DroidCam](https://www.dev47apps.com/)や[Iriun](https://iriun.com/)など、スマートフォンをPCのWebカメラとして利用できるアプリをご利用ください。  
 
+### どんなカメラがいいの？
 #### ウェブカメラ or スマホ
 ウェブカメラとスマートフォンどちらがより精度が高い等のデータはございませんので、お手元にある機材を実際に接続してご確認をお願いいたします。  
-またスマートフォンなどのバッテリー駆動の機材を使用する際は、バッテリー切れにご注意ください。
+またスマートフォンなどのバッテリー駆動の機材を使用する際は、バッテリー切れにご注意ください。  
+なお、MocapForAllの公式からの動画は、有線のカメラを使用していると明記しているもの以外は、すべてスマホとタブレットを無線で接続して動作させています。
+
+#### 有線 or 無線
+MocapForAllのキャプチャ結果は、現実の人の動きに対して遅延します。その遅延の大部分は、カメラ画像がPCに転送されるのにかかる時間です。
+有線カメラの方が無線カメラより遅延が小さいことが多いです。また、スマートフォンをWebカメラ化するアプリや仮想カメラを使用すると、遅延が大きくなりがちなことに注意してください。
+VR機器と組み合わせて使用する場合、遅延ができるだけ小さくなるように構成するのがおすすめです。
 
 #### 視野角、フレームレート、画像サイズ
 それぞれ推奨値は設けておりませんが、参考までに以下をご確認ください。  
-* **視野角**は広い方がアクティングエリアを広く確保できます。しかし魚眼レンズを使用される場合は画像の歪み等により正しくキャプチャーできない可能性がございますので推奨いたしません。  
-* **フレームレート**が低い場合、その値がキャプチャ結果のフレームレートのボトルネックとなり得ます。ご自身が必要とされるキャプチャ結果のフレームレートの値以上のカメラをご用意いただくことを推奨いたします。  
-* **画像サイズ**は高いほど精度の向上が予想されますが、定量的なデータはございません。我々は通常HD程度の画像サイズのカメラを使用してテストを行っております。
+- **視野角**は広い方がモーションキャプチャできる空間を広く確保できます。しかし、MocapForAllではシンプルなピンホールカメラモデルで三次元位置を計算しているため、魚眼レンズのように画像に歪みが生じると動きを正しくキャプチャできません。歪みが少なく、視野角の大きいカメラが最も適しているといえます。参考までに、例えば視野角120°のウェブカメラで適切に動作しているという報告がいくつか上がっています。   
+- **フレームレート**が低い場合、その値がキャプチャ結果のフレームレートのボトルネックとなり得ます。使用するPCの性能を勘案した上で、ご自身が目標とされるキャプチャ結果のフレームレート以上のカメラをご用意ください。なお、MocapForAll自体の処理能力は、例えばGTX1080Tiを使う場合、MocapForAll単独で動作させて60fps、VRと同時に使用して20fps程度が目安です。   
+- **画像サイズ**は、体の動きのキャプチャの精度にはあまり寄与しません。640x480ピクセル程度で十分です。というのも、内部の処理で、人のいる領域の画像を切り抜いたあと256x256ピクセル等に縮小してAIへのインプットとしているからです。ただし、手や顔のキャプチャも行う場合は、同様の処理を手や顔という小さな領域に対して行うため、画像サイズ（と解像度）が大きい方が精度が向上します。私たちは通常HD程度の画像サイズのカメラを使用しています。
 
 ### どんなカメラ配置がいいの？
-最低2台のカメラに同時に全身が映る位置への設置をお願いいたします。  
+下記を踏まえた上で、最低2台のカメラに同時に全身が映る位置へカメラを設置する必要があります。  
 
 #### 垂直方向：胸～目線の高さ
 カメラを設置する高さはキャプチャ対象の胸～目線の高さを推奨しています。  
-極端に見上げる・見下げる設置となる場合キャプチャの精度が下がる可能性がございます。   
+極端に見上げる・見下げる設置となる場合キャプチャの精度が下がる傾向があります。   
 
 #### 水平方向：正面左右45° + α
-カメラの水平方向の位置はキャプチャ対象正面からそれぞれ45°程度の角度をつけて設置することを推奨しています。  
-キャプチャ対象と2つのカメラが一直線上に位置してしまうと奥行方向の情報が取得できないため、精度が下がる可能性がございます。  
+カメラの水平方向の位置は、キャプチャ対象正面からそれぞれ45°程度の角度をつけての設置が推奨です。  
+キャプチャ対象と2つのカメラが一直線上に位置してしまうと奥行方向の情報が不足し精度が下がる傾向があります。  
 参考として我々が設置しているカメラの位置をご紹介します。  
   ![カメラの設置位置](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/camera_placing.png?raw=true)  
 
 #### カメラ台数と精度、負荷
-カメラの台数を増やすことでキャプチャ対象の死角が減るため、精度の向上が期待されます。しかしこれについての定量的なデータはございません。  
-一方でカメラ台数を増やすことでPCへの負荷も上昇しますので、お使いのPCのスペックによってはキャプチャ結果のフレームレートの低下等の可能性がございます。  
+カメラの台数を増やすことでキャプチャ対象の死角が減るため、精度（というより正確度）の向上が期待できます。しかしこれについての定量的なデータはございません。  
+一方でカメラ台数にほぼ比例してPCへの負荷も上昇しますので、お使いのPCのスペックによってはキャプチャ結果のフレームレートが低下します。  
+まずはカメラ2台での運用から始め、死角によって問題が生じることがわかった場合はカメラの追加を検討することをおすすめします。
 [椅子に座る人のキャプチャ-カメラ2台でのキャプチャ結果](https://twitter.com/i/status/1397023364623998977)  
 [椅子に座る人のキャプチャ-カメラ4台でのキャプチャ結果](https://twitter.com/i/status/1397121208257110019)  
 
@@ -243,7 +145,7 @@ MocapForAllでは、下記の二つの情報を取得します。
 - 外部パラメータ（カメラの実世界での位置）
 
 #### 内部パラメータとは
-カメラのレンズの焦点距離 *f* および光軸の中心 *Cx, Cy* といった、**カメラそれ自体の特徴**を表す情報です。  
+カメラのレンズの焦点距離 *f* および光軸の位置 *Cx, Cy* といった、**カメラそれ自体の特徴**を表す情報です。  
 これはカメラ（とレンズ)に固有のもので、基本的に変化しません。そのため、**一度正しく取得すればそれ以降は再取得は不要**になります。  
 数学的には、「カメラ画像中の座標」と「カメラ座標系での座標」の関係を記述する行列で表されます。アプリ画面上に表示されているのはこの値です。  
 ![Camera-Calibration-Intrinsic-Equation](Camera-Calibration-Intrinsic-Equation.png)  
@@ -252,10 +154,10 @@ MocapForAllでは、下記の二つの情報を取得します。
 
 ##### オートフォーカスについての注意
 オートフォーカスが入っているカメラは、フォーカスが変化すると焦点距離が変わってしまうため、内部パラメータも変わってしまうことに注意してください。  
-経験的には、一般的な携帯電話のレベルのオートフォーカスではいちいち再取得しなくても問題になることはほとんどないですが、もし高い精度が出ない場合はカメラのオートフォーカスを疑う必要があるかもしれません。  
+経験的には、一般的な携帯電話のレベルのオートフォーカスではいちいち内部パラメータの再取得をせずとも問題になることはないですが、もし高い精度が出ない場合はカメラのオートフォーカスを疑う必要があるかもしれません。  
 
 #### 外部パラメータとは
-カメラが現実世界のどこにあって *T* どういう向きを向いているか *R* という、**カメラの実世界での位置**を表す情報です。  
+カメラが現実世界のどこにあってどういう向きを向いているかという、**カメラの実世界での位置**を表す情報です。  
 原理的には、カメラを部屋の中で完全に固定してしまえば変化しないものとして扱うことができますが、カメラを固定したつもりでも**時間の経過とともに少しずつずれてしまったりするので、基本的には使用開始時に毎回再取得**することをお勧めします。  
 数学的には、「カメラ座標系での座標」と「世界座標系での座標」の関係を記述する行列で表されます。アプリ画面上に表示されているのはこの値です。
 
@@ -281,8 +183,8 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 
 #### 内部パラメータの取得で使う画像の印刷
 [この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png)を使います。  
-まだカメラを固定していない場合は、印刷は不要です。この画像をPCのディスプレイに表示して使います。  
-すでにカメラを固定済みの場合は、これをA4程度の大きさで印刷してください。大きさは厳密である必要はありません。ダンボールなどに貼り付けて平面の状態を保てるようにしておいてください。  
+まだカメラを部屋の中で固定していない場合は、印刷は不要です。この画像をPCのディスプレイに表示して使います。  
+すでにカメラを固定済みの場合は、上記の画像をA4程度の大きさで印刷してください。大きさは厳密である必要はありません。ダンボールなどに貼り付けて平面の状態を保てるようにしておいてください。  
 ![Camera-Calibration-Intrinsic-Marker](Camera-Calibration-Intrinsic-Marker.jpg)  
 
 #### 外部パラメータの取得で使う画像の印刷
@@ -305,30 +207,30 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 
 
 ### カメラ校正の準備2：マーカのサイズの計測
-外部パラメータの取得で使う画像については、実際に印刷されたマーカのサイズを測る必要があります。これがキャプチャされたモーションのスケールの基準になります。  
+外部パラメータの取得で使う画像については、実際に印刷された画像のサイズを測る必要があります。これがキャプチャされた動きのスケールの基準になります。  
 先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、下記の通り計測する箇所が異なります。  
 
 1. ChArUcoボードを使うやり方  
 ![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ChArUco_board_(default).png)   
-上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > ChArUco board [m]」に入力します。単位はメートルです。  
+上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **ChArUco board** [m]」に入力します。単位はメートルです。  
 ![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Settings-Calibration.png)   
 
 2. ArUcoクラスターを使うやり方  
 ![Which_side_to_measure_-_ArUco_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ArUco_marker.png)  
-上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > ArUco marker [m]」に入力します。単位はメートルです。
+上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **ArUco marker** [m]」に入力します。単位はメートルです。
 
 3. Diamondクラスターを使うやり方  
 ![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)  
-上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Diamond marker [m]」に入力します。単位はメートルです。
+上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **Diamond marker** [m]」に入力します。単位はメートルです。
 
 4. 人の動きを使うやり方  
-自身の身長を測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Human hight [m]」に入力します。単位はメートルです。
+自身の身長を測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **Human hight** [m]」に入力します。単位はメートルです。
 
 
 ### カメラの接続
 少なくとも2台のカメラをPCに接続します。  
 MocapForAllのウィンドウ上部の「Add camera」ボタンを使用するカメラの数だけクリックします。  
-「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。 
+「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。   
  ![Camera-Add](Camera-Add.gif)
 
 「Image size」横のボックスにサイズを入力し「Apply」をクリックすると、カメラの画像サイズを変更できます。（カメラが指定された画像サイズをサポートしている必要があります。）
@@ -336,11 +238,11 @@ MocapForAllのウィンドウ上部の「Add camera」ボタンを使用する�
 
 画像の左右反転ができます。一部のカメラはデフォルトで画像が鏡像になっていることに注意してください。画像が鏡像になっているとARマーカが読み込めません。
 
-画像の回転ができます。キャプチャ開始時点は人が真っすぐ立っている画像でなければ認識できないので、カメラの設置状況に合わせて画像を回転してください。
+画像の回転ができます。キャプチャ開始時点は人が真っすぐ立っている画像でなければ認識できないので、カメラの設置状況に合わせて画像を適切に回転しておいてください。
 
 
 #### カメラ制御フレームワークの選択
-MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押すと、カメラの制御に使うフレームワークを選択できます。 
+MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押すと、カメラの制御に使うフレームワークを選択できます。  
 
  ![Camera-Add-Framework](Camera-Add-Framework.png)
 
@@ -355,73 +257,225 @@ UE4 media playerで動作するカメラならば、そちらがおすすめで�
 
 MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタンをクリックします。  
 10秒間程度、さまざまな角度からカメラで画像を写してください。カメラを固定済みの場合は、カメラでなく画像の方を動かします。  
-カメラ校正が完了すると、アプリの画面上に内部パラメータが表示され、「☑Calibrated」となります。
+カメラ校正が完了すると、アプリの画面上に内部パラメータが表示され、「Intrinsic  ☑Calibrated」となります。
 
 ![Camera-Calibration-Intrinsic-Execution](Camera-Calibration-Intrinsic-Execution.gif)　
 
 完了したら「Save」からカメラ校正結果を保存しておきます。
 
-
 ### 外部パラメータのカメラ校正手順
-#### 方法１：ChArUcoボードを使う方法（標準）
-[外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。これがモーションキャプチャの原点になります。  
-床に置いた画像が見える場所にカメラを設置します。  
 
-MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ChArUco board (default)**」を選択します。
-「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「☑Calibrated」となります。
+先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、手順が異なります。
 
-![Camera-Calibration-Extrinsic-Execution-Charuco](Camera-Calibration-Extrinsic-Execution-Charuco.gif)
+1. ChArUcoボードを使うやり方
+    [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。これがモーションキャプチャの原点になります。  
+    床に置いた画像が見える場所にカメラを設置します。  
+  
+    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ChArUco board (default)**」を選択します。
+    「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「Extrinsic  ☑Calibrated」となります。
+  
+    マーカの読み取りがうまく実施できない場合は、[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を試してみてください。
+
+    ![Camera-Calibration-Extrinsic-Execution-Charuco](Camera-Calibration-Extrinsic-Execution-Charuco.gif)
+    
+    
+    
+2. ArUcoクラスターを使う方法
+    [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。「arucoMarker0.png」がモーションキャプチャの原点になります。  
+    床に置いた画像が見える場所にカメラを設置します。  
+
+    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ArUco cluster**」を選択します。
+    「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。マーカの位置関係がスキャンされ、しばらくすると3Dビューポート上にマーカが表示されます。
+
+    マーカがスキャンできたら「Stop scanning」をクリックし、次に「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「Extrinsic  ☑Calibrated」となります。  
+
+    マーカの読み取りがうまく実施できない場合は、[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を試してみてください。
+
+    ![Camera-Calibration-Extrinsic-Execution-Aruco](Camera-Calibration-Extrinsic-Execution-Aruco.gif)
+    
+    
+    
+3. Diamondクラスターを使う方法
+    [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を、カメラのフレームに収まる程度の距離をおいて配置します。同一平面内にある必要はありません。「diamondMarker0.png」がモーションキャプチャの原点になるので、これは床面に置きます。
+
+    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Diamond cluster**」を選択します。
+
+    任意のカメラの一つで「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。そのカメラで、「diamondMarker0.png」を映します。次に「diamondMarker0.png」といずれかのマーカを同時に映してしばらくその状態を維持します。しばらくすると「diamondMarker0.png」を原点としてもう一つのマーカの位置が確定し、当該マーカが3Dビューポート上に表示されます。
+
+    位置が確定済みのマーカと位置が未確定のマーカについて、上記の作業を繰り返し、全マーカの位置が確定したら「Stop scanning」をクリックします。
+
+    位置が確定済みのマーカが映る位置にカメラを設置し、「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「Extrinsic  ☑Calibrated」となります。  
+
+    ![Camera-Calibration-Extrinsic-Execution-Diamond](Camera-Calibration-Extrinsic-Execution-Diamond.gif)
 
 
 
-#### 方法２：ArUcoクラスターを使う方法
+4. 体の動きを使う方法
+    少なくとも二つのカメラが同時に人を映せるようにカメラを設置します。
 
-[外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。「arucoMarker0.png」がモーションキャプチャの原点になります。  
-床に置いた画像が見える場所にカメラを設置します。  
+    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Human motion**」を選択します。  
+    また、ハードウェアが対応していれば、「Settings > General > Run DNN on」を「**GPU_DirectML**」にします。（AppendixのTensorRTモードをインストール済みの場合は「GPU_TensorRT」でもOKです）  
+    ハードウェアの性能が許せば、「Settings > General > Prioirty on」を「**Speed**」に設定します。（AppendixのPrecisionモードをインストール済みの場合は「Precision」でもOKです）
 
-MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ArUco cluster**」を選択します。
-「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。マーカの位置関係がスキャンされ、しばらくすると3Dビューポート上にマーカが表示されます。
+    **ウィンドウ上部の「Start calibration」ボタン**をクリックし、全身がカメラに映る場所を歩き回ってください。  
+    カメラに同時に映る人体の関節位置からカメラの相対位置が決定され、一つ目のカメラを基準にして外部パラメータが決定されます。全カメラの外部パラメータが決定され、「☑Calibrated」となったら、ウィンドウ上部の「Stop calibration」をクリックします。  
+    
+    最後に、次に説明する[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)と同じように、ウィンドウ上部の「Find Ground」ボタンをクリックして適当に歩きまわり、カメラの絶対位置を決定します。
+    
+    ![Camera-Calibration-Extrinsic-Execution-Human](Camera-Calibration-Extrinsic-Execution-Human.gif)
+    
 
-マーカがスキャンできたら「Stop scanning」をクリックし、次に「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「☑Calibrated」となります。  
-
-![Camera-Calibration-Extrinsic-Execution-Aruco](Camera-Calibration-Extrinsic-Execution-Aruco.gif)
 
 
+#### マーカをうまく読み取れない場合
 
-#### 方法３：Diamondクラスターを使う方法
+マーカの位置がキャプチャ結果の高さゼロの面となるため、基本的にマーカは床に置くことを推奨していますが、カメラの性能や配置によっては床においたマーカを読み取ることが難しい場合があります。
 
-[外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を、カメラのフレームに収まる程度の距離をおいて配置します。「diamondMarker0.png」がモーションキャプチャの原点になります。
+そのような場合、**マーカを壁に掛けてカメラ校正を行い、床面の位置はあとから調整**することができます。
 
-MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Diamond cluster**」を選択します。
+手順：
+- 印刷した画像を「床に置き」となっているところを「**適当な壁に掛け**」に読み替えてカメラ校正を実施します。
+- ハードウェアが対応していれば、「Settings > General > Run DNN on」を「**GPU_DirectML**」にします。（AppendixのTensorRTモードをインストール済みの場合は「GPU_TensorRT」でもOKです）  
+  ハードウェアの性能が許せば、「Settings > General > Prioirty on」を「**Speed**」に設定します。（AppendixのPrecisionモードをインストール済みの場合は「Precision」でもOKです）
+- ウィンドウ上部の「**Find Ground**」をクリックし、全身が複数のカメラに映る場所を歩き回ります。しばらくすると、自動的に床面の位置が調整されます。
 
-カメラのうちの任意の一つの「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。そのカメラで、「diamondMarker0.png」を映します。次に、「diamondMarker0.png」といずれかのマーカを同時に映します。マーカの位置関係がスキャンされ、しばらくすると「diamondMarker0.png」を原点として当該のマーカの位置が確定し、当該マーカが3Dビューポート上に表示されます。
+![Camera-Calibration-Extrinsic-Execution-FindGround](Camera-Calibration-Extrinsic-Execution-FindGround.gif)
 
-位置が確定済みのマーカと位置が未確定のマーカについて、上記の作業を繰り返し、全マーカの位置が確定したら「Stop scanning」をクリックします。
+#### カメラ校正結果の確認
 
-カメラを位置確定済みのマーカが見える位置に設置し、「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「☑Calibrated」となります。  
+[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)で正しい値を入力していれば、3Dビューポート上でカメラの位置を確認できます。視点の移動方法は、[視点の移動](#視点の移動)を参照してください。
 
-![Camera-Calibration-Extrinsic-Execution-Diamond](Camera-Calibration-Extrinsic-Execution-Diamond.gif)
-
-#### 方法４：体の動きを使う方法
-
-[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)で正しい値を入力していれば、3Dビューポート上でカメラの位置を確認できます。  
-カメラが床より下の位置に表示される場合がある可能性があることに注意してください（この場合、キャリブレーションが失敗しています）。
-
-完了したら「Save」からカメラ校正結果を保存しておきます。
+カメラが床より下の位置に表示される場合がある可能性があることに注意してください。（この場合、カメラ校正が失敗しています）
 
 ### カメラ校正結果の保存と読み込み
+
+カメラ校正が完了したら、「Camera > Calibration > Intrinsic」と「Extrinsic」の下の「Save」から、各カメラの校正結果を保存しておきます。保存した結果は「Load」から読み込むことができます。
+
+また、ウィンドウ上部の「Save All Cameras」ボタンと「Load All Cameras」ボタンをクリックして、カメラ設定全体を保存およびロードできます。
+「Save All Cameras」では、カメラの選択はプルダウン内の何番目かという情報で保存されることに注意してください。 PCからカメラを取り外すと、プルダウン内のカメラの順序が変わり、カメラを正しくロードできなくなります。
+
+![Camera-Calibration-Save](Camera-Calibration-Save.gif)
+
 ## アプリ上での調整
+
+前節までの作業に加え、アプリ上でいくつかのパラメータを調整する必要があります。
+
 ### 視点の移動
+
+WASDキーとマウスのドラッグで視点を移動します。
+画面の最大化は、F11キーでオンオフできます。
+
+<img src="App-wasd.png" alt="App-wasd" style="zoom:50%;" />　
+
 ### スケールの調整
-#### 下半身のスケールの効果
+
+![Settings-Coordinates-Scales](Settings-Coordinates-Scales.png) 
+
+ウィンドウ上部の「Start capture」をクリックし、二つ以上のカメラに全身を映すと、モーションがキャプチャされます。
+キャプチャ結果を観察し、下記の通りスケールを適切に調整することで、キャラクターに動きが正しく反映されるようにしていきます。　
+
+VMTでVRアプリと組み合わせて使用する場合は、後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)でスケールも併せて調整するので、ここでの調整は適当でOKです。
+
+なお、上半身と下半身でスケールを分けているのは、2次元のキャラクターは一般に生身の人間より足が長いので、上半身と下半身で分けないとどうやっても生身の人間と合わないからです。（そのため、上半身と下半身のスケールの比は適用したいキャラクターに依存します）
+
+#### 下半身のスケール
+
+腰、股関節、膝、足の位置に影響します。また、体全体の位置（root）もこのスケールに従います。
+
+- キャラクターが常にしゃがんでいる場合： 「Settings > Coordinates > Scale > Lower body」の値を増やします。
+- キャラクターが宙に浮いている場合： 「Settings > Coordinates > Scale > Lower body」の値を減らします。
+
 #### 上半身のスケールの効果
+
+胸、首、頭、肩、肘、手、指の位置に影響します。
+
+- キャラクターの肩が常に下を向いている場合： 「Settings > Coordinates > Scale > Upper body」の値を増やします。
+- キャラクターの肩が常に上を向いている場合： 「Settings > Coordinates > Scale > Upper body」の値を減らします。
+
 ### 動きの加工の調整
+
+![Settings-AnimationPostProcess](Settings-AnimationPostProcess.png) 
+
+キャプチャされた動きは、下記の加工がされたうえで画面に表示されます。好みに応じてそれらの調整を行います。　
+
 #### 足の強制接地のオンオフ
+
+足が地面にめり込んだり、地面から浮いたりしてしまわないよう、足が地面の近くにある場合はその位置を自動的に調整する機能があります。
+
+- **足の接地感を重視**する場合は、「Settings > Animation Post Process > Force feet grouded」を**オン**にして上記機能を使用することをおすすめします。
+- **脚全体の動きを重視**する場合は、「Settings > Animation Post Process > Force feet grouded」を**オフ**にして上記機能を使用しないことをおすすめします。
+
+なお、「Settings > Data export > VMT protocol > Send tracking points」をオンにしたときに送信されるデータは、上記の位置調整が適用される前のものです。（つまり、**VMTでVRアプリと組み合わせて使用する場合は、ここでの設定は関係ありません**）
+上記以外の外部送信データは、上記の位置調整が適用された後のものです。
+
+足がどれくらい地面に近い場合にこの位置調整が適用されるかは、「Settings > Coordinates > Scale > Lower body」に応じて自動的に設定されます。
+[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)が適切に行われず、上記「Lower body」に大きな値を設定してしまっていると、足が全く地面から離れなくなることがあります。その場合は、[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)と[外部パラメータのカメラ校正](#外部パラメータのカメラ校正手順)を再度実施するか、「Force feet grouded」をオフにしてください。
+
 #### スムージングの調整
+
+キャプチャした動きを、時系列に沿ってスムージングする機能があります。
+外部送信できる各種データは、全てこのスムージングが適用された後のものです。
+
+##### スムージングのオンオフ
+
+通常オンの状態で使用しますが、キャプチャ結果を利用するアプリケーションで独自にスムージングを行う場合は、MocapForAll側でのスムージングをオフにすることがあります。
+「Settings > Animation Post Process > Smoothing on body」および「Smoothing on finger」「Smoothing on facial expression」でオンオフを設定できます。
+
+##### スムージングの強度の変更
+スムージングの強度を変更することもできます。
+###### スムージングのしくみ
+スムージングには[1€フィルタ](http://cristal.univ-lille.fr/~casiez/1euro/)を使用しています。1€フィルタとは、端的に表現すると「速さに比例してカットオフ周波数が増加するローパスフィルタ」です。通常のローパスフィルタは、ノイズを抑えようとすると機敏な動きへ追随することができなくなってしまいますが、1€フィルタでは、**機敏な動きに対していわば動的にノイズ抑制を緩くしてやることで、低速でのノイズを抑えつつ機敏な動きへの追従性も確保する**ことができます。
+
+下記の3つの項目を調整することができます。
+
+- fc0: 速さゼロにおけるカットオフ周波数。**これが小さな値であるほど、低速でのノイズが抑制される**。
+- Beta: 速さに比例してカットオフ周波数がどれだけ増加するか。**これが大きな値であるほど、機敏な動きに追随できる**。
+- fcv: 速さに対するカットオフ周波数。速さに対しては、この値で指定されるカットオフ周波数を持つ通常のローパスフィルタが適用される。
+
+###### スムージングの強度の調整手順
+- キャプチャを開始し、まず、体を動かさず真っすぐ立った時のノイズを観察します。ノイズが気になる場合は、fc0を減らします。
+
+- ノイズが十分抑えられたら、次に、キャプチャ目的に応じた適当な速さで体を動かします。動きに追随できていない場合は、Betaを増やします。
+
 ### 負荷対策
+
+使用するPC環境と用途にあわせて、負荷を下げるよう設定しましょう。
+
 #### 考慮すべき前提条件：インプットとアウトプットのフレームレート
+
+大は小を兼ねるといいますが、コストも考えるとそうとばかりも言っていられません。（コストを度外視できる人はこの項を読む必要はないです）
+
+- インプットのフレームレート： 使用するカメラのフレームレート以上にMocapForAllを動かしても、あまり意味はありません。例えば、30fpsのカメラを使用しているなら、MocapForAllを60fpsで動かしてもあまり意味はありません。
+- アウトプットのフレームレート： キャプチャしたモーションは何に使いますか？ 例えば、動画に使用する場合、多くの動画は30fpsや24fpsです。60fpsのゲームのキャラクターアニメーションに使用する場合でも、多くの場合は補間によってフレームを補うことができるでしょう。
+
+これらを考慮し、適切にフレームレートの目標を定めましょう。
+
 #### CPUよりGPU
+
+![Settings-General](Settings-General.png)　
+
+MocapForAllではAIを使って人の姿勢を推定しています。AIの計算は、多くの場合、CPUよりGPUを使う方が高速です。
+「Settings > General > Run DNN on」から、CPUを使うかGPUを使うかを選択できます。また、GPUが複数ある場合は、どのGPUを使うかも選択できます。
+
+GPUを使う場合、二つの選択肢があります。
+
+- GPU_DriectML
+  DirectMLは、DirectX12対応GPUでGPUアクセラレーションを可能にします。使用可能なハードウェアの例は次の通りです。
+  - NVIDIA Kepler（GTX 600シリーズ）以降
+  - AMD GCN 1st Gen（Radeon HD 7000シリーズ）以降
+- GPU_TensorRT
+  TensorRTは、サポートされているNVIDIA製GPUでGPUアクセラレーションを可能にします。
+  これを使用するには、CUDA、cuDNN、およびTensorRTをインストールした上で、「Appendix4_TensorRT_mode」をインストールする必要があります。詳細は、[TemsorRTのインストール手順](#TemsorRTのインストール)を参照してください。
+
 #### 速度優先モード
+
+「Settings > General > Prioirty on」から、何を優先して実行するかを設定できます。
+
+- 通常の用途では「Speed」をおすすめします。
+- 
+
+
+
 #### 描画対象を減らす
 #### 内部解像度を下げる
 
@@ -463,6 +517,11 @@ FriendlyNameの設定・変更の方法はお使いの環境により異なり�
 ## ARマーカが認識されません
 ## 外部パラメータのカメラ校正がうまくいきません
 ## カメラ校正をしてもモーションキャプチャができません
+One of the possible reasons is your camera image is rotated. At the beginning, the AI only can find person standing straight.
+Also, check that at least 2 of your cameras can see your whole body.
+
+Also, it does not work below 4 fps.
+
 ## 複数人のキャプチャに対応していますか？
 いいえ、現在のところ1名のみのトラッキングが可能です。そのためカメラには原則1名のみが映るようにしてください。  
 ## VMTが動きません
@@ -486,30 +545,3 @@ FriendlyNameの設定・変更の方法はお使いの環境により異なり�
 - ウェブカメラ２台（スマホ等をウェブカメラ化するアプリを使ってもOK）
 - 2m x 2mくらいの空間
 
-(I'm using Xiaomi Redmi Note 9S and Huawei MediaPad T2 8.0 Pro)
-
-カメラ画像から人のいる領域を切り出して例えば256x256ピクセルに縮小してAIへの入力とするという処理を、DirectShowの場合はCPUで、UE4 Media Playerの場合はGPUで行っています。
-この処理はふつうCPUの方が遅いため、DirectShowでは高解像度で動きがモタつきます。
-AIへの入力後は共通の処理になるため、UE4 Media Player と Direct show を混在させても問題はありません。
-
-https://discord.com/channels/846966449737433169/849531200384925736/865032161027686411
-
-FOV is important. Some people use 120 degree FOV cameras, and it seems they work very well. (However, fisheye lenses are not recommended as distortion can affect accuracy.)
-If you need hand tracking, resolution is important (In our experiments there was a noticeable difference between 640x480 and 1280x960). Otherwise, resolution is less important.
-Unfortunately, I only own a 30 fps camera, so I'm not sure how important fps is. However, running MocapForAll at 60fps is so difficult, I think 30fps cameras will suffice.
-
-魚眼レンズ×
-Since we use a simple pinhole model to calculate the positions of human body, lens distortion in fisheye lenses may affect the tracking result.
-So I do not recommend to use fisheye lens. Though, some people use cameras with 120 degree FOV, and it seems they works well.
-
-One of the possible reasons is your camera image is rotated. At the beginning, the AI only can find person standing straight.
-Also, check that at least 2 of your cameras can see your whole body.
-
-it does not work below 4 fps
-
-You should start with 2 cameras. If you find occlusion causes tracking problem, consider adding more.
-
-No, it must be RGB camera.
-
-
-Upper bodyとLower bodyで分けているのは、2次元のキャラクターは一般に生身の人間より足が長いので、上半身と下半身で分けてスケールを設定しないとどうやっても合わないからです…。（なので、Upper bodyとLower bodyの比は適用したいキャラクターに依存します）
