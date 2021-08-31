@@ -48,7 +48,9 @@ Appendixに付属の機能が不要な場合はこの手順はスキップして
 1. 「AppendixN_xxxxx_yyyyy.zip」をダウンロードして展開します。 
 2. 「MocapForAll_Full_vN.N.N\MocapForAll」を「AppendixN_xxxxx_yyyyy\MocapForAll」で上書きします。  
 
-##### TensorRTのインストール
+```
+<details>
+<summary>TensorRTのインストール</summary>
 このセクションは、1ms/フレームでもパフォーマンスを向上させたいガチ勢のみを対象としています。  
 （例えば開発環境のGTX1080Tiだと、TensorRTはDirectMLに比べてPrecisionモードで 約1ms/フレーム/カメラ だけ優れた性能を発揮します）  
 CUDA、cuDNN、TensorRTをサポートするNvidia製のGPUが必要です。  
@@ -56,9 +58,9 @@ RTX30**シリーズはサポートされていません。
 
 1. 「CUDA11.0.3」を「[こちら（外部リンク）](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)」からインストールします。  
   インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
-    ![CUDA](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png)  
+    <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png" alt="CUDA" style="zoom:80%;" />  
 2. 「cuDNN v8.0.2 (July 24th, 2020), for CUDA 11.0」を「[こちら（外部リンク）](https://developer.nvidia.com/rdp/cudnn-archive)」からダウンロードして展開（解凍）します。　 
-    ![cuDNN](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/cuDNN.png)  
+    <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/cuDNN.png" alt="cuDNN" style="zoom:50%;" />  
 3. 展開されてできた、  
 * cudnn-11.0-windows-x64-v8.0.2.39\cuda\bin
 * cudnn-11.0-windows-x64-v8.0.2.39\cuda\include
@@ -71,7 +73,7 @@ RTX30**シリーズはサポートされていません。
 ※システム環境変数は、「スタートメニュー→設定→システム→詳細情報→関連設定：システムの詳細設定→環境変数」で、新規追加が可能です。  
 5. 「TensorRT7.1.3.4」を「[こちら（外部リンク）](https://developer.nvidia.com/nvidia-tensorrt-7x-download)」からダウンロードして展開（解凍）します。  
   ※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
-    ![TensorRT](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png)  
+    <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png" alt="TensorRT" style="zoom:50%;" />  
 6. 上記Zipを展開したフォルダの中のlibフォルダを環境変数「Path」に編集で変数値を新規で追加します。  
 （変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
 7. システム環境変数に、変数名「ORT_TENSORRT_ENGINE_CACHE_ENABLE」を新規で追加し、その際に変数値を「1」に設定します。  
@@ -85,6 +87,8 @@ MocapForAll内の設定で、DNNの実行環境を「GPU_TensorRT」
 2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。  
 3. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。  
 4. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
+</details>
+```
 
 ## アップデート方法
 ### 手動でのアップデート
