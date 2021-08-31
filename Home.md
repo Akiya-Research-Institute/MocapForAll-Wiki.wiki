@@ -213,13 +213,12 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 | ---- | ---- | ---- | ---- | ---- |
 |  1. ChArUcoボードを使うやり方 |  ◎  |  △  |  △  | 一番精度が出ますが、準備にちょっとした工作が必要になる方式です。**長期的にはこのやり方が一番楽だと思います。** |
 |  2. ArUcoクラスターを使うやり方   |  ○  |  ○  |  ○  | 精度と準備の手軽さを兼ね備えた方式です。**はじめての人は、まずはこのやり方で試してみることをお勧めします。** |
-|  3. Diamondクラスターを使うやり方 |  ◎  |  ×  |  ○  | 準備がかなり大変ですが、特殊なカメラの配置や、多数のカメラを使って広い範囲でキャプチャをしたい場合などに使えるやり方です。 |
+|  3. Diamondクラスターを使うやり方 |  ◎  |  ×  |  ◎  | 準備が大変ですが、複数のマーカの相対位置を別途測定することにより、多数のカメラで広範囲をキャプチャをしたい場合などに使えるやり方です。 |
 |  4. 人の動きを使うやり方    |  △  |  ◎  |  ○  | マーカを印刷できない、あるいは、マーカの設置に適さない環境（例えば野外）でキャプチャをする場合に使えるやり方です。 |
 
 
 
 ### カメラ校正の準備1：ARマーカの印刷
-
 カメラ校正を行うためには、「位置がわかっている現実世界の座標がカメラ画像上でどこにあるか」を知る必要があります。そこで、下記に述べる「特定の画像」を実際に使うカメラで撮影してもらい、その撮影結果から上述のカメラの情報をアプリ側で算出する、ということを行います。  
 この節では、カメラ校正の準備として、これらの画像を印刷していきます。
 
@@ -249,7 +248,6 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 
 
 ### カメラ校正の準備2：マーカのサイズの計測
-
 外部パラメータの取得で使う画像については、実際に印刷されたマーカのサイズを測る必要があります。これがキャプチャされたモーションのスケールの基準になります。  
 先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、下記の通り計測する箇所が異なります。  
 
@@ -270,9 +268,7 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 自身の身長を測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Human hight [m]」に入力します。単位はメートルです。
 
 
-
 ### カメラの接続
-
 少なくとも2台のカメラをPCに接続します。  
 MocapForAllのウィンドウ上部の「Add camera」ボタンを使用するカメラの数だけクリックします。  
 「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。 
@@ -297,17 +293,65 @@ MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押�
 UE4 media playerで動作するカメラならば、そちらがおすすめです。動作しない場合はDirect Showを使いましょう。
 
 
-
 ### 内部パラメータのカメラ校正手順
+[内部パラメータの取得で使う画像の印刷](#内部パラメータの取得で使う画像の印刷)で画像を印刷していない場合は、[この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png)を任意のアプリで画面にできるだけ大きく表示します。
 
+MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタンをクリックします。  
+10秒間程度、さまざまな角度からカメラで画像を写してください。カメラを固定済みの場合は、カメラでなく画像の方を動かします。  
+カメラ校正が完了すると、アプリの画面上に内部パラメータが表示され、「☑Calibrated」となります。
+
+![Camera-Calibration-Intrinsic-Execution](Camera-Calibration-Intrinsic-Execution.gif)　
+
+完了したら「Save」からカメラ校正結果を保存しておきます。
 
 
 ### 外部パラメータのカメラ校正手順
-#### 各方法の違いとおすすめの運用
 #### 方法１：ChArUcoボードを使う方法（標準）
+[外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。これがモーションキャプチャの原点になります。  
+床に置いた画像が見える場所にカメラを設置します。  
+
+MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ChArUco board (default)**」を選択します。
+「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「☑Calibrated」となります。
+
+![Camera-Calibration-Extrinsic-Execution-Charuco](Camera-Calibration-Extrinsic-Execution-Charuco.gif)
+
+
+
 #### 方法２：ArUcoクラスターを使う方法
+
+[外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。「arucoMarker0.png」がモーションキャプチャの原点になります。  
+床に置いた画像が見える場所にカメラを設置します。  
+
+MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ArUco cluster**」を選択します。
+「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。マーカの位置関係がスキャンされ、しばらくすると3Dビューポート上にマーカが表示されます。
+
+マーカがスキャンできたら「Stop scanning」をクリックし、次に「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「☑Calibrated」となります。  
+
+![Camera-Calibration-Extrinsic-Execution-Aruco](Camera-Calibration-Extrinsic-Execution-Aruco.gif)
+
+
+
 #### 方法３：Diamondクラスターを使う方法
+
+[外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を、カメラのフレームに収まる程度の距離をおいて配置します。「diamondMarker0.png」がモーションキャプチャの原点になります。
+
+MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Diamond cluster**」を選択します。
+
+カメラのうちの任意の一つの「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。そのカメラで、「diamondMarker0.png」を映します。次に、「diamondMarker0.png」といずれかのマーカを同時に映します。マーカの位置関係がスキャンされ、しばらくすると「diamondMarker0.png」を原点として当該のマーカの位置が確定し、当該マーカが3Dビューポート上に表示されます。
+
+位置が確定済みのマーカと位置が未確定のマーカについて、上記の作業を繰り返し、全マーカの位置が確定したら「Stop scanning」をクリックします。
+
+カメラを位置確定済みのマーカが見える位置に設置し、「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「☑Calibrated」となります。  
+
+![Camera-Calibration-Extrinsic-Execution-Diamond](Camera-Calibration-Extrinsic-Execution-Diamond.gif)
+
 #### 方法４：体の動きを使う方法
+
+[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)で正しい値を入力していれば、3Dビューポート上でカメラの位置を確認できます。  
+カメラが床より下の位置に表示される場合がある可能性があることに注意してください（この場合、キャリブレーションが失敗しています）。
+
+完了したら「Save」からカメラ校正結果を保存しておきます。
+
 ### カメラ校正結果の保存と読み込み
 ## アプリ上での調整
 ### 視点の移動
