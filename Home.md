@@ -35,7 +35,7 @@ VMCプロトコルを介して、様々なアプリケーションにボーン�
 
 ### UE4, UE5, Unityへのデータ連携
 UE4, UE5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することができます。   
-VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UE4, UE5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。
+VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UE4, UE5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。  
 また、[VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、VMCプロトコルを用いて、EVMC4UやVMC4UEによる連携も可能です。
 
 ### BVH形式での書き出し
@@ -68,13 +68,13 @@ BOOTHでの購入には、pixivアカウントが必須です。ご了承くだ�
 Appendixに付属の機能が不要な場合はこの手順はスキップしてください。
 Appendixは下記の4種類があります。
 
-- Appendix1：Precision mode
+- Appendix1：Precision mode  
   精度重視の「Precision」モードが使えるようになります。処理負荷が非常に高いため、VRアプリ等との併用はおすすめできません。
-- Appendix2：HDRI maps
+- Appendix2：HDRI maps  
   MocapForAllの背景に、[HDRI Haven](https://hdrihaven.com)の HDRI画像を用いたいくつかのマップを追加します。MocapForAll単独で動かして遊ぶ（そんな用途あるかしら？）で使えるかもしれません。
-- Appendix3：MetaHuman character
+- Appendix3：MetaHuman character  
   MocapForAllで動かすキャラクターに、Epic Games の MetaHuman Creator によって作成されたキャラクターを追加します。MocapForAll上でのキャプチャ精度の確認に使用します。
-- Appendix4：TensorRT mode
+- Appendix4：TensorRT mode  
   TensorRTによるGPUアクセラレーション機能を追加します。後述の通りCUDA, cuDNN, TensorRTを別途インストールする必要があります。多くの人は、標準装備のDirectMLで事足りると思います。
 
 Appendixのインストール手順：
@@ -145,8 +145,8 @@ MocapForAll内の設定で、DNNの実行環境を「GPU_TensorRT」
 
 インストール時と同じです。
 
-ただし、ダウンロードするデータを削減したい場合は、インストーラの「Select Components」画面でAppendixは特に選択せず「Main Files」のみを選択し、インストールを実行します。
-インストーラではファイルの削除は行わないので、以前のAppendixは残っている状態です。
+ただし、ダウンロードするデータを削減したい場合は、インストーラの「Select Components」画面でAppendixは特に選択せず「Main Files」のみを選択し、インストールを実行します。  
+インストーラではファイルの削除は行わないので、以前のAppendixは残っている状態です。  
 これ以降、インストーラの「Select Components」画面ではAppendixがインストールされていない扱いになりますが、問題ありません。
 
 # 使い方１：モーションキャプチャするための準備編
