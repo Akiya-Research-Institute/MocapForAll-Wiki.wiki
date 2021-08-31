@@ -183,7 +183,7 @@ MocapForAllがインストールされたPCに接続可能なWEBカメラやス�
 - 外部パラメータ（カメラの実世界での位置）
 
 #### 内部パラメータ（カメラ自体の特徴）とは
-カメラのレンズの焦点距離および光軸の中心といった、カメラそれ自体の特徴を表す情報です。
+カメラのレンズの焦点距離および光軸の中心といった、カメラそれ自体の特徴を表す情報です。  
 【絵】
 これはカメラ（とレンズ）に固有のもので、基本的に変化しないものです。そのため、一度正しく取得すればそれ以降は再取得は不要になります。  
 数学的には、「カメラ画像中の座標」と「カメラ座標系での座標」の関係を記述する行列で表されます。アプリ画面上に表示されているのはこの値です。
@@ -239,24 +239,33 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 
 ### カメラ校正の準備2：マーカのサイズの計測
 外部パラメータの取得で使う画像については、実際に印刷されたマーカのサイズを測る必要があります。これがキャプチャされたモーションのスケールの基準になります。  
-先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、計測する箇所が異なります。  
+先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、下記の通り計測する箇所が異なります。  
 
 1. ChArUcoボードを使うやり方  
-![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ChArUco_board_(default).png) 
+![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ChArUco_board_(default).png)   
+上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > ChArUco board [m]」に入力します。単位はメートルです。  
+![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Settings-Calibration.png)   
 
 2. ArUcoクラスターを使うやり方  
-![Which_side_to_measure_-_ArUco_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ArUco_marker.png)
+![Which_side_to_measure_-_ArUco_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ArUco_marker.png)  
+上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > ArUco marker [m]」に入力します。単位はメートルです。
 
 3. Diamondクラスターを使うやり方  
-![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)
+![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)  
+上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Diamond marker [m]」に入力します。単位はメートルです。
 
 4. 人の動きを使うやり方  
-あなたの身長を測ってください。
+あなたの身長を測ってください。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Human hight [m]」に入力します。単位はメートルです。
 
 ### カメラの接続
+- 少なくとも2台のカメラをPCに接続します。
+- MocapForAllのウィンドウ上部の「Add camera」ボタンを使用するカメラの数分クリックします。  
+- 「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。
+
+#### カメラ制御フレームワークの選択
+MocapForAllのWindows上部の「Add camera」の横の「▼」を押して、カメラの制御に使うフレームワークを選択できます。  
 
 
-#### カメラ制御ライブラリによる挙動の違い
 ### 内部パラメータのカメラ校正手順
 ### 外部パラメータのカメラ校正手順
 #### 各方法の違いとおすすめの運用
