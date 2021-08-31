@@ -112,29 +112,86 @@ Coming soon!
   - TensorRT not working on RTX30xx series
 
 
-
 # MocapForAllって何？
+# 仕掛中～  
 ## 万人のためのモーションキャプチャシステム
 ### 特別な装置不要
+ソフトウェアがインストールされたPCと、2台以上のウェブカメラがあれば、モーションキャプチャを利用することが出来ます。ウェブカメラはウェブ会議で使用するような一般的なものを使用できます。またスマートフォン、タブレットなどをアプリケーションを用いて、Wi-Fi接続の上ウェブカメラ化することで利用ことも出来ます。
 ### ミドルクラスのPCでリアルタイム
+必要なPCスペックは、ミドルクラスで十分動作可能です。例えばSurface Pro 7 で 17fps前後、GTX1080Ti なら 30～60fpsで動作します。
 ### 安い（9999円）
+予算が限られている環境でも、全身のモーションキャプチャが可能になります。インディーズ（アマチュア）での製作活動、教育目的や社内での利用などに選択肢として加えることが出来ます。	
 ## MocapForAllでできること
 ### リアルタイムかつ正確なモーションキャプチャ
+キャプチャ結果を公開仕様で、ネットワーク上にリアルタイムで出力することが出来ます。また身体にマーカーの装着は必要ないにもかかわらず、従来の光学式に近い正確なモーションキャプチャが可能です。
 ### VMTによるSteamVR連携
+Virtual Motion Trackerを介すことで、SteamVRでVRゲームを遊んだり、VRソフトウェアを製作したりすることが出来ます。
 ### VMCプロトコルによるアプリ連携
+VMCプロトコルを介して、様々なアプリケーションと連携しその機能を利用することが出来ます。
 ### UE4, UE5, Unityへのデータ連携
+OSC（VMCプロトコルやVMTプロトコル等）　UE4, UE5, Unityのゲームエンジンへキャプチャ結果のデータを送信し、ゲーム開発に利用することが出来ます。
 ### BVH形式での書き出し
-
+BVH形式ファイルでのキャプチャ結果データのエクスポートが可能です。
 # MocapForAllのインストール方法
 ## ダウンロード方法
 ### 無料試用版
+無料体験版を用意しており、下記URLよりダウンロード可能です。  
+こちらで有料版購入前に、有用性をご確認いただけます。また有料版の購入には、無料体験版の試用が条件となります。購入をご検討の方は、まずはこちらをダウンロードください。  
+無料体験版配布には、BOOTHを利用しております。BOOTHの利用には、pixivのアカウントが必要となります。予めご了承ください。  
+https://akiya-souken.booth.pm/items/3026474
 ### 有料版
+購入前に、無料体験版でソフトウェアがお客様の環境で問題なく動作することを必ずご確認ください。  
+購入前に下記URLへお進みいただき、利用規約を必ずご確認ください。  
+同意いただける場合は、購入用パスワードが入手でき、BOOTHの購入ページへお進みいただけます。  
+https://vrlab.akiya-souken.co.jp/product#buy
 ## インストール方法
 ### 手動でのインストール
 #### 本体
+1.「MocapForAll_Full_v1.8.zip」をダウンロードして展開（解凍）します。  
+2.（省略可）Appendixに付属の機能が不要な場合はこの手順はスキップしてください。  
+「AppendixN_xxxxx_yyyyy.zip」をダウンロードして展開します。  
+「MocapForAll_Full_v1.9.1\MocapForAll」を「AppendixN_xxxxx_yyyyy\MocapForAll」で上書きします。  
+3.「MocapForAll_Full_v1.9.1」フォルダでMocapForAll.exeを実行します。  
+4.「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
 #### 付録
-##### TemsorRTのインストール
+##### TensorRTのインストール
+このセクションは、1ms/フレームでもパフォーマンスを向上させたい熟練した方のみを対象としています。  
+（例えば開発環境のGTX1080Tiだと、TensorRTはDirectMLに比べてPrecisionモードで 約1ms/フレーム/カメラ だけ優れた性能を発揮します）  
+CUDA、cuDNN、TensorRTをサポートするNvidia製のGPUが必要です。  
+RTX30**シリーズはサポートされていません。  
+
+1. 「CUDA11.0.3」を「[こちら（外部リンク）](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)」からインストールします。  
+インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
+  ![CUDA](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/CUDA.png)  
+2. 「cuDNN v8.0.2 (July 24th, 2020), for CUDA 11.0」を「[こちら（外部リンク）](https://developer.nvidia.com/rdp/cudnn-archive)」からダウンロードして展開（解凍）します。　 
+  ![cuDNN](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/cuDNN.png)  
+3. 展開されてできた、  
+* cudnn-11.0-windows-x64-v8.0.2.39\cuda\bin
+* cudnn-11.0-windows-x64-v8.0.2.39\cuda\include
+* cudnn-11.0-windows-x64-v8.0.2.39\cuda\lib  
+の3つのフォルダをコピーもしくはカットして、「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」へペーストし下記同名フォルダを上書きします。  
+* C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\bin
+* C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\include
+* C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\lib  
+4. システム環境変数に、変数名「CUDNN_PATH」を新規で追加し、その際に変数値を「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」に設定します。  
+※システム環境変数は、「スタートメニュー→設定→システム→詳細情報→関連設定：システムの詳細設定→環境変数」で、新規追加が可能です。  
+5. 「TensorRT7.1.3.4」を「[こちら（外部リンク）](https://developer.nvidia.com/nvidia-tensorrt-7x-download)」からダウンロードして展開（解凍）します。  
+※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
+  ![TensorRT](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/TensorRT.png)  
+6. 上記Zipを展開したフォルダの中のlibフォルダを環境変数「Path」に編集で変数値を新規で追加します。  
+（変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
+7. システム環境変数に、変数名「ORT_TENSORRT_ENGINE_CACHE_ENABLE」を新規で追加し、その際に変数値を「1」に設定します。  
+8. システム環境変数に、変数名「ORT_TENSORRT_CACHE_PATH」を新規で追加し、その際に変数値をキャッシュファイルを保存する任意のパス（「C:\temp」など）に設定します。  
+（TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください） 　
+（環境変数は「EnvironmentVariables.png」や「EnvironmentVariables2.png」のようになります。）  
+（環境変数「Path」は「Path.png」のようになります。）  
+MocapForAll内の設定で、DNNの実行環境を「GPU_TensorRT」  
 ### ネットーワークインストーラでのインストール
+1.「Network_Installer_-_MocapForAll_Full_v1.9.1.zip」をダウンロードして展開（解凍）します。  
+2.「Network_Installer_-_MocapForAll_Full_v1.9.1.exe」を実行します。  
+3. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。  
+4.「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
+# ～仕掛中  
 ## アップデート方法
 ### 手動でのアップデート
 ### ネットーワークインストーラでのアップデート
