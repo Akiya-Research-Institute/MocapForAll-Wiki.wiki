@@ -584,18 +584,7 @@ Also, it does not work below 4 fps.
 ## VMTの動きがおかしいです
 ## Serial numberの入力欄がありません
 最新のMocapForAllを再インストールください。バージョン1.0以降からHMDのシリアルナンバー入力欄は削除されております。  
+## MocapForAllと他のツールとの違い
 
 # 既知のバグ
 ## TensorRT not working on RTX30xx series
-## MocapForAllと他のツールとの違い
-### VIVE tracker
-### Kinect
-### OpenPose
-### IMU mocap suits
-
-
-いるもの：
-- PC
-- ウェブカメラ２台（スマホ等をウェブカメラ化するアプリを使ってもOK）
-- 2m x 2mくらいの空間
-
