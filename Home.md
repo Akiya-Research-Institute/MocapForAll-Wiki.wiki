@@ -142,7 +142,7 @@ Coming soon!
 # 使い方１：モーションキャプチャするための準備編
 ## カメラの用意
 PCに接続可能なWebカメラ等を最低2台ご用意ください。 
- 
+
 ### どんなカメラがいいの？
 MocapForAllがインストールされたPCに接続可能なWEBカメラやスマートフォンをご用意ください。接続方法は有線・無線を問いません。  
 スマートフォンを使用する場合は[DroidCam](https://www.dev47apps.com/)や[Iriun](https://iriun.com/)など、スマートフォンをPCのWebカメラとして利用できるアプリをご利用ください。  
@@ -216,7 +216,7 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 [この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png)を使います。  
 まだカメラを固定していない場合は、印刷は不要です。この画像をPCのディスプレイに表示して使います。  
 すでにカメラを固定済みの場合は、これをA4程度の大きさで印刷してください。大きさは厳密である必要はありません。ダンボールなどに貼り付けて平面の状態を保てるようにしておいてください。  
-【画像】  
+![Camera-Calibration-Intrinsic-Marker](Camera-Calibration-Intrinsic-Marker.jpg)  
 
 #### 外部パラメータの取得で使う画像の印刷
 先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、使用する画像が異なります。
@@ -225,7 +225,7 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 [この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/ExtrinsicCalibration.png)を使います。これを**できればA2以上**のサイズで印刷してください。  
 「A2で印刷できるプリンタがない！」という場合（私もです）、画像を二つにわけてA3用紙2枚に印刷し、テープでくっつけるのがおすすめです。  
 【写真】  
-このようにダンボールなどに貼り付け、きれいな平面の状態を保てるようにしておくと、後々まで使い続けることができます。（上の写真のものは既に3か月使い込んでいますが、現役です）
+このようにダンボールなどに貼り付け、きれいな平面の状態を保てるようにしておくと、後々まで使い続けることができます。（上の写真のものは既に3か月使い込んでいますが、現役です)
 
 2. ArUcoクラスターを使うやり方  
 [このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/ArucoMarkers.zip)にある"ArucoMarker0.png"と"同1"、"同2"を使います。これをA4かA3サイズで印刷してください。それほど広くない部屋ならA4で十分です。  
@@ -255,15 +255,17 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Diamond marker [m]」に入力します。単位はメートルです。
 
 4. 人の動きを使うやり方  
-あなたの身長を測ってください。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Human hight [m]」に入力します。単位はメートルです。
+自身の身長を測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > Human hight [m]」に入力します。単位はメートルです。
 
 ### カメラの接続
-- 少なくとも2台のカメラをPCに接続します。
-- MocapForAllのウィンドウ上部の「Add camera」ボタンを使用するカメラの数分クリックします。  
-- 「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。
+少なくとも2台のカメラをPCに接続します。  
+MocapForAllのウィンドウ上部の「Add camera」ボタンを使用するカメラの数分クリックします。  
+「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。
 
 #### カメラ制御フレームワークの選択
-MocapForAllのWindows上部の「Add camera」の横の「▼」を押して、カメラの制御に使うフレームワークを選択できます。  
+MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押すと、カメラの制御に使うフレームワークを選択できます。  
+
+
 
 
 ### 内部パラメータのカメラ校正手順
