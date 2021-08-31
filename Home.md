@@ -1,23 +1,45 @@
 
 # MocapForAllって何？
 ## 万人のためのモーションキャプチャシステム
+<img src="App-Demo.gif" alt="App-Demo" style="zoom:80%;" />
+
 ### 特別な装置不要
-ソフトウェアがインストールされたPCと、2台以上のウェブカメラがあれば、モーションキャプチャを利用することが出来ます。ウェブカメラはウェブ会議で使用するような一般的なものを使用できます。またスマートフォン、タブレットなどをアプリケーションを用いて、Wi-Fi接続の上ウェブカメラ化することで利用ことも出来ます。
+
+下記のものがあれば、人の動きをキャプチャすることができます。
+
+- ミドルクラスのPC
+- 2台以上のウェブカメラ
+- 2.5m x 2.5mくらいの空間
+
+ウェブカメラはウェブ会議で使用するような一般的なものを使用できます。またスマートフォンやタブレットをWebカメラ化するアプリを利用することもできます。
+
 ### ミドルクラスのPCでリアルタイム
-ミドルクラスのPCでリアルタイムに動作します。例えば、専用のGPUを持たない Surface Pro 7 で 17fps前後、GTX1080Ti なら 30～60fpsで動作させることができます。
+例えば、専用のGPUを持たない Surface Pro 7 で 17fps前後、GTX1080Ti なら 30～60fpsで動作させることができます。
 ### 安い（9999円）
-予算が限られている環境でも、全身のモーションキャプチャが可能になります。インディーズでの製作活動、教育目的や社内での利用などに選択肢として加えることができます。	
+予算が限られているインディーズでの製作活動、教育目的や社内での利用などに選択肢として加えることができます。	
 ## MocapForAllでできること
-### リアルタイムかつ正確なモーションキャプチャ
-キャプチャ結果を公開仕様で、ネットワーク上にリアルタイムで出力することができます。複数カメラの情報を組み合わせることにより、奥行方向についても正確なキャプチャが可能です。
-### VMTによるSteamVR連携
-Virtual Motion Trackerを介すことで、SteamVRでVRゲームを遊んだり、VRソフトウェアを製作したりすることが出来ます。
+キャプチャ結果を、VMTおよびVMCプロトコルでネットワーク上にリアルタイムに出力することができます。また、キャプチャ結果をBVH形式のファイルに保存することができます。
+
+<img src="App-Overview.png" alt="App-Overview" style="zoom: 80%;" /> 
+
+### Virtual Motion TrackerによるSteamVR連携
+[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)を介して、SteamVRで動作するアプリケーションで仮想トラッカーとして使うことができます。
+
 ### VMCプロトコルによるアプリ連携
-VMCプロトコルを介して、様々なアプリケーションと連携しその機能を利用することが出来ます。
+VMCプロトコルを介して、様々なアプリケーションにボーン情報を連携することができます。動作確認済みのアプリケーションは下記の通りです。
+
+- [VirtualMotionCapture](https://vmc.info/)へのトラッカーの送信
+- [VSeeFace](https://www.vseeface.icu/)へのボーンの送信、VSeeFaceからの表情モーフの受信
+- [EVMC4U](https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity)へのボーンと表情モーフの送信
+- [VMC4UE](https://github.com/HAL9HARUKU/VMC4UE)へのボーンと表情モーフの送信
+
 ### UE4, UE5, Unityへのデータ連携
-UE4, UE5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することが出来ます。
+UE4, UE5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することができます。   
+VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UE4, UE5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。
+また、[VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、VMCプロトコルを用いて、EVMC4UやVMC4UEによる連携も可能です。
+
 ### BVH形式での書き出し
-BVH形式ファイルでのキャプチャ結果データのエクスポートが可能です。
+BVH形式ファイルでキャプチャ結果を保存することができます。Blender等で利用できます。
 # MocapForAllのインストール方法
 ## ダウンロード方法
 ### 無料試用版
@@ -43,21 +65,31 @@ BOOTHでの購入には、pixivアカウントが必須です。ご了承くだ�
 
 #### 付録（省略可）
 
-Appendixに付属の機能が不要な場合はこの手順はスキップしてください。  
+Appendixに付属の機能が不要な場合はこの手順はスキップしてください。
+Appendixは下記の4種類があります。
 
+- Appendix1：Precision mode
+  精度重視の「Precision」モードが使えるようになります。処理負荷が非常に高いため、VRアプリ等との併用はおすすめできません。
+- Appendix2：HDRI maps
+  MocapForAllの背景に、[HDRI Haven](https://hdrihaven.com)の HDRI画像を用いたいくつかのマップを追加します。MocapForAll単独で動かして遊ぶ（そんな用途あるかしら？）で使えるかもしれません。
+- Appendix3：MetaHuman character
+  MocapForAllで動かすキャラクターに、Epic Games の MetaHuman Creator によって作成されたキャラクターを追加します。MocapForAll上でのキャプチャ精度の確認に使用します。
+- Appendix4：TensorRT mode
+  TensorRTによるGPUアクセラレーション機能を追加します。後述の通りCUDA, cuDNN, TensorRTを別途インストールする必要があります。多くの人は、標準装備のDirectMLで事足りると思います。
+
+Appendixのインストール手順：
 1. 「AppendixN_xxxxx_yyyyy.zip」をダウンロードして展開します。 
 2. 「MocapForAll_Full_vN.N.N\MocapForAll」を「AppendixN_xxxxx_yyyyy\MocapForAll」で上書きします。  
+3. 「Appendix4_TensorRT_mode」を使用する場合は、下記の手順を実行します。
 
-```
+##### TensorRTのインストール
 <details>
-<summary>TensorRTのインストール</summary>
 このセクションは、1ms/フレームでもパフォーマンスを向上させたいガチ勢のみを対象としています。  
 （例えば開発環境のGTX1080Tiだと、TensorRTはDirectMLに比べてPrecisionモードで 約1ms/フレーム/カメラ だけ優れた性能を発揮します）  
 CUDA、cuDNN、TensorRTをサポートするNvidia製のGPUが必要です。  
 RTX30**シリーズはサポートされていません。  
-
 1. 「CUDA11.0.3」を「[こちら（外部リンク）](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)」からインストールします。  
-  インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
+    インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png" alt="CUDA" style="zoom:80%;" />  
 2. 「cuDNN v8.0.2 (July 24th, 2020), for CUDA 11.0」を「[こちら（外部リンク）](https://developer.nvidia.com/rdp/cudnn-archive)」からダウンロードして展開（解凍）します。　 
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/cuDNN.png" alt="cuDNN" style="zoom:50%;" />  
@@ -72,7 +104,7 @@ RTX30**シリーズはサポートされていません。
 4. システム環境変数に、変数名「CUDNN_PATH」を新規で追加し、その際に変数値を「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」に設定します。  
 ※システム環境変数は、「スタートメニュー→設定→システム→詳細情報→関連設定：システムの詳細設定→環境変数」で、新規追加が可能です。  
 5. 「TensorRT7.1.3.4」を「[こちら（外部リンク）](https://developer.nvidia.com/nvidia-tensorrt-7x-download)」からダウンロードして展開（解凍）します。  
-  ※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
+    ※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png" alt="TensorRT" style="zoom:50%;" />  
 6. 上記Zipを展開したフォルダの中のlibフォルダを環境変数「Path」に編集で変数値を新規で追加します。  
 （変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
@@ -86,15 +118,36 @@ MocapForAll内の設定で、DNNの実行環境を「GPU_TensorRT」
 1. 「Network_Installer_-_MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
 2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。  
 3. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。  
-4. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。  
+4. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。 
 </details>
-```
+
+### ネットーワークインストーラでのインストール
+1. 「Network_Installer_-_MocapForAll_Full_vN.N.N.zip」をダウンロードして解凍します。
+
+2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。
+
+3. 必要なAppendixを選択します。Appendixの中身は「手動でのインストール手順」の「[付録（省略可）](#付録（省略可）)」を参照してください。
+
+   「Appendix4_TensorRT_mode」を使用する場合は、「[付録（省略可）](#付録（省略可）)」の「TensorRTのインストール」を参照し、必要なソフトウェアをインストールしてください。
+
+4. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。
+
+5. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。
 
 ## アップデート方法
+
 ### 手動でのアップデート
+
+1. 「MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
+2. 「MocapForAll_Full_vN.N.N」で、古いバージョンの「MocapForAll_Full_vM.M.M」を上書きします。
+
 ### ネットーワークインストーラでのアップデート
 
+インストール時と同じです。
 
+ただし、ダウンロードするデータを削減したい場合は、インストーラの「Select Components」画面でAppendixは特に選択せず「Main Files」のみを選択し、インストールを実行します。
+インストーラではファイルの削除は行わないので、以前のAppendixは残っている状態です。
+これ以降、インストーラの「Select Components」画面ではAppendixがインストールされていない扱いになりますが、問題ありません。
 
 # 使い方１：モーションキャプチャするための準備編
 
@@ -104,44 +157,46 @@ MocapForAllがインストールされたPCに接続可能なWEBカメラやス�
 
 ### どんなカメラがいいの？
 #### ウェブカメラ or スマホ
-ウェブカメラとスマートフォンどちらがより精度が高い等のデータはございませんので、お手元にある機材を実際に接続してご確認をお願いいたします。  
-またスマートフォンなどのバッテリー駆動の機材を使用する際は、バッテリー切れにご注意ください。  
+ウェブカメラとスマートフォンどちらがより精度が高い等のデータはありません。お手元の機材を実際に接続して確認するのが一番です。  
+スマートフォンなどのバッテリー駆動の機材を使用する際は、バッテリー切れにご注意ください。  
 なお、MocapForAllの公式からの動画は、有線のカメラを使用していると明記しているもの以外は、すべてスマホとタブレットを無線で接続して動作させています。
 
 #### 有線 or 無線
-MocapForAllのキャプチャ結果は、現実の人の動きに対して遅延します。その遅延の大部分は、カメラ画像がPCに転送されるのにかかる時間です。
-有線カメラの方が無線カメラより遅延が小さいことが多いです。また、スマートフォンをWebカメラ化するアプリや仮想カメラを使用すると、遅延が大きくなりがちなことに注意してください。
+MocapForAllのキャプチャ結果は、現実の人の動きに対して遅延します。その遅延の大部分は、カメラ画像がPCに転送されるのに要する時間です。  
+有線カメラの方が無線カメラより遅延が小さいことが多いです。また、スマートフォンをWebカメラ化するアプリや仮想カメラを使用すると、遅延が大きくなる傾向にあることに注意してください。  
 VR機器と組み合わせて使用する場合、遅延ができるだけ小さくなるように構成するのがおすすめです。
 
 #### 視野角、フレームレート、画像サイズ
 それぞれ推奨値は設けておりませんが、参考までに以下をご確認ください。  
 - **視野角**は広い方がモーションキャプチャできる空間を広く確保できます。しかし、MocapForAllではシンプルなピンホールカメラモデルで三次元位置を計算しているため、魚眼レンズのように画像に歪みが生じると動きを正しくキャプチャできません。歪みが少なく、視野角の大きいカメラが最も適しているといえます。参考までに、例えば視野角120°のウェブカメラで適切に動作しているという報告がいくつか上がっています。   
 - **フレームレート**が低い場合、その値がキャプチャ結果のフレームレートのボトルネックとなり得ます。使用するPCの性能を勘案した上で、ご自身が目標とされるキャプチャ結果のフレームレート以上のカメラをご用意ください。なお、MocapForAll自体の処理能力は、例えばGTX1080Tiを使う場合、MocapForAll単独で動作させて60fps、VRと同時に使用して20fps程度が目安です。   
-- **画像サイズ**は、体の動きのキャプチャの精度にはあまり寄与しません。640x480ピクセル程度で十分です。というのも、内部の処理で、人のいる領域の画像を切り抜いたあと256x256ピクセル等に縮小してAIへのインプットとしているからです。ただし、手や顔のキャプチャも行う場合は、同様の処理を手や顔という小さな領域に対して行うため、画像サイズ（と解像度）が大きい方が精度が向上します。私たちは通常HD程度の画像サイズのカメラを使用しています。
+- **画像サイズ**は、体の動きのキャプチャの精度にはあまり寄与しません。640x480ピクセル程度で十分です。というのも、内部の処理で、人のいる領域の画像を切り抜いたあと256x256ピクセル等に縮小してAIへのインプットとしているためです。ただし、手や顔のキャプチャも行う場合は、同様の処理を手や顔という小さな領域に対して行うため、画像サイズ（と解像度）が大きい方が精度が向上します。私たちは通常HD程度の画像サイズのカメラを使用しています。
 
 ### どんなカメラ配置がいいの？
 下記を踏まえた上で、最低2台のカメラに同時に全身が映る位置へカメラを設置する必要があります。  
 
 #### 垂直方向：胸～目線の高さ
-カメラを設置する高さはキャプチャ対象の胸～目線の高さを推奨しています。  
+カメラを設置する高さはキャプチャ対象の胸～目線の高さをおすすめします。  
 極端に見上げる・見下げる設置となる場合キャプチャの精度が下がる傾向があります。   
 
 #### 水平方向：正面左右45° + α
-カメラの水平方向の位置は、キャプチャ対象正面からそれぞれ45°程度の角度をつけての設置が推奨です。  
+カメラの水平方向の位置は、キャプチャ対象正面からそれぞれ45°程度の角度をつけての設置がおすすめです。  
 キャプチャ対象と2つのカメラが一直線上に位置してしまうと奥行方向の情報が不足し精度が下がる傾向があります。  
 参考として我々が設置しているカメラの位置をご紹介します。  
-  ![カメラの設置位置](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/camera_placing.png?raw=true)  
+  <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/camera_placing.png?raw=true" alt="カメラの設置位置" style="zoom: 50%;" />  
 
 #### カメラ台数と精度、負荷
-カメラの台数を増やすことでキャプチャ対象の死角が減るため、精度（というより正確度）の向上が期待できます。しかしこれについての定量的なデータはございません。  
-一方でカメラ台数にほぼ比例してPCへの負荷も上昇しますので、お使いのPCのスペックによってはキャプチャ結果のフレームレートが低下します。  
-まずはカメラ2台での運用から始め、死角によって問題が生じることがわかった場合はカメラの追加を検討することをおすすめします。
-[椅子に座る人のキャプチャ-カメラ2台でのキャプチャ結果](https://twitter.com/i/status/1397023364623998977)  
-[椅子に座る人のキャプチャ-カメラ4台でのキャプチャ結果](https://twitter.com/i/status/1397121208257110019)  
+カメラの台数を増やすことでキャプチャ対象の死角が減るため、精度（というより正確度）の向上が期待できます。しかしこれについての定量的なデータはありません。  
+カメラ台数にほぼ比例してPCへの負荷も上昇するため、カメラを増やすとPCのスペックによってはキャプチャ結果のフレームレートが低下します。  
+まずはカメラ2台での運用から始め、死角によって問題が生じることがわかった場合にカメラの追加を検討することをおすすめします。  
+
+（参考）
+[椅子に座っている人のキャプチャ-カメラ2台でのキャプチャ結果](https://twitter.com/i/status/1397023364623998977)  
+[椅子に座っている人のキャプチャ-カメラ4台でのキャプチャ結果](https://twitter.com/i/status/1397121208257110019)  
 
 ## カメラ校正
 ### カメラ校正とは？
-カメラ校正は、カメラ画像中での位置と現実世界での位置を対応付けるための情報を取得する作業です。この節では、カメラ校正で何をやっているのかの概念といくつかの注意点を説明します。
+カメラ校正は、カメラ画像中での位置と現実世界での位置を対応付けるための情報を取得する作業です。この節では、カメラ校正で何をやっているのかの概念といくつかの注意点を説明します。  
 
 MocapForAllでは、下記の二つの情報を取得します。
 
@@ -202,7 +257,7 @@ MocapForAllでは、外部パラメータの取得には下記の4つのやり�
 （上の写真のものは3か月ほど使い込んでいますが、現役です)
 2. ArUcoクラスターを使うやり方  
     [このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/ArucoMarkers.zip)にある"ArucoMarker0.png"と"同1"、"同2"を使います。これをA4かA3サイズで印刷してください。それほど広くない部屋ならA4で十分です。  
-    ![Camera-Calibration-Extrinsic-Marker-Aruco](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Camera-Calibration-Extrinsic-Marker-Aruco.jpg)  
+    ![Camera-Calibration-Extrinsic-Marker-Aruco](Camera-Calibration-Extrinsic-Marker-Aruco.jpg)  
 3. Diamondクラスターを使うやり方  
     [このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/DiamondMarkers.zip)にある"diamondMarker0.png"およびそれ以降を使います。「1.ChArUcoボードを使うやり方」と同様に、A2以上のサイズで印刷してください。 ![Camera-Calibration-Extrinsic-Marker-Diamond](Camera-Calibration-Extrinsic-Marker-Diamond.jpg)
 4. 人の動きを使うやり方  
@@ -360,6 +415,8 @@ MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタ�
 
 ![Camera-Calibration-Save](Camera-Calibration-Save.gif)
 
+
+
 ## アプリ上での調整
 
 前節までの作業に加え、アプリ上でいくつかのパラメータを調整する必要があります。
@@ -445,15 +502,6 @@ VMTでVRアプリと組み合わせて使用する場合は、後述の[SteamVR�
 
 使用するPC環境と用途にあわせて、負荷を下げるよう設定しましょう。
 
-#### 考慮すべき前提条件：インプットとアウトプットのフレームレート
-
-大は小を兼ねるといいますが、コストも考えるとそうとばかりも言っていられません。（コストを度外視できる人はこの項を読む必要はないです）
-
-- インプットのフレームレート： 使用するカメラのフレームレート以上にMocapForAllを動かしても、あまり意味はありません。例えば、30fpsのカメラを使用しているなら、MocapForAllを60fpsで動かしてもあまり意味はありません。
-- アウトプットのフレームレート： キャプチャしたモーションは何に使いますか？ 例えば、動画に使用する場合、多くの動画は30fpsや24fpsです。60fpsのゲームのキャラクターアニメーションに使用する場合でも、多くの場合は補間によってフレームを補うことができるでしょう。
-
-これらを考慮し、適切にフレームレートの目標を定めましょう。
-
 #### CPUよりGPU
 
 ![Settings-General](Settings-General.png)　
@@ -461,7 +509,7 @@ VMTでVRアプリと組み合わせて使用する場合は、後述の[SteamVR�
 MocapForAllではAIを使って人の姿勢を推定しています。AIの計算は、多くの場合、CPUよりGPUを使う方が高速です。
 「Settings > General > Run DNN on」から、CPUを使うかGPUを使うかを選択できます。また、GPUが複数ある場合は、どのGPUを使うかも選択できます。
 
-GPUを使う場合、二つの選択肢があります。
+GPUを使う場合、二つの選択肢があります。TensorRTは環境準備が大変かつ読み込み時間が長く、それでいて見返りが少ないため、多くの場合「**GPU_DriectML**」 の使用をおすすめします。
 
 - GPU_DriectML
   DirectMLは、DirectX12対応GPUでGPUアクセラレーションを可能にします。使用可能なハードウェアの例は次の通りです。
@@ -475,29 +523,36 @@ GPUを使う場合、二つの選択肢があります。
 
 「Settings > General > Prioirty on」から、何を優先して実行するかを設定できます。
 
-- 通常の用途では「Speed」をおすすめします。
-- 
+- 多くの用途で「**Speed**」をおすすめします。
+- ノートPCなど性能が低いPCを利用している場合や、非常に重いVRアプリと併用する場合などは、「Speed+」をおすすめします。
+- 映像用途等で特に精度よくモーションキャプチャしたい場合には、「Precision」モードを使用します。「[付録](#付録（省略可）)」のAppendix1のインストールが必要です。
+
+#### 描画を減らす
+
+下記の設定により、MocapForAll上での描画を減らし負荷を削減することができます。
+
+- 「Settings > General > Character」で「**Empty**」キャラクターを選択します。
+- 「Settings > General > Map」で「**Minimum**」マップを選択します。
+- 「Settings > Performance > Set screen percentage to」を**オン**にし、小さな値 (たとえば 30%) を設定します。
 
 
-
-#### 描画対象を減らす
-#### 内部解像度を下げる
 
 # 使い方２：キャプチャしたモーションの利用編
+
 ## VMTによるSteamVR連携
 ### Virtual Motion Trackerのインストール、設定
 ### MocapForAllのVMT送信設定
 ### SteamVRとMocapForAllの座標合わせ
 #### HMDへの追随設定をオフにする場合
-### Oculus Quest 2利用時の注意点
 ## VMCプロトコルによるアプリ連携
+### VRMモデル読み込み
+
 ### モーションデータの送信
-#### VRMモデル読み込み
-#### 動作確認済みアプリ
+
 ### 表情モーフデータの受信・送信
 ## BVH形式での書き出し
 ### ボーン構造はVRoid準拠
-### スケールはメートル法
+### 長さの単位はメートル
 ## UE4, UE5, Unityへのデータ連携具体例
 ### VMTプロトコルでの直接連携プラグイン
 ### VMC4UE、EVMC4Uによる連携
@@ -515,6 +570,7 @@ GPUを使う場合、二つの選択肢があります。
 ## 同機種のカメラ複数が認識されません
 同機種のカメラをPCに接続する場合、アプリ内のカメラ選択のプルダウン内に一部のカメラが表示されない（検出されない）問題がございます。その場合は表示されないカメラデバイスにレジストリエディタから任意のFriendlyNameを設定すると認識される可能性がございます。  
 FriendlyNameの設定・変更の方法はお使いの環境により異なりますので検索等で各自お調べください。レジストリの書換となりますのでバックアップを取るなど対策をお勧めいたします。  
+
 ## 仮想カメラが認識されません
 ## モノクロのカメラは使えますか
 いいえ、このアプリではモノクロのカメラは使用できません。RGBカメラをご使用ください。  
@@ -535,8 +591,6 @@ Also, it does not work below 4 fps.
 
 # 既知のバグ
 ## TensorRT not working on RTX30xx series
-## 
-
 ## MocapForAllと他のツールとの違い
 ### VIVE tracker
 ### Kinect
