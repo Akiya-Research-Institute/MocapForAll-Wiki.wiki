@@ -84,6 +84,8 @@ Appendixのインストール手順：
 
 ##### TensorRTのインストール
 <details>
+<summary>詳細</summary>
+
 このセクションは、1ms/フレームでもパフォーマンスを向上させたいガチ勢のみを対象としています。  
 （例えば開発環境のGTX1080Tiだと、TensorRTはDirectMLに比べてPrecisionモードで 約1ms/フレーム/カメラ だけ優れた性能を発揮します）  
 CUDA、cuDNN、TensorRTをサポートするNvidia製のGPUが必要です。  
@@ -110,15 +112,9 @@ RTX30**シリーズはサポートされていません。
 （変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
 7. システム環境変数に、変数名「ORT_TENSORRT_ENGINE_CACHE_ENABLE」を新規で追加し、その際に変数値を「1」に設定します。  
 8. システム環境変数に、変数名「ORT_TENSORRT_CACHE_PATH」を新規で追加し、その際に変数値をキャッシュファイルを保存する任意のパス（「C:\temp」など）に設定します。  
-（TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください） 　
+（TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください）  
 （環境変数は「EnvironmentVariables.png」や「EnvironmentVariables2.png」のようになります。）  
 （環境変数「Path」は「Path.png」のようになります。）  
-MocapForAll内の設定で、DNNの実行環境を「GPU_TensorRT」  
-### ネットーワークインストーラでのインストール
-1. 「Network_Installer_-_MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
-2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。  
-3. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。  
-4. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。 
 </details>
 
 ### ネットーワークインストーラでのインストール
