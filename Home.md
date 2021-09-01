@@ -94,11 +94,11 @@ Appendixは下記の4種類があります。
 ##### TensorRTのインストール
 <details>
 <summary>詳細</summary>
-
 このセクションは、1ms/フレームでもパフォーマンスを向上させたいガチ勢のみを対象としています。  
 （例えば開発環境のGTX1080Tiだと、TensorRTはDirectMLに比べてPrecisionモードで 約1ms/フレーム/カメラ だけ優れた性能を発揮します）  
 CUDA、cuDNN、TensorRTをサポートするNvidia製のGPUが必要です。  
 RTX30**シリーズはサポートされていません。  
+
 1. 「CUDA11.0.3」を「[こちら（外部リンク）](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)」からインストールします。  
     インストーラーがNVIDIAドライバーのインストールに失敗する場合があることに注意してください。その場合は、最新のNVIDIAドライバーを手動でインストールしてください。  
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png" alt="CUDA" style="zoom:80%;" />  
@@ -762,27 +762,45 @@ FriendlyNameの設定・変更の方法はお使いの環境により異なり�
 
 ## 仮想カメラが認識されません
 
-
-
-[カメラ制御フレームワークの選択](#カメラ制御フレームワークの選択)で、Direct Showを選択します
+OBSに標準で入っている仮想カメラは機能しないことがわかっています。OBS-VirtualCamプラグインをインストールし、[カメラ制御フレームワークの選択](#カメラ制御フレームワークの選択)で、Direct Showを選択してください。
 
 ## モノクロのカメラは使えますか
 いいえ、このアプリではモノクロのカメラは使用できません。RGBカメラをご使用ください。  
 ## ARマーカが認識されません
-## 外部パラメータのカメラ校正がうまくいきません
-## カメラ校正をしてもモーションキャプチャができません
-One of the possible reasons is your camera image is rotated. At the beginning, the AI only can find person standing straight.
-Also, check that at least 2 of your cameras can see your whole body.
 
-Also, it does not work below 4 fps.
+- カメラの画像が鏡像になっていないことを確認してください。
+- カメラの画像がARマーカに対してフォーカスが合っていることを確認してください。
+- カメラの画像内でARマーカが十分に大きく映っていることを確認してください。
+  - ARマーカのサイズを大きく印刷すると解決するかもしれません
+  - 外部パラメータのカメラ校正においては、[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を参照してください。
+
+## 外部パラメータのカメラ校正がうまくいきません
+
+[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を参照してください。
+
+## カメラ校正をしてもモーションキャプチャができません
+- キャプチャ開始時点は人が真っすぐ立っている画像でなければ認識できません。カメラの設置状況に合わせてカメラ画像を適切に回転してください。
+- カメラ校正が完了した二つ以上のカメラから全身が映ることを確認してください。
+- 最終的なフレームレートが 4FPS 以下の場合、動作しません。[フレームレートを確認](#フレームレートの確認)してください。
 
 ## 複数人のキャプチャに対応していますか？
 いいえ、現在のところ1名のみのトラッキングが可能です。そのためカメラには原則1名のみが映るようにしてください。  
 ## VMTが動きません
+
+VMT Managerでエラーを確認してください。特に、[Room Matrixの設定](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/trouble/#room-matrix-is-not-set)がされているか確認してください。
+
 ## VMTの動きがおかしいです
-## Serial numberの入力欄がありません
-最新のMocapForAllを再インストールください。バージョン1.0以降からHMDのシリアルナンバー入力欄は削除されております。  
+
+[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)が適切にされているか確認してください。
+
+## シリアルナンバーの入力欄がありません
+最新のMocapForAllをインストールしてください。バージョン1.0以降からHMDのシリアルナンバー入力は不要です。  
 ## MocapForAllと他のツールとの違い
 
+- OpenPose： 基本的な実装方針は近いですが、ライセンスが大きく異なります。OpenPoseは基本的に研究目的以外での使用ができません。
+
+  
+
 # 既知のバグ
-## TensorRT not working on RTX30xx series
+## RTX30xx シリーズで TensorRT モードが動作しません
+
