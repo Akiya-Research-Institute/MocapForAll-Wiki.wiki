@@ -456,8 +456,8 @@ MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタ�
 
 ### 視点の移動
 
-WASDキーとマウスのドラッグで視点を移動します。
-画面の最大化は、F11キーでオンオフできます。
+これ以降の操作を行う前提として、MocapForAll上で視点を移動するには、WASDキーとマウスのドラッグを使用します。
+また、画面の最大化は、F11キーでオンオフできます。
 
 <img src="App-wasd.png" alt="App-wasd" style="zoom:50%;" />　
 
