@@ -18,7 +18,13 @@
 ### 安い（9999円）
 予算が限られているインディーズでの製作活動、教育目的や社内での利用などに選択肢として加えることができます。	
 ## MocapForAllでできること
-キャプチャ結果を、VMTおよびVMCプロトコルでネットワーク上にリアルタイムに出力することができます。また、キャプチャ結果をBVH形式のファイルに保存することができます。
+キャプチャ結果を、VMTプロトコル(※1)および[VMCプロトコル](https://protocol.vmc.info/)(※2)でネットワーク上にリアルタイムに出力することができます。また、キャプチャ結果をBVH形式のファイルに保存することができます。
+
+(※1 ここでの「VMTプロトコル」とは、[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/) の通信で使用されるメッセージのフォーマットを指します。Virtual Motion Trackerの公式HPでは「VMTプロトコル」という呼称は用いられていませんが、MocapForAllでは便宜上「VMTプロトコル」という呼称を使用しています)
+
+(※2 VMTプロトコルもVMCプロトコルも、UDP/OpenSound Controlにより通信を行います)
+
+これらにより下記に述べるような利用が可能であるとともに、いずれの出力仕様も公開されたものであるため、自身で受信側のプログラムを製作することも可能です。
 
 <img src="App-Overview.png" alt="App-Overview" style="zoom: 80%;" /> 
 
@@ -26,7 +32,7 @@
 [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)を介して、SteamVRで動作するアプリケーションで仮想トラッカーとして使うことができます。
 
 ### VMCプロトコルによるアプリ連携
-VMCプロトコルを介して、様々なアプリケーションにボーン情報を連携することができます。動作確認済みのアプリケーションは下記の通りです。
+VMCプロトコルを介して、様々なアプリケーションに情報を連携することができます。動作確認済みのアプリケーションは下記の通りです。
 
 - [VirtualMotionCapture](https://vmc.info/)へのトラッカーの送信
 - [VSeeFace](https://www.vseeface.icu/)へのボーンの送信、VSeeFaceからの表情モーフの受信
@@ -34,7 +40,7 @@ VMCプロトコルを介して、様々なアプリケーションにボーン�
 - [VMC4UE](https://github.com/HAL9HARUKU/VMC4UE)へのボーンと表情モーフの送信
 
 ### UE4, UE5, Unityへのデータ連携
-UE4, UE5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することができます。   
+UnrealEngine4, UnrealEngine5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することができます。   
 VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UE4, UE5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。  
 また、[VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、VMCプロトコルを用いて、EVMC4UやVMC4UEによる連携も可能です。
 
@@ -57,7 +63,10 @@ https://vrlab.akiya-souken.co.jp/product#buy
 BOOTHでの購入には、pixivアカウントが必須です。ご了承ください。
 
 ## インストール方法
+[手動でのインストール](#手動でのインストール)と、[ネットーワークインストーラでのインストール](#ネットーワークインストーラでのインストール)の二つの方法があります。
+
 ### 手動でのインストール
+
 #### 本体
 1. 「MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
 2. 「MocapForAll_Full_vN.N.N」フォルダでMocapForAll.exeを実行します。  
@@ -77,7 +86,7 @@ Appendixは下記の4種類があります。
 - Appendix4：TensorRT mode  
   TensorRTによるGPUアクセラレーション機能を追加します。後述の通りCUDA, cuDNN, TensorRTを別途インストールする必要があります。多くの人は、標準装備のDirectMLで事足りると思います。
 
-Appendixのインストール手順：
+##### Appendixのインストール手順
 1. 「AppendixN_xxxxx_yyyyy.zip」をダウンロードして展開します。 
 2. 「MocapForAll_Full_vN.N.N\MocapForAll」を「AppendixN_xxxxx_yyyyy\MocapForAll」で上書きします。  
 3. 「Appendix4_TensorRT_mode」を使用する場合は、下記の手順を実行します。
@@ -112,7 +121,7 @@ RTX30**シリーズはサポートされていません。
 （変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
 7. システム環境変数に、変数名「ORT_TENSORRT_ENGINE_CACHE_ENABLE」を新規で追加し、その際に変数値を「1」に設定します。  
 8. システム環境変数に、変数名「ORT_TENSORRT_CACHE_PATH」を新規で追加し、その際に変数値をキャッシュファイルを保存する任意のパス（「C:\temp」など）に設定します。  
-（TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください）  
+（TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください） 　
 （環境変数は「EnvironmentVariables.png」や「EnvironmentVariables2.png」のようになります。）  
 （環境変数「Path」は「Path.png」のようになります。）  
 </details>
@@ -122,9 +131,9 @@ RTX30**シリーズはサポートされていません。
 
 2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。
 
-3. 必要なAppendixを選択します。Appendixの中身は「手動でのインストール手順」の「[付録（省略可）](#付録（省略可）)」を参照してください。
+3. 必要なAppendixを選択します。Appendixの中身は「手動でのインストール手順」の「[付録](#付録（省略可）)」を参照してください。
 
-   「Appendix4_TensorRT_mode」を使用する場合は、「[付録（省略可）](#付録（省略可）)」の「TensorRTのインストール」を参照し、必要なソフトウェアをインストールしてください。
+   「Appendix4_TensorRT_mode」を使用する場合は、「[TensorRTのインストール](#TensorRTのインストール)」を参照し、必要なソフトウェアをインストールしてください。
 
 4. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。
 
@@ -141,7 +150,7 @@ RTX30**シリーズはサポートされていません。
 
 インストール時と同じです。
 
-ただし、ダウンロードするデータを削減したい場合は、インストーラの「Select Components」画面でAppendixは特に選択せず「Main Files」のみを選択し、インストールを実行します。  
+ただし、ダウンロードするデータ量を削減したい場合は、インストーラの「Select Components」画面でAppendixは特に選択せず「Main Files」のみを選択し、インストールを実行します。  
 インストーラではファイルの削除は行わないので、以前のAppendixは残っている状態です。  
 これ以降、インストーラの「Select Components」画面ではAppendixがインストールされていない扱いになりますが、問題ありません。
 
@@ -186,15 +195,17 @@ VR機器と組み合わせて使用する場合、遅延ができるだけ小さ
 カメラ台数にほぼ比例してPCへの負荷も上昇するため、カメラを増やすとPCのスペックによってはキャプチャ結果のフレームレートが低下します。  
 まずはカメラ2台での運用から始め、死角によって問題が生じることがわかった場合にカメラの追加を検討することをおすすめします。  
 
-（参考）
+（参考）  
 [椅子に座っている人のキャプチャ-カメラ2台でのキャプチャ結果](https://twitter.com/i/status/1397023364623998977)  
 [椅子に座っている人のキャプチャ-カメラ4台でのキャプチャ結果](https://twitter.com/i/status/1397121208257110019)  
+
+
 
 ## カメラ校正
 ### カメラ校正とは？
 カメラ校正は、カメラ画像中での位置と現実世界での位置を対応付けるための情報を取得する作業です。この節では、カメラ校正で何をやっているのかの概念といくつかの注意点を説明します。  
 
-MocapForAllでは、下記の二つの情報を取得します。
+MocapForAllのカメラ校正では、下記の二つの情報を取得します。
 
 - 内部パラメータ（カメラ自体の特徴）
 - 外部パラメータ（カメラの実世界での位置）
@@ -431,18 +442,18 @@ WASDキーとマウスのドラッグで視点を移動します。
 ウィンドウ上部の「Start capture」をクリックし、二つ以上のカメラに全身を映すと、モーションがキャプチャされます。
 キャプチャ結果を観察し、下記の通りスケールを適切に調整することで、キャラクターに動きが正しく反映されるようにしていきます。　
 
-VMTでVRアプリと組み合わせて使用する場合は、後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)でスケールも併せて調整するので、ここでの調整は適当でOKです。
+Virtual Motion TrackerおよびVRアプリと組み合わせて使用する場合は、後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)でスケールも併せて調整するので、ここでの調整は適当でOKです。
 
-なお、上半身と下半身でスケールを分けているのは、2次元のキャラクターは一般に生身の人間より足が長いので、上半身と下半身で分けないとどうやっても生身の人間と合わないからです。（そのため、上半身と下半身のスケールの比は適用したいキャラクターに依存します）
+なお、上半身と下半身でスケールを分けているのは、2次元のキャラクターは一般に生身の人間より足が長いので、上半身と下半身を分けないと生身の人間のサイズと合わないからです。（そのため、上半身と下半身のスケールの比は適用したいキャラクターに依存します）
 
 #### 下半身のスケール
 
-腰、股関節、膝、足の位置に影響します。また、体全体の位置（root）もこのスケールに従います。
+腰、股関節、膝、足の位置に影響します。また、体全体の位置（root位置）もこのスケールに従います。
 
 - キャラクターが常にしゃがんでいる場合： 「Settings > Coordinates > Scale > Lower body」の値を増やします。
 - キャラクターが宙に浮いている場合： 「Settings > Coordinates > Scale > Lower body」の値を減らします。
 
-#### 上半身のスケールの効果
+#### 上半身のスケール
 
 胸、首、頭、肩、肘、手、指の位置に影響します。
 
@@ -476,18 +487,18 @@ VMTでVRアプリと組み合わせて使用する場合は、後述の[SteamVR�
 ##### スムージングのオンオフ
 
 通常オンの状態で使用しますが、キャプチャ結果を利用するアプリケーションで独自にスムージングを行う場合は、MocapForAll側でのスムージングをオフにすることがあります。
-「Settings > Animation Post Process > Smoothing on body」および「Smoothing on finger」「Smoothing on facial expression」でオンオフを設定できます。
+「Settings > Animation Post Process > Smoothing on body」および「Smoothing on finger」「Smoothing on facial expression」で、体、指、表情へのスムージングのオンオフを設定できます。
 
 ##### スムージングの強度の変更
 スムージングの強度を変更することもできます。
 ###### スムージングのしくみ
-スムージングには[1€フィルタ](http://cristal.univ-lille.fr/~casiez/1euro/)を使用しています。1€フィルタとは、端的に表現すると「速さに比例してカットオフ周波数が増加するローパスフィルタ」です。通常のローパスフィルタは、ノイズを抑えようとすると機敏な動きへ追随することができなくなってしまいますが、1€フィルタでは、**機敏な動きに対していわば動的にノイズ抑制を緩くしてやることで、低速でのノイズを抑えつつ機敏な動きへの追従性も確保する**ことができます。
+スムージングには[1€フィルタ](http://cristal.univ-lille.fr/~casiez/1euro/)を使用しています。1€フィルタとは、端的に表現すると「速さに比例してカットオフ周波数が増加するローパスフィルタ」です。通常のローパスフィルタは、ノイズを抑えようとすると機敏な動きへ追随することができなくなってしまいますが、1€フィルタでは、**機敏な動きに対してはノイズ抑制を緩くしてやることで、低速でのノイズを抑えつつ機敏な動きへの追従性も確保する**ことができます。
 
 下記の3つの項目を調整することができます。
 
-- fc0: 速さゼロにおけるカットオフ周波数。**これが小さな値であるほど、低速でのノイズが抑制される**。
-- Beta: 速さに比例してカットオフ周波数がどれだけ増加するか。**これが大きな値であるほど、機敏な動きに追随できる**。
-- fcv: 速さに対するカットオフ周波数。速さに対しては、この値で指定されるカットオフ周波数を持つ通常のローパスフィルタが適用される。
+- fc0: 速さゼロにおけるカットオフ周波数。**これが小さな値であるほど、低速でのノイズが抑制されます**。
+- Beta: 速さに比例してカットオフ周波数がどれだけ増加するか。**これが大きな値であるほど、機敏な動きに追随できます**。
+- fcv: 速さに対するカットオフ周波数。速さに対しては、この値で指定されるカットオフ周波数を持つ通常のローパスフィルタが適用されます。
 
 ###### スムージングの強度の調整手順
 - キャプチャを開始し、まず、体を動かさず真っすぐ立った時のノイズを観察します。ノイズが気になる場合は、fc0を減らします。
@@ -496,7 +507,11 @@ VMTでVRアプリと組み合わせて使用する場合は、後述の[SteamVR�
 
 ### 負荷対策
 
-使用するPC環境と用途にあわせて、負荷を下げるよう設定しましょう。
+使用するPC環境と用途にあわせて、負荷を下げるよう設定します。
+
+#### フレームレートの確認
+
+- 「Settings > Performance > Show frame rate」を**オン**にすると、現在のフレームレートがウィンドウ下部に表示されます。 
 
 #### CPUよりGPU
 
@@ -531,43 +546,226 @@ GPUを使う場合、二つの選択肢があります。TensorRTは環境準備
 - 「Settings > General > Map」で「**Minimum**」マップを選択します。
 - 「Settings > Performance > Set screen percentage to」を**オン**にし、小さな値 (たとえば 30%) を設定します。
 
+#### フレームレートの上限を設定する
+
+- 「Settings > Performance > Limit framerate to:」を**オン**にし、目標とするフレームレート (たとえば 30FPS) を設定します。 
+    MocapForAllはこのフレームレートを上限として動作します。
+
 
 
 # 使い方２：キャプチャしたモーションの利用編
 
 ## VMTによるSteamVR連携
-### Virtual Motion Trackerのインストール、設定
+gpsnmeajp様が作成した「[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)」と組み合わせて使用することで、MocapForAllでキャプチャした結果を仮想トラッカーとしてSteamVRで使用することができます。
+仮想トラッカーを用いることで、例えばVRChatでフルボディトラッキングを実現することができます。
+
+Virtual Motion Tracker は MocapForAll とは別のプログラムであることに注意してください。Virtual Motion Tracker と MocapForAll を一緒に利用して発生したいかなる問題についても、Virtual Motion Tracker の作成者様に問い合わせしないでください。
+
+### Virtual Motion Trackerのインストール
+
+- Virtual Motion Tracker を https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/ の通りにインストールします。
+  - (準備中)~~後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で[自動調整機能を使う場合](#自動調整機能を使う場合)は、Virtual Motion Trackerは MocapForAll向けに改造したバージョンを使用する必要があります。こちらからダウンロードし、上記のセットアップ手順と同じ手順でインストールしてください。また、MocapForAllはv1.10以降を使用する必要があります。~~
+
 ### MocapForAllのVMT送信設定
+
+- 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
+  - 送信先が同じPCの場合：「127.0.0.1」
+  - 送信先が別のPCの場合： 送信先のPCのIPアドレス（コマンドプロンプトを開いて、"ipconfig /all" で確認できます）
+- 「Settings > Data export > VMT protocol > Send tracking points」をオンにします
+- 「Settings > Data export > VMT protocol > Send tracking points」のポートを「39570」にします
+- 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の必要な箇所をオンにします
+  - 例えばVRChatで使用する場合は、「Pelvis」と「Feet」をオンにします
+    - 「Pelvis」と「Feet」については、それぞれの左横の「>」をクリックすると、仮想トラッカー位置のオフセットを調整できます。
+
+下記設定については、好みに応じてオンオフを決定してください。まずはオンで試し、動きにこだわりたい場合にオフを試すことをおすすめします。
+
+- 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」
+
+  - **オフ**にすると、各部位の実際のトラッキング位置が、そのまま各部位の仮想トラッカーの位置として使われます。
+    - ヘッドマウントディスプレイに対する、各部位の仮想トラッカーの位置情報の**遅延がそのまま見えてしまう**状態になります。  
+      (例えば歩き出しは、頭だけが先行し、残りの部位が後からついてくるような見た目になります)
+    - 後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で、**スケールと位置を適切に設定**する必要があります。
+      (スケールが一致していない場合、部屋の中での移動に応じてヘッドマウントディスプレイと各部位の水平方向の位置がずれます)
+
+  - **オン**にすると、頭と各部位の相対位置が、ヘッドマウントディスプレイと各部位の相対位置に変換されて仮想トラッカーの位置に使われます。
+    - ヘッドマウントディスプレイに対して、各部位の仮想トラッカーの位置情報の**遅延が目立ちにくくなります**。  
+      (例えば歩き出しは、頭に連れて各部位が横滑りするような見た目になります)
+    - 後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で、**スケールは適当でOK、位置の設定は不要**になります。
+
 ### SteamVRとMocapForAllの座標合わせ
-#### HMDへの追随設定をオフにする場合
+
+SteamVRでトラッキングされているHMDおよびコントローラの座標系と、MocapForAllでトラッキングされている体の位置の座標系は、そのままでは一致しません。これらを一致させるよう、手動または自動で調整する必要があります。
+
+#### 手動で調整する場合
+
+- 準備
+  - MocapForAll ウィンドウ上部の「Start capture」をクリックし、モーションのキャプチャを開始します。
+  - ヘッドマウントディスプレイを被り、SteamVR Homeを含むSteamVRで動いているアプリを終了し、SteamVRのデフォルト画面で仮想トラッカーを視認できる状態にします。
+
+- スケールの調整
+  - MocapForAllで
+    - 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の「Head」をオンにします。
+    - 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」をオフにします。
+  - 自分の目線の高さと、「Head」の仮想トラッカーの高さが一致するように、「Settings > Coordinates > Scale > Upper body」および「Settings > Coordinates > Scale > Lower body」の値を設定します。「Upper body」と「Lower body」は基本的に同じ値にします。
+  
+- 回転の調整
+  - MocapForAllで
+    - 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の「Feet」をオンにします。
+    - 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」をオンにします。
+  - 自分の足を前後に動かし、その動く向きが足元の「Feet」の仮想トラッカーの動く向きと一致するように、「Settings > Coordinates > Coord. rotation」の値を設定します。
+  
+- 位置の調整
+
+  - MocapForAllで
+    - 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の「Feet」をオンにします。
+    - 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」をオフにします。
+
+  - 自分の足の位置と「Feet」の仮想トラッカーの位置が一致するよう、「Settings > Coordinates > Origin position」の値を設定します。
+
+#### 自動調整機能を使う場合
+
+(準備中)~~[Virtual Motion Trackerのインストール](#Virtual Motion Trackerのインストール)に記載の通り、この機能を使うには、Virtual Motion TrackerがMocapForAll向けに改造したバージョンである必要があります。また、MocapForAllはv1.10以降を使用する必要があります。~~
+
+- ~~MocapForAllで、ウィンドウ上部の「Align coord. to VR」をクリックします。~~
+- ~~ヘッドマウントディスプレイを被り、SteamVRが起動している状態にします。~~
+- ~~SteamVRとMocapForAllの両方でトラッキングが成立する位置に立ちます。~~
+- ~~体の動きを止めます。うまくいくと効果音がなります。（ヘッドマウントディスプレイとMocapForAllのトラッキングの位置関係を取得した合図です）~~
+- ~~適当な方向に一歩動き、再度体の動きを止めます。うまくいくと効果音がなります。~~
+- ~~上記を二回繰り返すと、自動的に「Settings > Coordinates」の値が更新され、SteamVRとMocapForAllの座標が一致した状態になります。~~
+
 ## VMCプロトコルによるアプリ連携
 ### VRMモデル読み込み
 
+- VMCプロトコル連携先と同じVRMモデルを読み込みます。  
+  VRMモデルを読み込むには、VRMファイルをMocapForAllのウィンドウにドラッグ&ドロップしてください。
+
 ### モーションデータの送信
 
+- 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
+  - 送信先が同じPCの場合：「127.0.0.1」
+  - 送信先が別のPCの場合： 送信先のデバイスのIPアドレス
+- 「Settings > Data export > VMC protocol > Send bones」をオンにします
+- 「Settings > Data export > VMT protocol > Send bones」のポートを、送信先のポートに合わせて設定します
+
+ボーン（/VMC/Ext/Bone/Pos）としてではなく、トラッカー（/VMC/Ext/Tra/Pos）としてデータを送信したい場合は、下記を設定します。  
+（例えば、VirtualMotionCaptureにデータを送信するにはこの設定が必要です）
+
+- 「Settings > Data export > VMC protocol > Send bones > As trackers (/VMC/Ext/Tra/Pos) 」をオンにします
+
 ### 表情モーフデータの受信・送信
+
+表情モーフデータを受信するには、下記の通り設定します。
+
+- 「Settings > Data export > VMC protocol > Receive facial morphs」をオンにします
+- 「Settings > Data export > VMC protocol > Receive facial morphs」のポートを、送信元のアプリが指定している送信先ポートに合わせて設定します
+- 「Settings > Data export > VMC protocol > Receive facial morphs > From other device」を下記の通り設定します。
+  - 送信元が同じPCの場合：オフ
+  - 送信元が別のデバイスの場合：オン
+
+受信した表情モーフデータは、[モーションデータの送信](#モーションデータの送信)の設定がされていれば、そのまま送信されます。
+
 ## BVH形式での書き出し
-### ボーン構造はVRoid準拠
+### ボーン構造はVRM準拠
+
+MocapForAll上でVRMモデルにアニメーションをリターゲットした上で、BVH形式でアニメーションをエクスポートするしくみとしています。  
+そのため、BVH形式でのデータ書き出し時は、自動的にVRMを使用するモードに切り替わります。
+
+VRMモデルをお持ちでない場合は、実際にモデルをロードせずに、「Settings > General > Character」で「VRM runtime load」を選択してください。  
+ダミーのVRMモデルがバックグラウンドで使用されます。
+
+### BVH形式での書き出し方法
+
+- 「Settings > Data export > Record to BVH file」を有効にします。
+  - 「Settings  > General > Character」が「VRM runtime load」に自動的に設定されます。
+- 「Start capture」をクリックすると、BVH形式でのデータ保存が開始されます。
+- 「Stop capture」をクリックすると、最終的なBVHファイルが生成されます。
+  - 無料試用版の場合は、300フレーム経過時点で自動的にBVHファイルが生成され、データ保存が停止されます。
+
 ### 長さの単位はメートル
+
+生成されるBVHファイルのボーンの長さの単位はメートルとしています。読み込み先のアプリケーションで単位を適切に設定してください。
+
 ## UE4, UE5, Unityへのデータ連携具体例
 ### VMTプロトコルでの直接連携プラグイン
+
+VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UnrealEngine4, UnrealEngine5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。
+
+使い方の詳細は下記をご覧ください。
+
+- [UE4版データ受信プラグインの使い方](https://github.com/Akiya-Research-Institute/MocapForAll-Receiver-Plugin-for-UE4/wiki)
+- [UE5版データ受信プラグインの使い方](https://github.com/Akiya-Research-Institute/MocapForAll-Receiver-Plugin-for-UE5/wiki)
+- Unity版：  MocapForAllで下記の通り設定します
+  - 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
+    - 送信先が同じPCの場合：「127.0.0.1」
+    - 送信先が別のPCの場合： 送信先のPCのIPアドレス（コマンドプロンプトを開いて、"ipconfig /all" で確認できます）
+  - 下記の何れかを設定します。
+    - 「Settings > Data export > VMT protocol > Send bones」をオンにし、ポートを送信先に合わせて設定します
+    - 「Settings > Data export > VMT protocol > Send tracking points」をオンにし、ポートを送信先に合わせて設定します
+
 ### VMC4UE、EVMC4Uによる連携
+
+- [VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、MocapForAllの設定を行います。
+- VMC4UE
+  - https://github.com/HAL9HARUKU/VMC4UE/wiki に記載の「UE4 の使い方」の通りUE4の設定を行い、UE4上でPlayを実行します。（最後の「VirtualMotionCapture の使い方」は不要）
+- EVMC4U
+  - https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity/wiki/How-to-use#externalreceiverpack%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%E3%81%8B%E3%82%93%E3%81%9F%E3%82%93 に記載の「0. Unityを準備する」から「4. 再生して実行」を実施します。
 
 # 使い方３：その他の設定編
 ## 手と顔のキャプチャ
+- 「Settings > General > Capture hand」をオンにすると、指の動きをキャプチャします
+- 「Settings > General > Capture face」をオンにすると、顔の表情をキャプチャします
+
+上記はいずれも実験的な機能です。処理負荷が高いこと、精度が低いことに注意してください。
+
 ### キャプチャ時のトリミングのサイズ
+
+「Settings > Advanced > Cropping size for hand」「Cropping size for face」から、手と顔のキャプチャ時に画像を切り抜いてAIへの入力とする際のサイズを設定できます。人によって手や顔の大きさが異なるため、この値を調整すると精度が向上することがあります。
+
 ### 顔のモーフターゲット名の設定
-## キャラクターの追随
+
+VRM モデルを使用している場合にのみ、顔のモーフターゲット名を指定することができます。
+
+- 「Settings > Advanced > Specify facial morph target names」をオンにします
+- 各モーフターゲットの名前を入力します。
+
+## キャラクターへの視点の追随
+
+- 「Settings > General > Look at character」をオンにすると、視点がキャラクターの動きに追随します
+
+## トラッキング位置の表示・非表示
+
+- 「Settings > General > Draw tracking points」で、トラッキング位置を表す黄色い四角形の表示をオンオフできます
+
 ## 言語
+
+- 「Settings > General > Language」で、使用する言語を設定できます。現状、日本語と英語に対応しています。
+
 ## 設定のリセット
+
+すべての設定をリセットするには、「C:\Users\【ユーザ名】\AppData\Local\MocapForAll」を削除します。
+
+MocapForAllが何らかの原因で起動しなくなった場合、設定をリセットすると起動することがあります。
 
 # FAQ
 ## カメラが認識されません
+
+- [カメラ制御フレームワークの選択](#カメラ制御フレームワークの選択)で、UE4 media playerを選択します
+  - Image sizeから、異なるフォーマットを指定してみてください
+- カメラ制御フレームワークの選択で、Direct Showを選択します
+  - カメラの仕様に基づき、適切なImage sizeを指定してください
+
+いずれでも動作しない場合、残念ですがMocapForAllでそのカメラは使用できません。
+
 ## 同機種のカメラ複数が認識されません
 同機種のカメラをPCに接続する場合、アプリ内のカメラ選択のプルダウン内に一部のカメラが表示されない（検出されない）問題がございます。その場合は表示されないカメラデバイスにレジストリエディタから任意のFriendlyNameを設定すると認識される可能性がございます。  
 FriendlyNameの設定・変更の方法はお使いの環境により異なりますので検索等で各自お調べください。レジストリの書換となりますのでバックアップを取るなど対策をお勧めいたします。  
 
 ## 仮想カメラが認識されません
+
+
+
+[カメラ制御フレームワークの選択](#カメラ制御フレームワークの選択)で、Direct Showを選択します
+
 ## モノクロのカメラは使えますか
 いいえ、このアプリではモノクロのカメラは使用できません。RGBカメラをご使用ください。  
 ## ARマーカが認識されません
