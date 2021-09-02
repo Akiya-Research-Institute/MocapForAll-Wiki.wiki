@@ -44,18 +44,25 @@
 ### 安い（9999円）
 予算が限られているインディーズでの製作活動、教育目的や社内での利用などに選択肢として加えることができます。	
 ## MocapForAllでできること
-キャプチャ結果を、VMTプロトコル(※1)および[VMCプロトコル](https://protocol.vmc.info/)(※2)でネットワーク上にリアルタイムに出力することができます。また、キャプチャ結果をBVH形式のファイルに保存することができます。
+キャプチャ結果を、VMTプロトコル(※1) および [VMCプロトコル](https://protocol.vmc.info/) でネットワーク上に(※2)リアルタイムで出力することができます。また、キャプチャ結果をBVH形式のファイルに保存することができます。
 
-(※1 ここでの「VMTプロトコル」とは、[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/) の通信で使用されるメッセージのフォーマットを指します。Virtual Motion Trackerの公式HPでは「VMTプロトコル」という呼称は用いられていませんが、MocapForAllでは便宜上「VMTプロトコル」という呼称を使用しています)
-
-(※2 VMTプロトコルもVMCプロトコルも、UDP/OpenSound Controlにより通信を行います)
+> (※1 ここでの「VMTプロトコル」とは、[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/) の通信で使用されるメッセージのフォーマットを指します。Virtual Motion Trackerの公式HPでは「VMTプロトコル」という呼称は用いられていませんが、MocapForAllでは便宜上「VMTプロトコル」という呼称を使用しています)
+>
+> (※2 VMTプロトコルもVMCプロトコルも、UDP/OpenSound Controlにより通信を行います)
+>
 
 これらにより下記に述べるような利用が可能であるとともに、いずれの出力仕様も公開されたものであるため、自身で受信側のプログラムを製作することも可能です。
 
 <img src="App-Overview.png" alt="App-Overview" style="zoom: 80%;" /> 
 
 ### Virtual Motion TrackerによるSteamVR連携
-[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)を介して、SteamVRで動作するアプリケーションで仮想トラッカーとして使うことができます。
+[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)を介して、キャプチャ結果を仮想トラッカーとしてSteamVRで動作するアプリケーションで使うことができます。
+
+### UE4, UE5, Unityへのデータ連携
+
+UnrealEngine4, UnrealEngine5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することができます。   
+VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UE4, UE5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。  
+また、[VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、VMCプロトコルを用いて、EVMC4UやVMC4UEによる連携も可能です。
 
 ### VMCプロトコルによるアプリ連携
 VMCプロトコルを介して、様々なアプリケーションに情報を連携することができます。動作確認済みのアプリケーションは下記の通りです。
@@ -65,11 +72,6 @@ VMCプロトコルを介して、様々なアプリケーションに情報を�
 - [EVMC4U](https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity)へのボーンと表情モーフの送信
 - [VMC4UE](https://github.com/HAL9HARUKU/VMC4UE)へのボーンと表情モーフの送信
 
-### UE4, UE5, Unityへのデータ連携
-UnrealEngine4, UnrealEngine5, Unityへキャプチャ結果を送信し、ゲーム開発や映像製作に利用することができます。   
-VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UE4, UE5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。  
-また、[VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、VMCプロトコルを用いて、EVMC4UやVMC4UEによる連携も可能です。
-
 ### BVH形式での書き出し
 BVH形式ファイルでキャプチャ結果を保存することができます。Blender等で利用できます。
 # MocapForAllのインストール方法
@@ -78,10 +80,14 @@ BVH形式ファイルでキャプチャ結果を保存することができま�
 BOOTHにて無料体験版配布しています。  
 https://akiya-souken.booth.pm/items/3026474
 
-こちらで有料版購入前に、有用性をご確認いただけます。また有料版の購入には、無料体験版の試用が条件となります。購入をご検討の方は、まずはこちらをダウンロードください。  
+有料版の購入には、無料版の試用が条件となります。購入をご検討の方は、まずはこちらをダウンロードして動作確認を行ってください。  
+無料版では、キャプチャ結果を外部にエクスポートする機能に制限が設けられています。
+
+- VMTプロトコル、VMCプロトコルでのデータ送信は、10秒ごとに送信の停止・再開が繰り返されます
+- BVHファイルは、300フレームまでに制限されます
 
 ### 有料版
-購入前に、無料体験版でソフトウェアがお客様の環境で問題なく動作することを必ずご確認ください。  
+購入前に、無料試用版でソフトウェアがお客様の環境で問題なく動作することを必ずご確認ください。  
 購入前に下記URLへお進みいただき、利用規約を必ずご確認ください。  
 同意いただける場合は、購入用パスワードが入手でき、BOOTHの購入ページへお進みいただけます。  
 https://vrlab.akiya-souken.co.jp/product#buy
@@ -106,9 +112,9 @@ Appendixは下記の4種類があります。
 - Appendix1：Precision mode  
   精度重視の「Precision」モードが使えるようになります。処理負荷が非常に高いため、VRアプリ等との併用はおすすめできません。
 - Appendix2：HDRI maps  
-  MocapForAllの背景に、[HDRI Haven](https://hdrihaven.com)の HDRI画像を用いたいくつかのマップを追加します。MocapForAll単独で動かして遊ぶ（そんな用途あるかしら？）で使えるかもしれません。
+  [HDRI Haven](https://hdrihaven.com)の HDRI画像を背景に用いたいくつかのマップを追加します。MocapForAll単独で動かして遊ぶ（そんな用途あるかしら？）のに使えるかもしれません。
 - Appendix3：MetaHuman character  
-  MocapForAllで動かすキャラクターに、Epic Games の MetaHuman Creator によって作成されたキャラクターを追加します。MocapForAll上でのキャプチャ精度の確認に使用します。
+  Epic Games の MetaHuman Creator によって作成されたキャラクターを追加します。MocapForAll上でのキャプチャ精度の確認に使用します。
 - Appendix4：TensorRT mode  
   TensorRTによるGPUアクセラレーション機能を追加します。後述の通りCUDA, cuDNN, TensorRTを別途インストールする必要があります。多くの人は、標準装備のDirectMLで事足りると思います。
 
@@ -402,7 +408,7 @@ MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタ�
 
 
 
-4. 体の動きを使う方法
+4. 体の動きを使う方法  
     少なくとも二つのカメラが同時に人を映せるようにカメラを設置します。
 
     MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Human motion**」を選択します。  
@@ -535,13 +541,13 @@ Virtual Motion TrackerおよびVRアプリと組み合わせて使用する場�
 
 使用するPC環境と用途にあわせて、負荷を下げるよう設定します。
 
+![Settings-General+Performance](Settings-General+Performance.png)  
+
 #### フレームレートの確認
 
 - 「Settings > Performance > Show frame rate」を**オン**にすると、現在のフレームレートがウィンドウ下部に表示されます。 
 
 #### CPUよりGPU
-
-![Settings-General](Settings-General.png)　
 
 MocapForAllではAIを使って人の姿勢を推定しています。AIの計算は、多くの場合、CPUよりGPUを使う方が高速です。
 「Settings > General > Run DNN on」から、CPUを使うかGPUを使うかを選択できます。また、GPUが複数ある場合は、どのGPUを使うかも選択できます。
@@ -589,10 +595,13 @@ Virtual Motion Tracker は MocapForAll とは別のプログラムであるこ�
 
 ### Virtual Motion Trackerのインストール
 
-- Virtual Motion Tracker を https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/ の通りにインストールします。
-  - (準備中)~~後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で[自動調整機能を使う場合](#自動調整機能を使う場合)は、Virtual Motion Trackerは MocapForAll向けに改造したバージョンを使用する必要があります。こちらからダウンロードし、上記のセットアップ手順と同じ手順でインストールしてください。また、MocapForAllはv1.10以降を使用する必要があります。~~
+- Virtual Motion Tracker を [セットアップ手順](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/) の通りにインストールします。
+  - (準備中)　~~後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で[自動調整機能を使う場合](#自動調整機能を使う場合)は、Virtual Motion Trackerは MocapForAll向けに改造したバージョンを使用する必要があります。こちらからダウンロードし、上記のセットアップ手順と同じ手順でインストールしてください。また、MocapForAllはv1.10以降を使用する必要があります。~~
+- 一部のアプリケーションでVMTを利用するには、[コントローラーバンディングの設定](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/advanced/#how-to-set-the-controller-bainding)を行う必要があります。
 
 ### MocapForAllのVMT送信設定
+
+![Settings-DataExport-VMT-SteamVR](Settings-DataExport-VMT-SteamVR.png)  
 
 - 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
   - 送信先が同じPCの場合：「127.0.0.1」
@@ -663,9 +672,13 @@ SteamVRでトラッキングされているHMDおよびコントローラの座�
 ### VRMモデル読み込み
 
 - VMCプロトコル連携先と同じVRMモデルを読み込みます。  
-  VRMモデルを読み込むには、VRMファイルをMocapForAllのウィンドウにドラッグ&ドロップしてください。
+  VRMモデルを読み込むには、キャプチャを停止した状態で、VRMファイルをMocapForAllのウィンドウにドラッグ&ドロップしてください。  
+
+<img src="Settings-General-Character-VRM.gif" alt="Settings-General-Character-VRM" style="zoom:50%;" />　　
 
 ### モーションデータの送信
+
+![Settings-DataExport-VMC](Settings-DataExport-VMC.png)　　
 
 - 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
   - 送信先が同じPCの場合：「127.0.0.1」
@@ -700,6 +713,8 @@ VRMモデルをお持ちでない場合は、実際にモデルをロードせ�
 ダミーのVRMモデルがバックグラウンドで使用されます。
 
 ### BVH形式での書き出し方法
+
+![Settings-DataExport-BVH](Settings-DataExport-BVH.gif)
 
 - 「Settings > Data export > Record to BVH file」を有効にします。
   - 「Settings  > General > Character」が「VRM runtime load」に自動的に設定されます。
