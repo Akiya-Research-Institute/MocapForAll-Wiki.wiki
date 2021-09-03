@@ -295,167 +295,174 @@ In MocapForAll, there are 4 methods to get extrinsic parameters. Please note tha
 
 
 
-### カメラ校正の準備1：ARマーカの印刷
-カメラ校正を行うためには、「位置がわかっている現実世界の座標がカメラ画像上でどこにあるか」を知る必要があります。そこで、下記に述べる「特定の画像」を実際に使うカメラで撮影してもらい、その撮影結果から上述のカメラの情報をアプリ側で算出する、ということを行います。  
-この節では、カメラ校正の準備として、これらの画像を印刷していきます。
+### Preparation for camera calibration 1: Print AR markers
+In order to calibrate a camera, it is necessary to "find the positions of points in the camera image whose positions in the real world are known". To do that, you need to take pictures of the "specific images" described below with the camera that actually you are using, so that the application can calculate the before-mentioned camera information from the pictures.  
 
-#### 内部パラメータの取得で使う画像の印刷
-[この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png)を使います。  
-まだカメラを部屋の中で固定していない場合は、印刷は不要です。この画像をPCのディスプレイに表示して使います。  
-すでにカメラを固定済みの場合は、上記の画像をA4程度の大きさで印刷してください。大きさは厳密である必要はありません。ダンボールなどに貼り付けて平面の状態を保てるようにしておいてください。  
+In this section, we will print the specific images in preparation for camera calibration.
+
+#### Print the image for intrinsic parameter calibration
+We will use [this image](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png).  
+If you haven't fixed the camera in the room yet, you don't need to print it out. We will use the above image by showing on the PC display.  
+If you have already fixed the camera, print the above image in A4 size. The size does not have to be exact. Then tape it to a cardboard box to keep it flat.  
 ![Camera-Calibration-Intrinsic-Marker](Camera-Calibration-Intrinsic-Marker.jpg)  
 
-#### 外部パラメータの取得で使う画像の印刷
-先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、使用する画像が異なります。
+#### Print the image for extrinsic parameter calibration
+The image differs depending on the [4 methods to get extrinsic parameters](#4-methods-to-get-extrinsic-parameters) explained before.
 
-1. ChArUcoボードを使うやり方  
-[この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/ExtrinsicCalibration.png)を使います。これを**できればA2以上**のサイズで印刷してください。  
-「A2で印刷できるプリンタがない！」という場合（私もです）、画像を二つにわけてA3用紙2枚に印刷し、テープでくっつけるのがおすすめです。  
-![Camera-Calibration-Extrinsic-Marker-Charuco](Camera-Calibration-Extrinsic-Marker-Charuco.jpg)  
-このようにダンボールなどに貼り付け、きれいな平面の状態を保てるようにしておくと、後々まで使い続けることができます。  
-（上の写真のものは3か月ほど使い込んでいますが、現役です)
-2. ArUcoクラスターを使うやり方  
-    [このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/ArucoMarkers.zip)にある"ArucoMarker0.png"と"同1"、"同2"を使います。これをA4かA3サイズで印刷してください。それほど広くない部屋ならA4で十分です。  
+Either way, the size does not have to be exact.
+
+1. Method using ChArUco board  
+    We will use [this image](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/ExtrinsicCalibration.png). Print this in a size of **A2 or larger**.  
+    You don't have a printer which can print A2? (Me too) Then, it is recommended to divide the image into two pieces, print them on two sheets of A3 paper, and tape them together.  
+    ![Camera-Calibration-Extrinsic-Marker-Charuco](Camera-Calibration-Extrinsic-Marker-Charuco.jpg)  
+    If you tape it on a cardboard like this so that it keeps in a clean flat state, you can continue to use it for a long time.  
+    （The one in the photo above has been used for about 3 months, but it is still good to use.)
+2. Method using ArUco cluster  
+    We will use "arucoMarker0.png", "(same)1.png" and "(same)2.png" in [this zip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/ArucoMarkers.zip). Print them in A4 or A3. A4 is enough for a room that is not very large.   
     ![Camera-Calibration-Extrinsic-Marker-Aruco](Camera-Calibration-Extrinsic-Marker-Aruco.jpg)  
-3. Diamondクラスターを使うやり方  
-    [このzip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/DiamondMarkers.zip)にある"diamondMarker0.png"およびそれ以降を使います。「1.ChArUcoボードを使うやり方」と同様に、A2以上のサイズで印刷してください。 ![Camera-Calibration-Extrinsic-Marker-Diamond](Camera-Calibration-Extrinsic-Marker-Diamond.jpg)
-4. 人の動きを使うやり方  
-    特に準備するものはありません。
+3. Method using Diamond cluster  
+    We will use "diamondMarker0.png" and others in [this zip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/DiamondMarkers.zip). Print them in A2 or larger in the same way as "1. Method using ChArUco board".  
+    ![Camera-Calibration-Extrinsic-Marker-Diamond](Camera-Calibration-Extrinsic-Marker-Diamond.jpg)
+5. Method using human motion  
+    There is nothing to prepare.
 
 
 
-### カメラ校正の準備2：マーカのサイズの計測
-外部パラメータの取得で使う画像については、実際に印刷された画像のサイズを測る必要があります。これがキャプチャされた動きのスケールの基準になります。  
-先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、下記の通り計測する箇所が異なります。  
+### Preparation for camera calibration 2: Measure the marker size
+You need to measure the size of the actual printed image for extrinsic parameter calibration. The measured values will be used to define the scale of the captured movement.  
+The part to measure differs depending on the [4 methods to get extrinsic parameters](#4-methods-to-get-extrinsic-parameters) explained before.
 
-1. ChArUcoボードを使うやり方  
+1. Method using ChArUco board  
 ![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ChArUco_board_(default).png)   
-上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **ChArUco board** [m]」に入力します。単位はメートルです。  
+Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **ChArUco board** [m]". The unit is meters.  
 ![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Settings-Calibration.png)   
 
-2. ArUcoクラスターを使うやり方  
+2. Method using ArUco cluster    
 ![Which_side_to_measure_-_ArUco_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ArUco_marker.png)  
-上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **ArUco marker** [m]」に入力します。単位はメートルです。
+Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **ArUco marker** [m]". The unit is meters.
 
-3. Diamondクラスターを使うやり方  
+3. Method using Diamond cluster  
 ![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)  
-上記の赤矢印の長さを測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **Diamond marker** [m]」に入力します。単位はメートルです。
+Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **Diamond marker** [m]". The unit is meters.
 
-4. 人の動きを使うやり方  
-自身の身長を測ります。計測結果をMocapForAllの「Settings > Calibration > Maker size (affects to coord. scale) > **Human hight** [m]」に入力します。単位はメートルです。
+4. Method using human motion  
+Measure the height of your body. Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **Human hight** [m]". The unit is meters.
 
 
-### カメラの接続
-少なくとも2台のカメラをPCに接続します。  
-MocapForAllのウィンドウ上部の「Add camera」ボタンを使用するカメラの数だけクリックします。  
-「Camera:」の横のプルダウンボックスを選択し、接続したカメラを探します。   
+### Connect cameras
+Connect at least 2 cameras to your PC.  
+Click "Add camera" button at the top of the MocapForAll window.   
+Select the combo box next to "Camera:" to find the connected camera.   
  ![Camera-Add](Camera-Add.gif)
 
-「Image size」横のボックスにサイズを入力し「Apply」をクリックすると、カメラの画像サイズを変更できます。（カメラが指定された画像サイズをサポートしている必要があります。）
-カメラの画像サイズの変更に失敗することがありますが、その場合はカメラを閉じてから少し待って、再度お試しください。
+You can change the image size of the camera by entering the dimensions and clicking "Apply" if camera supports the specified image size.
+Somtimes it fails to change the image size. In that case, please close camera, wait for a moment, and try again.
 
-画像の左右反転ができます。一部のカメラはデフォルトで画像が鏡像になっていることに注意してください。画像が鏡像になっているとARマーカが読み込めません。
+You can flip the image horizontally. Note that some cameras have a mirror image by default. If the image is a mirror image, the AR marker cannot be read.  
 
-画像の回転ができます。キャプチャ開始時点は人が真っすぐ立っている画像でなければ認識できないので、カメラの設置状況に合わせて画像を適切に回転しておいてください。
+You can rotate the image. At the start of capture, only an image in which a person is standing upright can be recognized, so rotate the image appropriately according to the actual orientation of the camera.
 
 
-#### カメラ制御フレームワークの選択
-MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押すと、カメラの制御に使うフレームワークを選択できます。    
+#### Select camera control framework
+You can select the framework to use to control the camera by pressing the "▼" next to "Add camera" at the top of the MocapForAll window.    
 
  ![Camera-Add-Framework](Camera-Add-Framework.png)
 
-- **Direct show:** Microsoftのメディアフレームワーク。OBS-VirtualCamプラグインが使えます。
-- **UE4 media player:** UE4のメディアフレームワーク。高解像度での性能に優れています。一部のカメラは動作しないようです。
+- **Direct show:** Microsoft's media framework. You can use the OBS-VirtualCam plugin.
+- **UE4 media player:** UE4's media framework. Better performance at high resolution. Some cameras don't work.
 
-UE4 media playerで動作するカメラならば、そちらがおすすめです。動作しない場合はDirect Showを使いましょう。
+If the camera works with UE4 media player, it is recommended to use it. If it doesn't work, use Direct Show.
 
 
-### 内部パラメータのカメラ校正手順
-[内部パラメータの取得で使う画像の印刷](#内部パラメータの取得で使う画像の印刷)で画像を印刷していない場合は、[この画像](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png)を任意のアプリで画面にできるだけ大きく表示します。
+### Calibrate intrinsic parameters
+If you have not printed the image in [Print the image for intrinsic parameter calibration](#Print-the-image-for-intrinsic-parameter-calibration) section, display [this image](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png) on your PC's screen as large as possible.
 
-MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタンをクリックします。  
-10秒間程度、さまざまな角度からカメラで画像を写してください。カメラを固定済みの場合は、カメラでなく画像の方を動かします。  
-カメラ校正が完了すると、アプリの画面上に内部パラメータが表示され、「Intrinsic  ☑Calibrated」となります。
+In MocapForAll, click "Start" button under "Camera > Calibration > Intrinsic".   
+Take images with the camera from various angles for about 10 seconds. If the camera is already fixed, move the image instead of the camera.  
+When calibration is completed, intrinsic parameters will be displayed on the app's screen and "Intrinsic  ☑Calibrated" will be shown.  
 
 ![Camera-Calibration-Intrinsic-Execution](Camera-Calibration-Intrinsic-Execution.gif)　
 
-完了したら「Save」からカメラ校正結果を保存しておきます。
+Save the camera calibration result from "Save".
 
-### 外部パラメータのカメラ校正手順
+### Calibrate extrinsic parameters
 
-先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、手順が異なります。
+The procedure differs depending on the [4 methods to get extrinsic parameters](#4-methods-to-get-extrinsic-parameters) explained before.
 
-1. ChArUcoボードを使うやり方  
-    [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。これがモーションキャプチャの原点になります。  
-    床に置いた画像が見える場所にカメラを設置します。  
+1. Method using ChArUco board  
+    Place the image printed in [Print the image for extrinsic parameter calibration](#Print-the-image-for-extrinsic-parameter-calibration) section on the floor. This will be the origin of the captured motion.  
+    Place the cameras where they can see the placed image.  
   
-    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ChArUco board (default)**」を選択します。
-    「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「Extrinsic  ☑Calibrated」となります。
+    In MocapForAll, select "**ChArUco board (default)**" in "Settings > Calibration > Extrinsic calibration method".  
+    Click "Start" button under "Camera > Calibration > Extrinsic".  When calibration is completed, extrinsic parameters and the camera position will be displayed, and it will shows "Extrinsic  ☑Calibrated".  
   
-    マーカの読み取りがうまく実施できない場合は、[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を試してみてください。
+    If it does not read the AR marker properly, try [If the marker cannot be read properly](#If-the-marker-cannot-be-read-properly).
 
     ![Camera-Calibration-Extrinsic-Execution-Charuco](Camera-Calibration-Extrinsic-Execution-Charuco.gif)
     
     
     
-2. ArUcoクラスターを使う方法  
-    [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。「arucoMarker0.png」がモーションキャプチャの原点になります。  
-    床に置いた画像が見える場所にカメラを設置します。  
-
-    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**ArUco cluster**」を選択します。
-    「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。マーカの位置関係がスキャンされ、しばらくすると3Dビューポート上にマーカが表示されます。
-
-    マーカがスキャンできたら「Stop scanning」をクリックし、次に「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「Extrinsic  ☑Calibrated」となります。  
-
-    マーカの読み取りがうまく実施できない場合は、[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を試してみてください。
-
+2. Method using ArUco cluster   
+    
+    Place the images printed in [Print the image for extrinsic parameter calibration](#Print-the-image-for-extrinsic-parameter-calibration) section on the floor. "arucoMarker0.png" will be the origin of the captured motion.  
+    Place the cameras where they can see the placed images.  
+    
+    In MocapForAll, select "**ArUco cluster**" in "Settings > Calibration > Extrinsic calibration method".  
+    Click "**Scan markers**" button under "Camera > Calibration > Extrinsic".  This will scan the relative positions of the markers. After a while, the markers will appear in the 3D viewport.
+    
+    After all markers appeared, click "**Stop scanning**" and then "**Start**" under "Camera > Calibration > Extrinsic".  When calibration is completed, extrinsic parameters and the camera position will be displayed, and it will shows "Extrinsic  ☑Calibrated".  
+    
+    If it does not read the AR marker properly, try [If the marker cannot be read properly](#If-the-marker-cannot-be-read-properly).
+    
     ![Camera-Calibration-Extrinsic-Execution-Aruco](Camera-Calibration-Extrinsic-Execution-Aruco.gif)
     
     
     
-3. Diamondクラスターを使う方法  
-    [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を、カメラのフレームに収まる程度の距離をおいて配置します。同一平面内にある必要はありません。「diamondMarker0.png」がモーションキャプチャの原点になるので、これは床面に置きます。
+3. Method using Diamond cluster 
 
-    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Diamond cluster**」を選択します。
+    Place the images printed in [Print the image for extrinsic parameter calibration](#Print-the-image-for-extrinsic-parameter-calibration) section at a distance that fits in a frame of the camera. It does not have to be in the same plane. "diamondMarker0.png" will be the origin of the captured motion, so place this on the floor.  
 
-    任意のカメラの一つで「Camera > Calibration > Extrinsic」の下の「Scan markers」ボタンをクリックします。そのカメラで、「diamondMarker0.png」を映します。次に「diamondMarker0.png」といずれかのマーカを同時に映してしばらくその状態を維持します。しばらくすると「diamondMarker0.png」を原点としてもう一つのマーカの位置が確定し、当該マーカが3Dビューポート上に表示されます。
+    In MocapForAll, select "**Diamond cluster**" in "Settings > Calibration > Extrinsic calibration method".  
+    Click "**Scan markers**" button under "Camera > Calibration > Extrinsic" in one of the cameras. Take pictures of "diamondMarker0.png" and one of the markers at the same time. After a while, the position of another marker will be fixed with "diamondMarker0.png" as the origin, and the marker will be displayed on the 3D viewport. 
 
-    位置が確定済みのマーカと位置が未確定のマーカについて、上記の作業を繰り返し、全マーカの位置が確定したら「Stop scanning」をクリックします。
+    Repeat the above step for markers whose positions have been fixed and markers whose positions have not been fixed, and click "Stop scanning" when the positions of all markers have been fixed.
 
-    位置が確定済みのマーカが映る位置にカメラを設置し、「Camera > Calibration > Extrinsic」の下の「Start」ボタンをクリックします。キャリブレーションが完了すると、外部パラメータが表示され、「Extrinsic  ☑Calibrated」となります。  
+    Place the cameras where they can see at least one of the markers whose position is fixed. 
+
+    Click "**Start**" under "Camera > Calibration > Extrinsic".  When calibration is completed, extrinsic parameters and the camera position will be displayed, and it will shows "Extrinsic  ☑Calibrated".  
 
     ![Camera-Calibration-Extrinsic-Execution-Diamond](Camera-Calibration-Extrinsic-Execution-Diamond.gif)
 
 
 
-4. 体の動きを使う方法  
-    少なくとも二つのカメラが同時に人を映せるようにカメラを設置します。
+4. Method using human motion 
+    Place the cameras so that at least two of them can see your whole body at the same time.
 
-    MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Human motion**」を選択します。  
-    また、ハードウェアが対応していれば、「Settings > General > Run DNN on」を「**GPU_DirectML**」にします。（AppendixのTensorRTモードをインストール済みの場合は「GPU_TensorRT」でもOKです）  
-    ハードウェアの性能が許せば、「Settings > General > Prioirty on」を「**Speed**」に設定します。（AppendixのPrecisionモードをインストール済みの場合は「Precision」でもOKです）
+    In MocapForAll, select "**Human motion**" in "Settings > Calibration > Extrinsic calibration method".  
+    Select "**GPU_DirectML**" in "Settings > General > Run DNN on" if your hardware support it. (If you have already installed the "GPU_TensorRT" mode in the Appendix, you can also use it.）  
+    Select "**Speed**" in "Settings > General > Prioirty on" if your PC's performance is enough for it. (If you have already installed the "Precision" mode in the Appendix, you can also use it.）  
 
-    **ウィンドウ上部の「Start calibration」ボタン**をクリックし、全身がカメラに映る場所を歩き回ってください。  
-    カメラに同時に映る人体の関節位置からカメラの相対位置が決定され、一つ目のカメラを基準にして外部パラメータが決定されます。全カメラの外部パラメータが決定され、「☑Calibrated」となったら、ウィンドウ上部の「Stop calibration」をクリックします。  
+    Click **"Start calibration" button at the top of the window**, and walk around on the floor where the cameras can see your whole body.  
+    Your motion will be captured and the positions of your joints will be used to find the cameras relative positions.
     
-    最後に、次に説明する[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)と同じように、ウィンドウ上部の「Find Ground」ボタンをクリックして適当に歩きまわり、カメラの絶対位置を決定します。
+    After all cameras' extrinsic parameters calibrated, click the "**Find Ground**" button at the top of the window and walk around in the same way as [If the marker cannot be read properly](#If-the-marker-cannot-be-read-properly) described below. This will determine the absolute position of the cameras.  
     
     ![Camera-Calibration-Extrinsic-Execution-Human](Camera-Calibration-Extrinsic-Execution-Human.gif)
     
 
 
 
-#### マーカをうまく読み取れない場合
+#### If the marker cannot be read properly
 
-マーカの位置がキャプチャ結果の高さゼロの面となるため、基本的にマーカは床に置くことを推奨していますが、カメラの性能や配置によっては床においたマーカを読み取ることが難しい場合があります。
+Since the position of the marker will be the plane with zero height of the captured motion, it is basically recommended to place the marker on the floor, but it may be difficult to read the marker on the floor depending on the placement and specification of the camera.
 
-そのような場合、**マーカを壁に掛けてカメラ校正を行い、床面の位置はあとから調整**することができます。
+In that case, you can **hang the marker on the wall to calibrate the camera and adjust the floor level later**.
 
-手順：
-- 印刷した画像を「床に置き」となっているところを「**適当な壁に掛け**」に読み替えてカメラ校正を実施します。
-- ハードウェアが対応していれば、「Settings > General > Run DNN on」を「**GPU_DirectML**」にします。（AppendixのTensorRTモードをインストール済みの場合は「GPU_TensorRT」でもOKです）  
-  ハードウェアの性能が許せば、「Settings > General > Prioirty on」を「**Speed**」に設定します。（AppendixのPrecisionモードをインストール済みの場合は「Precision」でもOKです）
-- ウィンドウ上部の「**Find Ground**」をクリックし、全身が複数のカメラに映る場所を歩き回ります。しばらくすると、自動的に床面の位置が調整されます。
+Procedure:
+- Replace the word "on the floor" with "on the wall" and execute the calibration procedure.  
+- Select "**GPU_DirectML**" in "Settings > General > Run DNN on" if your hardware support it. (If you have already installed the "GPU_TensorRT" mode in the Appendix, you can also use it.）  
+  Select "**Speed**" in "Settings > General > Prioirty on" if your PC's performance is enough for it. (If you have already installed the "Precision" mode in the Appendix, you can also use it.）  
+- Click the "**Find Ground**" button at the top of the window and walk around where at least 2 cameras can see your whole body. After a while, the position of the floor level will be adjusted automatically.  
 
 ![Camera-Calibration-Extrinsic-Execution-FindGround](Camera-Calibration-Extrinsic-Execution-FindGround.gif)
 
