@@ -669,14 +669,16 @@ SteamVRでトラッキングされているHMDおよびコントローラの座�
 
 #### 自動調整機能を使う場合
 
-(準備中)~~[Virtual Motion Trackerのインストール](#Virtual Motion Trackerのインストール)に記載の通り、この機能を使うには、Virtual Motion Trackerが[MocapForAll向けに改造したバージョン](https://github.com/KenjiAsaba/VirtualMotionTracker/releases)である必要があります。また、MocapForAllはv1.10以降を使用する必要があります。~~
+(準備中)  ~~[Virtual Motion Trackerのインストール](#virtual-motion-trackerのインストール)に記載の通り、この機能を使うには、Virtual Motion Trackerが[MocapForAll向けに改造したバージョン](https://github.com/KenjiAsaba/VirtualMotionTracker/releases)である必要があります。また、MocapForAllはv1.10以降を使用する必要があります。~~
 
-- ~~MocapForAllで、ウィンドウ上部の「Align coord. to VR」をクリックします。~~
 - ~~ヘッドマウントディスプレイを被り、SteamVRが起動している状態にします。~~
 - ~~SteamVRとMocapForAllの両方でトラッキングが成立する位置に立ちます。~~
-- ~~体の動きを止めます。うまくいくと効果音がなります。（ヘッドマウントディスプレイとMocapForAllのトラッキングの位置関係を取得した合図です）~~
-- ~~適当な方向に一歩動き、再度体の動きを止めます。うまくいくと効果音がなります。~~
-- ~~上記を二回繰り返すと、自動的に「Settings > Coordinates」の値が更新され、SteamVRとMocapForAllの座標が一致した状態になります。~~
+- ~~MocapForAllで、ウィンドウ上部の「Align coord. to VR」をクリックします。~~
+- ~~適当に歩き回ります。しばらくすると、自動的に「Settings > Coordinates」の値が更新され、SteamVRとMocapForAllの座標が一致した状態になります。~~
+
+![Settings-DataExport-VMT-SteamVR-Align](Settings-DataExport-VMT-SteamVR-Align.gif)　　
+
+
 
 ## VMCプロトコルによるアプリ連携
 ### VRMモデル読み込み
