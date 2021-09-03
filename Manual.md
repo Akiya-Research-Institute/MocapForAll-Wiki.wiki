@@ -5,11 +5,10 @@
 - [How to install MocapForAll](#How-to-install-MocapForAll)
 
 - [How to use 1: Preparations to capture motion](#How-to-use-1-Preparations-to-capture-motion)
-
   - [Get cameras](#Get-cameras)
   - [Calibrate cameras](#Calibrate-cameras)
   - [Settings on the app](#Settings-on-the-app)
-
+  
 - [How to use 2: Export captured motion](#How-to-use-2-Export-captured-motion)
   - [Use in SteamVR via VMT](#Use-in-SteamVR-via-VMT)
   - [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol)
@@ -82,7 +81,7 @@ You can send the captured motion to various applications via the VMC protocol. T
 You can save the captured motion as BVH files. It can be used with Blender etc.
 
 # How to install MocapForAll
-## Download
+## How to download
 ### Free trial version
 Free trial version is available at BOOTH:  
 https://akiya-souken.booth.pm/items/3026474
@@ -100,7 +99,7 @@ https://vrlab.akiya-souken.co.jp/product#buy
 
 You need a pixiv account to purchase at BOOTH.
 
-## Install
+## How to install
 You can install MocapForAll [manually](#Manual-installation) or by using [network installer](#Installation-by-Network-Installer).  
 
 ### Manual installation
@@ -112,7 +111,7 @@ You can install MocapForAll [manually](#Manual-installation) or by using [networ
 
 #### Appendix (Optional)
 
- If you do not need the functions in Appendix, you can skip this step.
+ If you do not need the functions in Appendix, you can skip this step.  
 There are four types of Appendix as follows:
 
 - Appendix1：Precision mode  
@@ -138,24 +137,27 @@ This section is only for enthusiasts who want to improve performance even by 1ms
 Requires an Nvidia GPU that supports CUDA, cuDNN, and TensorRT.    
 RTX30** series is not supported.   
 
-1. Install [CUDA 11.0.3](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)」   
+1. Install [CUDA 11.0.3](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)   
     Please note that the installer may fail to install the NVIDIA driver. In that case, please install the latest NVIDIA driver manually.    
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png" alt="CUDA" style="zoom:80%;" />  
 2. Download and unzip [cuDNN v8.0.2 (July 24th, 2020), for CUDA 11.0](https://developer.nvidia.com/rdp/cudnn-archive)  
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/cuDNN.png" alt="cuDNN" style="zoom:50%;" />  
-3. Copy the unzipped folders   
-* cudnn-11.0-windows-x64-v8.0.2.39\cuda\bin
-* cudnn-11.0-windows-x64-v8.0.2.39\cuda\include
-* cudnn-11.0-windows-x64-v8.0.2.39\cuda\lib  
-and overwrite the following folders  
-* C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\bin
-* C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\include
-* C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\lib  
+3. Overwrite the following folders  
+    * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\bin
+    * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\include
+    * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\lib  
+    
+    with unzipped  
+    
+    * cudnn-11.0-windows-x64-v8.0.2.39\cuda\bin
+    * cudnn-11.0-windows-x64-v8.0.2.39\cuda\include
+    * cudnn-11.0-windows-x64-v8.0.2.39\cuda\lib  
+    
 4. Add an environment variable "CUDNN_PATH", and set its value to "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0".  
-5.  Download and unzip [TensorRT7.1.3.4](https://developer.nvidia.com/nvidia-tensorrt-7x-download)
+5. Download and unzip [TensorRT7.1.3.4](https://developer.nvidia.com/nvidia-tensorrt-7x-download)
     Note that a Nvidia account is required.  
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png" alt="TensorRT" style="zoom:50%;" />  
-    
+
 6. Add the path of lib folder in that to the environment variable "PATH", for example "C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib"  
 
 7. Add an environment variable "ORT_TENSORRT_ENGINE_CACHE_ENABLE" and set its value to "1".  
@@ -174,119 +176,122 @@ and overwrite the following folders
 </details>
 
 ### Installation by Network Installer
-1. 「Network_Installer_-_MocapForAll_Full_vN.N.N.zip」をダウンロードして解凍します。
+1. Download and unzip "Network_Installer_-_MocapForAll_Full_vN.N.N.zip".
 
-2. 「Network_Installer_-_MocapForAll_Full_vN.N.N.exe」を実行します。
+2. Execute "Network_Installer_-_MocapForAll_Full_vN.N.N.exe".
 
-3. 必要なAppendixを選択します。Appendixの中身は「手動でのインストール手順」の「[付録](#付録（省略可）)」を参照してください。
+3. Select the required Appendix. See [Appendix](#Appendix-optional) for the contents.
 
-   「Appendix4_TensorRT_mode」を使用する場合は、「[TensorRTのインストール](#TensorRTのインストール)」を参照し、必要なソフトウェアをインストールしてください。
+   To use "Appendix4_TensorRT_mode", see [Installation of TensorRT] (#Installation-of-TensorRT) and install the required software.
 
-4. スタートメニューからMocapForAllを実行するか、インストールパスでMocapForAll.exeを実行します。
+4. Run MocapForAll from the Start menu or MocapForAll.exe in the installation path.
 
-5. 「UE4 Prerequisites」のインストール画面が表示された場合は、インストールしてください。
+5. If the "UE4 Prerequisites" installation screen is displayed, install it.
 
-## アップデート方法
+## How to update
 
-### 手動でのアップデート
+### Manual update
 
-1. 「MocapForAll_Full_vN.N.N.zip」をダウンロードして展開（解凍）します。  
-2. 「MocapForAll_Full_vN.N.N」で、古いバージョンの「MocapForAll_Full_vM.M.M」を上書きします。
+1. Download and unzip (decompress) "MocapForAll_Full_vN.N.N.zip".
+2. Overwrite the old version of "MocapForAll_Full_vM.M.M" with "MocapForAll_Full_vN.N.N".
 
-### ネットーワークインストーラでのアップデート
+### Update by Network Installer
 
-インストール時と同じです。
+Same as installation.
 
-ただし、ダウンロードするデータ量を削減したい場合は、インストーラの「Select Components」画面でAppendixは特に選択せず「Main Files」のみを選択し、インストールを実行します。  
-インストーラではファイルの削除は行わないので、以前のAppendixは残っている状態です。  
-これ以降、インストーラの「Select Components」画面ではAppendixがインストールされていない扱いになりますが、問題ありません。
+If you wan to reduce the data size to download, please select only "Main Files" in "Select Components" screen without selecting "Appendix" and execute installation.   
+Since the installer does not delete files, the previous Appendix remains .  
+After that, Appendix will be treated as not installed on the "Select Components" screen of the installer, but this cause no problem.
 
-# 使い方１：モーションキャプチャするための準備編
+# How to use 1: Preparations to capture motion
 
-## カメラの用意
-MocapForAllがインストールされたPCに接続可能なWEBカメラやスマートフォンをご用意ください。  
-スマートフォンを使用する場合は[DroidCam](https://www.dev47apps.com/)や[Iriun](https://iriun.com/)など、スマートフォンをPCのWebカメラとして利用できるアプリをご利用ください。  
+## Get cameras
+You need webcams that can be connected to the PC with MocapForAll installed.  
+To use smartphones or tablets, use apps that turns your smartphones or tablets into webcams, such as [DroidCam](https://www.dev47apps.com/) or [Iriun](https://iriun.com/).   
 
-### どんなカメラがいいの？
-#### ウェブカメラ or スマホ
-ウェブカメラとスマートフォンどちらがより精度が高い等のデータはありません。お手元の機材を実際に接続して確認するのが一番です。  
-スマートフォンなどのバッテリー駆動の機材を使用する際は、バッテリー切れにご注意ください。  
-なお、MocapForAllの公式からの動画は、有線のカメラを使用していると明記しているもの以外は、すべてスマホとタブレットを無線で接続して動作させています。
+### What kind of camera should I use?
+#### Webcams or smartphones
+There is no quantitative data on which is more accurate when using a webcam or smartphone. It is best to actually plug and test your device.  
+When using battery-powered equipment such as smartphones, be careful not to run out of battery.  
+For your information, all official videos of MocapForAll are taken using wirelessly connected Android smartphone and tablet, except those that state  wired cameras are used.
 
-#### 有線 or 無線
-MocapForAllのキャプチャ結果は、現実の人の動きに対して遅延します。その遅延の大部分は、カメラ画像がPCに転送されるのに要する時間です。  
-有線カメラの方が無線カメラより遅延が小さいことが多いです。また、スマートフォンをWebカメラ化するアプリや仮想カメラを使用すると、遅延が大きくなる傾向にあることに注意してください。  
-VR機器と組み合わせて使用する場合、遅延ができるだけ小さくなるように構成するのがおすすめです。
+#### Wired or wireless
+The delay of motion capture by MocapForAll mainly consists of the time it takes for the camera image to be transferred to the PC.
+Wired cameras often have less delay than wireless cameras. Also, keep in mind that delays tend to increase when using apps that turn smartphones into webcams or virtual cameras.
+To use with VR devices, it is recommended to make the delay as small as possible.
 
-#### 視野角、フレームレート、画像サイズ
-それぞれ推奨値は設けておりませんが、参考までに以下をご確認ください。  
-- **視野角**は広い方がモーションキャプチャできる空間を広く確保できます。しかし、MocapForAllではシンプルなピンホールカメラモデルで三次元位置を計算しているため、魚眼レンズのように画像に歪みが生じると動きを正しくキャプチャできません。歪みが少なく、視野角の大きいカメラが最も適しているといえます。参考までに、例えば視野角120°のウェブカメラで適切に動作しているという報告がいくつか上がっています。   
-- **フレームレート**が低い場合、その値がキャプチャ結果のフレームレートのボトルネックとなり得ます。使用するPCの性能を勘案した上で、ご自身が目標とされるキャプチャ結果のフレームレート以上のカメラをご用意ください。なお、MocapForAll自体の処理能力は、例えばGTX1080Tiを使う場合、MocapForAll単独で動作させて60fps、VRと同時に使用して20fps程度が目安です。   
-- **画像サイズ**は、体の動きのキャプチャの精度にはあまり寄与しません。640x480ピクセル程度で十分です。というのも、内部の処理で、人のいる領域の画像を切り抜いたあと256x256ピクセル等に縮小してAIへのインプットとしているためです。ただし、手や顔のキャプチャも行う場合は、同様の処理を手や顔という小さな領域に対して行うため、画像サイズ（と解像度）が大きい方が精度が向上します。私たちは通常HD程度の画像サイズのカメラを使用しています。
+#### FOV, frame rate, image size
+- The wider the **FOV**, the wider the space for motion capture. However, MocapForAll calculates the 3D position with a simple pinhole camera model, so if the image is distorted like a fisheye lens, the movement cannot be captured correctly. A camera with low distortion and a wide FOV is most suitable. Some people use 120 degree FOV cameras, and it seems they work very well.  
+- If the **frame rate** is low, that value can be a bottleneck in the frame rate of the capture. Considering the performance of your PC, get cameras with a higher frame rate than that of your desired capture result. The performance of MocapForAll itself is, using GTX1080Ti for example, about 60fps when MocapForAll is operated alone, and about 20fps when used with VR at the same time.   
+- **Image size** does not contribute much to the precision of the capture of body movement. About 640x480 pixels is enough. This is due to the pipeline of the image processing: firstly the image is cropped around the person in the image and then reduced to, for example, 256x256 pixel to input to the AI. However, when capturing hands and faces, the same processing is performed for small areas such as hands and faces, so the larger the image size (and resolution), the better the accuracy. We usually use cameras with image sizes around HD.
 
-### どんなカメラ配置がいいの？
-下記を踏まえた上で、最低2台のカメラに同時に全身が映る位置へカメラを設置する必要があります。  
+### Where should I put cameras?
+Put cameras where they can see your whole body as well as the following conditions are satisfied:
 
-#### 垂直方向：胸～目線の高さ
-カメラを設置する高さはキャプチャ対象の胸～目線の高さをおすすめします。  
-極端に見上げる・見下げる設置となる場合キャプチャの精度が下がる傾向があります。   
+#### Vertical position: chest to eye level
+It is recommended to place the camera at the height between your chest and your eyes.  
+If the camera is looking up or down too much, the accuracy tends to be poor. 
 
-#### 水平方向：正面左右45° + α
-カメラの水平方向の位置は、キャプチャ対象正面からそれぞれ45°程度の角度をつけての設置がおすすめです。  
-キャプチャ対象と2つのカメラが一直線上に位置してしまうと奥行方向の情報が不足し精度が下がる傾向があります。  
-参考として我々が設置しているカメラの位置をご紹介します。  
+#### Horizontal position: 45° left and right from front
+It is recommended to place the camera at 45 degree left and right from the front of the captured person.  
+If the capture target and the two cameras are positioned in a straight line, the accuracy tend to be poor because the depth information is insufficient.  
+This is an example of our camera placement:  
+
   <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/camera_placing.png?raw=true" alt="カメラの設置位置" style="zoom: 50%;" />  
 
-#### カメラ台数と精度、負荷
-カメラの台数を増やすことでキャプチャ対象の死角が減るため、精度（というより正確度）の向上が期待できます。しかしこれについての定量的なデータはありません。  
-カメラ台数にほぼ比例してPCへの負荷も上昇するため、カメラを増やすとPCのスペックによってはキャプチャ結果のフレームレートが低下します。  
-まずはカメラ2台での運用から始め、死角によって問題が生じることがわかった場合にカメラの追加を検討することをおすすめします。  
+
+
+### Number of the cameras
+
+By increasing the number of cameras, the occlusion is reduced, so it is expected to improve the accuracy. However, there is no quantitative data on this.    
+Since the CPU / GPU usage increases almost in proportion to the number of cameras, increasing the number of cameras will reduce the frame rate of the capture depending on the performance of your PC.  
+We recommend that you start with two cameras and consider adding more cameras if you find that occlusion cause problems.  
 
 （参考）  
-[椅子に座っている人のキャプチャ-カメラ2台でのキャプチャ結果](https://twitter.com/i/status/1397023364623998977)  
-[椅子に座っている人のキャプチャ-カメラ4台でのキャプチャ結果](https://twitter.com/i/status/1397121208257110019)  
+[Capture a person sitting in a chair - with 2 cameras](https://twitter.com/i/status/1397023364623998977)  
+[Capture a person sitting in a chair - with 4 cameras](https://twitter.com/i/status/1397121208257110019)  
 
 
 
-## カメラ校正
-### カメラ校正とは？
-カメラ校正は、カメラ画像中での位置と現実世界での位置を対応付けるための情報を取得する作業です。この節では、カメラ校正で何をやっているのかの概念といくつかの注意点を説明します。  
+## Camera calibration
+### What is camera calibration?
+Camera calibration is the process of obtaining information about the relationship between positions in the camera image with positions in the real world. This section describes the concept of what you are doing with camera calibration and some tips.
 
-MocapForAllのカメラ校正では、下記の二つの情報を取得します。
+In camera calibration in MocapForAll, the following 2 types of information are obtained:
 
-- 内部パラメータ（カメラ自体の特徴）
-- 外部パラメータ（カメラの実世界での位置）
+- Intrinsic parameters (Characteristics of the camera itself)
+- Extrinsic parameters (Position of the camera in the real world)
 
-#### 内部パラメータとは
-カメラのレンズの焦点距離 *f* および光軸の位置 *Cx, Cy* といった、**カメラそれ自体の特徴**を表す情報です。  
-これはカメラ（とレンズ)に固有のもので、基本的に変化しません。そのため、**一度正しく取得すればそれ以降は再取得は不要**になります。  
-数学的には、「カメラ画像中の座標」と「カメラ座標系での座標」の関係を記述する行列で表されます。アプリ画面上に表示されているのはこの値です。  
+#### What is intrinsic parameters?
+Intrinsic parameters are the focal length *f* of the lens and the position of the optical axis *Cx, Cy*, which describes the **characteristics of the camera itself**.  
+These are unique to the camera (lens) and basically do not change. Therefore, **once you get them correctly, you don't need to get them again.**  
+Mathematically, it is represented by a matrix that describes the relationship between "positions in the camera image" and "positions in the camera coordinate". This is the matrix displayed on the app screen.  
 ![Camera-Calibration-Intrinsic-Equation](Camera-Calibration-Intrinsic-Equation.png)  
 
 ![Camera-Calibration-Intrinsic-Geometry](Camera-Calibration-Intrinsic-Geometry.png)  
 
-##### オートフォーカスについての注意
-オートフォーカスが入っているカメラは、フォーカスが変化すると焦点距離が変わってしまうため、内部パラメータも変わってしまうことに注意してください。  
-経験的には、一般的な携帯電話のレベルのオートフォーカスではいちいち内部パラメータの再取得をせずとも問題になることはないですが、もし高い精度が出ない場合はカメラのオートフォーカスを疑う必要があるかもしれません。  
+##### Notes on autofocus
+If you use a camera with autofocus, keep in mind that as the focus changes, the focal length changes, so the intrinsic parameter also changes.  
+In our experiences, it does not cause much problems when using regular webcams or mobile phones, but if high accuracy is not obtained, you may be need to suspect camera autofocus.  
 
-#### 外部パラメータとは
-カメラが現実世界のどこにあってどういう向きを向いているかという、**カメラの実世界での位置**を表す情報です。  
-原理的には、カメラを部屋の中で完全に固定してしまえば変化しないものとして扱うことができますが、カメラを固定したつもりでも**時間の経過とともに少しずつずれてしまったりするので、基本的には使用開始時に毎回再取得**することをお勧めします。  
-数学的には、「カメラ座標系での座標」と「世界座標系での座標」の関係を記述する行列で表されます。アプリ画面上に表示されているのはこの値です。
+#### What is extrinsic parameters?
+Extrinsic parameters are **the position and the orientation of the camera in the real world**.  
+In theory, once the camera is completely fixed in your room, it can be treated as a fixed value. But in practice, it sometimes shifts little by little over time. So, **it is recommended to obtain it again every time you start using MocapForAll**.   
+Mathematically, it is represented by a matrix that describes the relationship between "positions in the camera coordinate" and "positions in the world coordinate". This is the matrix displayed on the app screen.
 
 ![Camera-Calibration-Extrinsic-Equation](Camera-Calibration-Extrinsic-Equation.png)  
 
 ![Camera-Calibration-Extrinsic-Geometry](Camera-Calibration-Extrinsic-Geometry.png)  
 
-##### 外部パラメータの取得の4つの方式
-MocapForAllでは、外部パラメータの取得には下記の4つのやり方があります。それぞれ、準備と実施方法が異なるので注意してください。
+##### 4 methods to get extrinsic parameters
+In MocapForAll, there are 4 methods to get extrinsic parameters. Please note that the preparation and execution procedures are different for each.
 
-|  やり方  |  精度  |  手軽さ  |  使える空間の大きさ  | 　評価  |
+|  Method  |  Accuracy  |  Ease of preparation  |  The size of the usable space  | 　Comment  |
 | ---- | ---- | ---- | ---- | ---- |
-|  1. ChArUcoボードを使うやり方 |  ◎  |  △  |  △  | 一番精度が出ますが、準備にちょっとした工作が必要になる方式です。**長期的にはこのやり方が一番楽だと思います。** |
-|  2. ArUcoクラスターを使うやり方   |  ○  |  ○  |  ○  | 精度と準備の手軽さを兼ね備えた方式です。**はじめての人は、まずはこのやり方で試してみることをお勧めします。** |
-|  3. Diamondクラスターを使うやり方 |  ◎  |  ×  |  ◎  | 準備が大変ですが、複数のマーカの相対位置を別途測定することにより、多数のカメラで広範囲をキャプチャをしたい場合などに使えるやり方です。 |
-|  4. 人の動きを使うやり方    |  △  |  ◎  |  ○  | マーカを印刷できない、あるいは、マーカの設置に適さない環境（例えば野外）でキャプチャをする場合に使えるやり方です。 |
+| 1. Method using ChArUco board |  :thumbsup::thumbsup::thumbsup:  |  :thumbsup:  |  :thumbsup:  | The most accurate, but requires a little work to prepare. **I think this is the easiest way in the long run.** |
+|  2. Method using ArUco cluster  |  :thumbsup::thumbsup:  |  :thumbsup::thumbsup:  |  :thumbsup::thumbsup:  | This is a method with good accuracy and easy preparation. **For beginners, I recommend that you try this method first.** |
+| 3. Method using Diamond cluster |  :thumbsup::thumbsup::thumbsup:  |  :skull:  |  :thumbsup::thumbsup::thumbsup:  | This method allows capturing in a large space with many cameras by measuring the relative positions of multiple markers, though It takes time to prepare. |
+|  4. Method using human motion  |  :thumbsup:  |  :thumbsup::thumbsup::thumbsup:  |  :thumbsup::thumbsup:  | This method allows capturing in an environment where the marker cannot be printed or placed (for example, outdoors). |
 
 
 
