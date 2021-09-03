@@ -145,17 +145,27 @@ RTX30**シリーズはサポートされていません。
 * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\include
 * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\lib  
 4. システム環境変数に、変数名「CUDNN_PATH」を新規で追加し、その際に変数値を「C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0」に設定します。  
-※システム環境変数は、「スタートメニュー→設定→システム→詳細情報→関連設定：システムの詳細設定→環境変数」で、新規追加が可能です。  
+    ※システム環境変数は、「スタートメニュー→設定→システム→詳細情報→関連設定：システムの詳細設定→環境変数」で、新規追加が可能です。  
+
 5. 「TensorRT7.1.3.4」を「[こちら（外部リンク）](https://developer.nvidia.com/nvidia-tensorrt-7x-download)」からダウンロードして展開（解凍）します。  
     ※NVIDIAアカウントが必要となります。お持ちでない方は、新規作成をお願いします。  
     <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png" alt="TensorRT" style="zoom:50%;" />  
+    
 6. 上記Zipを展開したフォルダの中のlibフォルダを環境変数「Path」に編集で変数値を新規で追加します。  
-（変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
+    （変数値例：「C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib」）  
+
 7. システム環境変数に、変数名「ORT_TENSORRT_ENGINE_CACHE_ENABLE」を新規で追加し、その際に変数値を「1」に設定します。  
-8. システム環境変数に、変数名「ORT_TENSORRT_CACHE_PATH」を新規で追加し、その際に変数値をキャッシュファイルを保存する任意のパス（「C:\temp」など）に設定します。  
-（TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください） 　
-（環境変数は「EnvironmentVariables.png」や「EnvironmentVariables2.png」のようになります。）  
-（環境変数「Path」は「Path.png」のようになります。）  
+
+8. システム環境変数に、変数名「ORT_TENSORRT_CACHE_PATH」を新規で追加し、その際に変数値をキャッシュファイルを保存する任意のパス（「C:\temp」など）に設定します。）  
+    （TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください） 　
+    （環境変数は下記のようになります。）  
+
+  ![Install-TensorRT-EnvironmentVariables](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Install-TensorRT-EnvironmentVariables.png)    
+  ![Install-TensorRT-EnvironmentVariables2](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Install-TensorRT-EnvironmentVariables2.png)  
+
+  （環境変数「Path」は下記のようになります。）  
+  ![Install-TensorRT-EnvironmentVariables-Path](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Install-TensorRT-EnvironmentVariables-Path.png)  
+
 </details>
 
 ### ネットーワークインストーラでのインストール
