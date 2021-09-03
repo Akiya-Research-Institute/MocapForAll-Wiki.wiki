@@ -160,11 +160,11 @@ RTX30**シリーズはサポートされていません。
     （TensorRTのその他のオプションについては、「[こちら（外部リンク）](https://www.onnxruntime.ai/docs/reference/execution-providers/TensorRT-ExecutionProvider.html#configuration-options)」を参照してください） 　
     （環境変数は下記のようになります。）  
 
-  ![Install-TensorRT-EnvironmentVariables](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Install-TensorRT-EnvironmentVariables.png)    
-  ![Install-TensorRT-EnvironmentVariables2](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Install-TensorRT-EnvironmentVariables2.png)  
+  ![Install-TensorRT-EnvironmentVariables](Install-TensorRT-EnvironmentVariables.png)    
+  ![Install-TensorRT-EnvironmentVariables2](Install-TensorRT-EnvironmentVariables2.png)  
 
-  （環境変数「Path」は下記のようになります。）  
-  ![Install-TensorRT-EnvironmentVariables-Path](C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\Install-TensorRT-EnvironmentVariables-Path.png)  
+​    （環境変数「Path」は下記のようになります。）  
+  ![Install-TensorRT-EnvironmentVariables-Path](Install-TensorRT-EnvironmentVariables-Path.png)  
 
 </details>
 
