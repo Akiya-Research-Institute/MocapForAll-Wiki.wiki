@@ -340,7 +340,7 @@ MocapForAllのウィンドウ上部の「Add camera」ボタンを使用する�
 
 
 #### カメラ制御フレームワークの選択
-MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押すと、カメラの制御に使うフレームワークを選択できます。  
+MocapForAllのウィンドウ上部の「Add camera」の横の「▼」を押すと、カメラの制御に使うフレームワークを選択できます。    
 
  ![Camera-Add-Framework](Camera-Add-Framework.png)
 
@@ -365,7 +365,7 @@ MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタ�
 
 先に説明した[外部パラメータの取得の4つの方式](#外部パラメータの取得の4つの方式)により、手順が異なります。
 
-1. ChArUcoボードを使うやり方
+1. ChArUcoボードを使うやり方  
     [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。これがモーションキャプチャの原点になります。  
     床に置いた画像が見える場所にカメラを設置します。  
   
@@ -378,7 +378,7 @@ MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタ�
     
     
     
-2. ArUcoクラスターを使う方法
+2. ArUcoクラスターを使う方法  
     [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を床に置きます。「arucoMarker0.png」がモーションキャプチャの原点になります。  
     床に置いた画像が見える場所にカメラを設置します。  
 
@@ -393,7 +393,7 @@ MocapForAllで「Camera > Calibration > Intrinsic」の下の「Start」ボタ�
     
     
     
-3. Diamondクラスターを使う方法
+3. Diamondクラスターを使う方法  
     [外部パラメータの取得で使う画像の印刷](#外部パラメータの取得で使う画像の印刷)で印刷した画像を、カメラのフレームに収まる程度の距離をおいて配置します。同一平面内にある必要はありません。「diamondMarker0.png」がモーションキャプチャの原点になるので、これは床面に置きます。
 
     MocapForAllで「Settings > Calibration > Extrinsic calibration method」で「**Diamond cluster**」を選択します。
@@ -596,7 +596,7 @@ Virtual Motion Tracker は MocapForAll とは別のプログラムであるこ�
 ### Virtual Motion Trackerのインストール
 
 - Virtual Motion Tracker を [セットアップ手順](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/) の通りにインストールします。
-  - (準備中)　~~後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で[自動調整機能を使う場合](#自動調整機能を使う場合)は、Virtual Motion Trackerは MocapForAll向けに改造したバージョンを使用する必要があります。こちらからダウンロードし、上記のセットアップ手順と同じ手順でインストールしてください。また、MocapForAllはv1.10以降を使用する必要があります。~~
+  - (準備中)　~~後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で[自動調整機能を使う場合](#自動調整機能を使う場合)は、Virtual Motion Trackerは MocapForAll向けに改造したバージョンを使用する必要があります。[こちらからダウンロード](https://github.com/KenjiAsaba/VirtualMotionTracker/releases)し、上記のセットアップ手順と同じ手順でインストールしてください。また、MocapForAllはv1.10以降を使用する必要があります。~~
 - 一部のアプリケーションでVMTを利用するには、[コントローラーバンディングの設定](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/advanced/#how-to-set-the-controller-bainding)を行う必要があります。
 
 ### MocapForAllのVMT送信設定
@@ -659,7 +659,7 @@ SteamVRでトラッキングされているHMDおよびコントローラの座�
 
 #### 自動調整機能を使う場合
 
-(準備中)~~[Virtual Motion Trackerのインストール](#Virtual Motion Trackerのインストール)に記載の通り、この機能を使うには、Virtual Motion TrackerがMocapForAll向けに改造したバージョンである必要があります。また、MocapForAllはv1.10以降を使用する必要があります。~~
+(準備中)~~[Virtual Motion Trackerのインストール](#Virtual Motion Trackerのインストール)に記載の通り、この機能を使うには、Virtual Motion Trackerが[MocapForAll向けに改造したバージョン](https://github.com/KenjiAsaba/VirtualMotionTracker/releases)である必要があります。また、MocapForAllはv1.10以降を使用する必要があります。~~
 
 - ~~MocapForAllで、ウィンドウ上部の「Align coord. to VR」をクリックします。~~
 - ~~ヘッドマウントディスプレイを被り、SteamVRが起動している状態にします。~~
