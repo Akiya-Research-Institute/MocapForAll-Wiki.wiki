@@ -49,7 +49,7 @@ An option for projects with limited budgets, such as indie games, indie films, o
 ## What you can do with MocapForAll
 You can output captured motion to the network via VMT protocol(\*1) and [VMC protocol](https://protocol.vmc.info/) in real time(\*2). Also, you can save the captured motion to files in BVH format.
 
-> (\*1 The "VMT protocol" here refers to the message format used in the communication of [Virtual Motion Tracker] (https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/). The official HP of Virtual Motion Tracker does not use the word "VMT protocol", but MocapForAll uses the word "VMT protocol" for convenience.)
+> (\*1 The "VMT protocol" here refers to the message format used in the communication of [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/). The official HP of Virtual Motion Tracker does not use the word "VMT protocol", but MocapForAll uses the word "VMT protocol" for convenience.)
 >
 > (\*2 Both VMT protocol and VMC protocol use UDP/OpenSound Control.)
 >
@@ -403,7 +403,7 @@ The procedure differs depending on the [4 methods to get extrinsic parameters](#
     
     
 2. Method using ArUco cluster   
-    
+   
     Place the images printed in [Print the image for extrinsic parameter calibration](#Print-the-image-for-extrinsic-parameter-calibration) section on the floor. "arucoMarker0.png" will be the origin of the captured motion.  
     Place the cameras where they can see the placed images.  
     
@@ -450,8 +450,6 @@ The procedure differs depending on the [4 methods to get extrinsic parameters](#
     ![Camera-Calibration-Extrinsic-Execution-Human](Camera-Calibration-Extrinsic-Execution-Human.gif)
     
 
-
-
 #### If the marker cannot be read properly
 
 Since the position of the marker will be the plane with zero height of the captured motion, it is basically recommended to place the marker on the floor, but it may be difficult to read the marker on the floor depending on the placement and specification of the camera.
@@ -466,58 +464,58 @@ Procedure:
 
 ![Camera-Calibration-Extrinsic-Execution-FindGround](Camera-Calibration-Extrinsic-Execution-FindGround.gif)
 
-#### カメラ校正結果の確認
+#### Confirm the calibration results
 
-[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)で正しい値を入力していれば、3Dビューポート上でカメラの位置を確認できます。視点の移動方法は、[視点の移動](#視点の移動)を参照してください。
+If you have input the correct value in [Preparation for camera calibration 2: Measure the marker size](#Preparation-for-camera-calibration-2-Measure-the-marker-size), you can see the position of the camera in the 3D viewport. For how to move the viewpoint, refer to [Move viewport](#Move-viewport).
 
-カメラが床より下の位置に表示される場合がある可能性があることに注意してください。（この場合、カメラ校正が失敗しています）
+Note that the camera may appear below the floor (in this case, the calibration has failed).
 
-### カメラ校正結果の保存と読み込み
+### Save and load the calibration results
 
-カメラ校正が完了したら、「Camera > Calibration > Intrinsic」と「Extrinsic」の下の「Save」から、各カメラの校正結果を保存しておきます。保存した結果は「Load」から読み込むことができます。
+After calibration is completed, save the calibration result of each camera by clicking "**Save**" under "Camera > Calibration > Intrinsic" and "Extrinsic". The saved result can be loaded by clicking "**Load**" button.  
 
-また、ウィンドウ上部の「Save All Cameras」ボタンと「Load All Cameras」ボタンをクリックして、カメラ設定全体を保存およびロードできます。
-「Save All Cameras」では、カメラの選択はプルダウン内の何番目かという情報で保存されることに注意してください。 PCからカメラを取り外すと、プルダウン内のカメラの順序が変わり、カメラを正しくロードできなくなります。
+Also, you can save and load the whole camera setup by clicking "**Save All Cameras**" and "**Load All Cameras**" buttons.  
+Note that the camera selection is saved as an index inside the combo box. If you remove the cameras from your PC, the order of the cameras in the combo box will change and you will not be able to load the cameras properly.
 
 ![Camera-Calibration-Save](Camera-Calibration-Save.gif)
 
 
 
-## アプリ上での調整
+## Settings on the app
 
-前節までの作業に加え、アプリ上でいくつかのパラメータを調整する必要があります。
+In addition to the procedure described up to the previous section, you need to adjust some parameters on the app.
 
-### 視点の移動
+### Move viewport
 
-これ以降の操作を行う前提として、MocapForAll上で視点を移動するには、WASDキーとマウスのドラッグを使用します。
-また、画面の最大化は、F11キーでオンオフできます。
+As a prerequisite for subsequent operations, use the WASD key and mouse drag to move the viewport on MocapForAll.  
+Screen maximization can be turned on and off with F11 key.  
 
 <img src="App-wasd.png" alt="App-wasd" style="zoom:50%;" />　
 
-### スケールの調整
+### Adjust the scales
 
 ![Settings-Coordinates-Scales](Settings-Coordinates-Scales.png) 
 
-ウィンドウ上部の「Start capture」をクリックし、二つ以上のカメラに全身を映すと、モーションがキャプチャされます。
-キャプチャ結果を観察し、下記の通りスケールを適切に調整することで、キャラクターに動きが正しく反映されるようにしていきます。　
+Click "Start capture" at the top of the window and let the cameras to see your whole body to capture your motion.
+By observing the captured result, adjust the scales as shown below to animate the character correctly.   
 
-Virtual Motion TrackerおよびVRアプリと組み合わせて使用する場合は、後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)でスケールも併せて調整するので、ここでの調整は適当でOKです。
+If you are using Virtual Motion Tracker and SteamVR, the scales will be adjusted in [Align coordinates of SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll) section described later, so you can skip this section.
 
-なお、上半身と下半身でスケールを分けているのは、2次元のキャラクターは一般に生身の人間より足が長いので、上半身と下半身を分けないと生身の人間のサイズと合わないからです。（そのため、上半身と下半身のスケールの比は適用したいキャラクターに依存します）
+The reason why the scale is divided between the upper body and the lower body is that the two-dimensional characters generally have longer legs than the real humans. (Therefore, the ratio of the upper body scale to the lower body scale depends on the character you want to apply.)
 
-#### 下半身のスケール
+#### Lower body scale
 
-腰、股関節、膝、足の位置に影響します。また、体全体の位置（root位置）もこのスケールに従います。
+Affects to pelvis, hips, knees, feet, as well as the root position of the whole movement.
 
-- キャラクターが常にしゃがんでいる場合： 「Settings > Coordinates > Scale > Lower body」の値を増やします。
-- キャラクターが宙に浮いている場合： 「Settings > Coordinates > Scale > Lower body」の値を減らします。
+- If the character is always crunching, increase the value at "Settings > Coordinates > Scale > Lower body".
+- If the character is floating in the air, decrease the value at "Settings > Coordinates > Scale > Lower body".
 
-#### 上半身のスケール
+#### Upper body scale
 
-胸、首、頭、肩、肘、手、指の位置に影響します。
+Affects to chest, neck, head, shoulders, elbows, hands, fingers.
 
-- キャラクターの肩が常に下を向いている場合： 「Settings > Coordinates > Scale > Upper body」の値を増やします。
-- キャラクターの肩が常に上を向いている場合： 「Settings > Coordinates > Scale > Upper body」の値を減らします。
+- If the character's shoulder is always facing down,  increase the value at "Settings > Coordinates > Scale > Upper body".
+- If the character's shoulder is always facing up,  decrease the value at "Settings > Coordinates > Scale > Upper body".
 
 ### 動きの加工の調整
 
