@@ -253,7 +253,7 @@ We recommend that you start with two cameras and consider adding more cameras if
 
 
 
-## Camera calibration
+## Calibrate cameras
 ### What is camera calibration?
 Camera calibration is the process of obtaining information about the relationship between positions in the camera image with positions in the real world. This section describes the concept of what you are doing with camera calibration and some tips.
 
@@ -517,96 +517,95 @@ Affects to chest, neck, head, shoulders, elbows, hands, fingers.
 - If the character's shoulder is always facing down,  increase the value at "Settings > Coordinates > Scale > Upper body".
 - If the character's shoulder is always facing up,  decrease the value at "Settings > Coordinates > Scale > Upper body".
 
-### 動きの加工の調整
+### Adjust animation post process
 
 ![Settings-AnimationPostProcess](Settings-AnimationPostProcess.png) 
 
-キャプチャされた動きは、下記の加工がされたうえで画面に表示されます。好みに応じてそれらの調整を行います。　
+The captured motion will be displayed on the screen after the following post processes.  
 
-#### 足の強制接地のオンオフ
+#### Whether to force feet grounded
 
-足が地面にめり込んだり、地面から浮いたりしてしまわないよう、足が地面の近くにある場合はその位置を自動的に調整する機能があります。
+There is a function to control the positions of the feet so that they do not float in the air or sink into the floor.
 
-- **足の接地感を重視**する場合は、「Settings > Animation Post Process > Force feet grouded」を**オン**にして上記機能を使用することをおすすめします。
-- **脚全体の動きを重視**する場合は、「Settings > Animation Post Process > Force feet grouded」を**オフ**にして上記機能を使用しないことをおすすめします。
+- If the **contact between feet and ground** is important to you, turn **on** "Settings > Animation Post Process > Force feet grouded".
+- If the **natural movement of the whole leg** is important to you, turn **off** "Settings > Animation Post Process > Force feet grouded".  
 
-なお、「Settings > Data export > VMT protocol > Send tracking points」をオンにしたときに送信されるデータは、上記の位置調整が適用される前のものです。（つまり、**VMTでVRアプリと組み合わせて使用する場合は、ここでの設定は関係ありません**）
-上記以外の外部送信データは、上記の位置調整が適用された後のものです。
+Note that data sent when "Settings > Data export > VMT protocol > Send tracking points" turned on is one **before** applying the above adjustment. (In other words, **if you use with VMT and SteamVR, you do not need to care about this setting.**)
 
-足がどれくらい地面に近い場合にこの位置調整が適用されるかは、「Settings > Coordinates > Scale > Lower body」に応じて自動的に設定されます。
-[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)が適切に行われず、上記「Lower body」に大きな値を設定してしまっていると、足が全く地面から離れなくなることがあります。その場合は、[カメラ校正の準備2：マーカのサイズの計測](#カメラ校正の準備2：マーカのサイズの計測)と[外部パラメータのカメラ校正](#外部パラメータのカメラ校正手順)を再度実施するか、「Force feet grouded」をオフにしてください。
+The threshold of the distance between the foot and the ground to determine whether to apply this adjustment is automatically calculated using the value "Settings > Coordinates > Scale > Lower body".  
+If [Preparation for camera calibration 2: Measure the marker size](#Preparation-for-camera-calibration-2-Measure-the-marker-size) was not done properly and the scale of "Lower body" was too big, the character's feet may not be able to get off the ground at all. In that case, redo [Preparation for camera calibration 2: Measure the marker size](#Preparation-for-camera-calibration-2-Measure-the-marker-size) and [Calibrate extrinsic parameters](#Calibrate-extrinsic-parameters), or turn off "Force feet grounded".  
 
-#### スムージングの調整
+#### Adjust the smoothing
 
-キャプチャした動きを、時系列に沿ってスムージングする機能があります。
-外部送信できる各種データは、全てこのスムージングが適用された後のものです。
+There is a function to smooth the captured motion.  
+After applying this smoothing, data is exported externally.  
 
-##### スムージングのオンオフ
+##### Turn on/off the smoothing
 
-通常オンの状態で使用しますが、キャプチャ結果を利用するアプリケーションで独自にスムージングを行う場合は、MocapForAll側でのスムージングをオフにすることがあります。
-「Settings > Animation Post Process > Smoothing on body」および「Smoothing on finger」「Smoothing on facial expression」で、体、指、表情へのスムージングのオンオフを設定できます。
+If the application that receive the captured motion performs its own smoothing, you may want to turn off the smoothing on the MocapForAll.
+You can do it by turning off "Settings > Animation Post Process > Smoothing on body", "Smoothing on finger" and "Smoothing on facial expression".
 
-##### スムージングの強度の変更
-スムージングの強度を変更することもできます。
-###### スムージングのしくみ
-スムージングには[1€フィルタ](http://cristal.univ-lille.fr/~casiez/1euro/)を使用しています。1€フィルタとは、端的に表現すると「速さに比例してカットオフ周波数が増加するローパスフィルタ」です。通常のローパスフィルタは、ノイズを抑えようとすると機敏な動きへ追随することができなくなってしまいますが、1€フィルタでは、**機敏な動きに対してはノイズ抑制を緩くしてやることで、低速でのノイズを抑えつつ機敏な動きへの追従性も確保する**ことができます。
+##### Adjust the smoothing intensity
+You can change the intensity of the smoothing.
+###### How it works
+[One euro filter](http://cristal.univ-lille.fr/~casiez/1euro/) is used for the smoothing. One euro filter is simply "low-pass filter whose cutoff frequency increases in proportion to speed". Normal low-pass filter cannot keep up with quick movements when trying to suppress jitter. On the other hand, one euro filter can **loosen noise suppression only for quick movements** to ensure tracking for them, as well as suppressing noise at low speeds in the same way as normal low-pass filter.  
 
-下記の3つの項目を調整することができます。
+You can adjust the following 3 parameters:
 
-- fc0: 速さゼロにおけるカットオフ周波数。**これが小さな値であるほど、低速でのノイズが抑制されます**。
-- Beta: 速さに比例してカットオフ周波数がどれだけ増加するか。**これが大きな値であるほど、機敏な動きに追随できます**。
-- fcv: 速さに対するカットオフ周波数。速さに対しては、この値で指定されるカットオフ周波数を持つ通常のローパスフィルタが適用されます。
+- fc0: Cutoff frequency at speed is zero. **The smaller this value, the less noise at low speeds.**
+- Beta: How much the cutoff frequency increases in proportion to the speed. **The higher this value, the quicker movement can be tracked.**
+- fcv: Cutoff frequency for speed. For speed, a normal lowpass filter with the cutoff frequency specified by this value is applied.
 
-###### スムージングの強度の調整手順
-- キャプチャを開始し、まず、体を動かさず真っすぐ立った時のノイズを観察します。ノイズが気になる場合は、fc0を減らします。
+###### How to adjust the smoothing intensity
+- Start the capture and observe the noise when standing upright without moving. If you want less noise, decrease the value of fc0.  
 
-- ノイズが十分抑えられたら、次に、キャプチャ目的に応じた適当な速さで体を動かします。動きに追随できていない場合は、Betaを増やします。
+- Next, move your body at a speed which is appropriate for your purpose. If the captured motion cannot keep up with your body, increase the value of Beta.
 
-### 負荷対策
+### Performance optimization
 
-使用するPC環境と用途にあわせて、負荷を下げるよう設定します。
+Setup to reduce the CPU / GPU usage according to the environment and usage.
 
 ![Settings-General+Performance](Settings-General+Performance.png)  
 
-#### フレームレートの確認
+#### Check the frame rate
 
-- 「Settings > Performance > Show frame rate」を**オン**にすると、現在のフレームレートがウィンドウ下部に表示されます。 
+- By turning on "Settings > Performance > Show frame rate", current frame rate will be displayed at the bottom of the window.
 
-#### CPUよりGPU
+#### Use GPU rather than CPU
 
-MocapForAllではAIを使って人の姿勢を推定しています。AIの計算は、多くの場合、CPUよりGPUを使う方が高速です。
-「Settings > General > Run DNN on」から、CPUを使うかGPUを使うかを選択できます。また、GPUが複数ある場合は、どのGPUを使うかも選択できます。
+MocapForAll uses AI to estimate a person's posture. AI calculations are often faster on the GPU than on the CPU.
+From "Settings > General > Run DNN on", you can choose whether to use CPU or GPU. If you have multiple GPUs, you can also choose which GPU to use.
 
-GPUを使う場合、二つの選択肢があります。TensorRTは環境準備が大変かつ読み込み時間が長く、それでいて見返りが少ないため、多くの場合「**GPU_DriectML**」 の使用をおすすめします。
+When using a GPU, you have two options. TensorRT is difficult to install, takes a long time to load, and has little reward, so it is recommended to use "**GPU_DriectML**" in many cases.
 
 - GPU_DriectML
-  DirectMLは、DirectX12対応GPUでGPUアクセラレーションを可能にします。使用可能なハードウェアの例は次の通りです。
-  - NVIDIA Kepler（GTX 600シリーズ）以降
-  - AMD GCN 1st Gen（Radeon HD 7000シリーズ）以降
+  DirectML provides GPU acceleration on DirectX 12 capable GPUs. Examples of compatible hardware include:
+  - NVIDIA Kepler (GTX 600 series) and above
+  - AMD GCN 1st Gen (Radeon HD 7000 series) and above
 - GPU_TensorRT
-  TensorRTは、サポートされているNVIDIA製GPUでGPUアクセラレーションを可能にします。
-  これを使用するには、CUDA、cuDNN、およびTensorRTをインストールした上で、「Appendix4_TensorRT_mode」をインストールする必要があります。詳細は、[TemsorRTのインストール手順](#TemsorRTのインストール)を参照してください。
+  TensorRT provides GPU acceleration on supported NVIDIA GPUs.
+  To use this, you need to install CUDA, cuDNN, TensorRT, and "Appendix4_TensorRT_mode". See [Installation of TensorRT](#Installation-of-TensorRT).
 
-#### 速度優先モード
+#### Speed mode
 
-「Settings > General > Prioirty on」から、何を優先して実行するかを設定できます。
+From "Settings > General > Prioirty on", you can choose what to prioritize.
 
-- 多くの用途で「**Speed**」をおすすめします。
-- ノートPCなど性能が低いPCを利用している場合や、非常に重いVRアプリと併用する場合などは、「Speed+」をおすすめします。
-- 映像用途等で特に精度よくモーションキャプチャしたい場合には、「Precision」モードを使用します。「[付録](#付録（省略可）)」のAppendix1のインストールが必要です。
+- In many cases, "**Speed**" is recommended.
+- "Speed+" is recommended when using a PC with low performance such as a laptop PC or when using it together with a very heavy VR application.  
+- Use "Precision" mode when you want to capture motion precisely such as for movie production. You need to install "[Appendix1_Precision_mode](#Appendix-Optional)".
 
-#### 描画を減らす
+#### Reduce drawing
 
-下記の設定により、MocapForAll上での描画を減らし負荷を削減することができます。
+With the following settings, you can reduce the drawing on MocapForAll and reduce the CPU / GPU usage.
 
-- 「Settings > General > Character」で「**Empty**」キャラクターを選択します。
-- 「Settings > General > Map」で「**Minimum**」マップを選択します。
-- 「Settings > Performance > Set screen percentage to」を**オン**にし、小さな値 (たとえば 30%) を設定します。
+- Select "**Empty**" character in "Settings > General > Character".
+- Select "**Minimum**" map in "Settings > General > Map".
+- Set small value (30% for example) and turn **on** "Settings > Performance > Set screen percentage to"
 
-#### フレームレートの上限を設定する
+#### Set the upper limit of frame rate
 
-- 「Settings > Performance > Limit framerate to:」を**オン**にし、目標とするフレームレート (たとえば 30FPS) を設定します。 
-    MocapForAllはこのフレームレートを上限として動作します。
+- Set the target frame rate (30FPS for example) and turn **on** "Settings > Performance > Limit framerate to:".  
+    MocapForAll runs up to this frame rate.
 
 
 
