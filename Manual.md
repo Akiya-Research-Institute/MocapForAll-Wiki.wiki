@@ -619,7 +619,7 @@ Please note that Virtual Motion Tracker is a separated program from MocapForAll.
 ### Install Virtual Motion Tracker
 
 - Follow the [setup procedure](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/) of Virtual Motion Tracker.  
-  - (WIP)　~~If you [align automatically](#Align-automatically) the [coordinates of SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll), you need to install modified version of Virtual Motion Tracker for MocapForAll. [Download it from here](https://github.com/KenjiAsaba/VirtualMotionTracker/releases), and set it up in the same way above. Also, you need to use MocapForAll v1.10 or above.~~
+  - If you [align automatically](#Align-automatically) the [coordinates of SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll), you need to install modified version of Virtual Motion Tracker for MocapForAll. [Download it from here](https://github.com/KenjiAsaba/VirtualMotionTracker/releases), and set it up in the same way above. Also, you need to use MocapForAll v1.10 or above.
 - Some application requires [settings of controller binding](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/advanced/#how-to-set-the-controller-bainding).
 
 ### MocapForAll's settings to send to VMT
@@ -682,12 +682,12 @@ The coordinate of the HMD and controller tracked by SteamVR and the coordinate o
 
 #### Align automatically
 
-(WIP)  ~~As described in [Install Virtual Motion Tracker](#Install-Virtual-Motion-Tracker) section, you need to install [the modified version of Virtual Motion Tracker for MocapForAll](https://github.com/KenjiAsaba/VirtualMotionTracker/releases). Also, you need to use MocapForAll v1.10 or above.~~
+As described in [Install Virtual Motion Tracker](#Install-Virtual-Motion-Tracker) section, you need to install [the modified version of Virtual Motion Tracker for MocapForAll](https://github.com/KenjiAsaba/VirtualMotionTracker/releases). Also, you need to use MocapForAll v1.10 or above.
 
-- ~~Put on the head-mounted display and keep SteamVR running.~~
-- ~~Stand in a position where HMD is tracked by SteamVR and your body is tracked by MocapForAll.~~
-- ~~In MocapForAll, click "Align coord. To VR" at the top of the window.~~
-- ~~Walk around. After a while, the value of "Settings > Coordinates" will be updated automatically, and the coordinates of SteamVR and MocapForAll will be aligned.~~
+- Put on the head-mounted display and keep SteamVR running.
+- Stand in a position where HMD is tracked by SteamVR and your body is tracked by MocapForAll.
+- In MocapForAll, click "Align coord. To VR" at the top of the window.
+- Walk around. After a while, the value of "Settings > Coordinates" will be updated automatically, and the coordinates of SteamVR and MocapForAll will be aligned.
 
 ![Settings-DataExport-VMT-SteamVR-Align](Settings-DataExport-VMT-SteamVR-Align.gif)　　
 
