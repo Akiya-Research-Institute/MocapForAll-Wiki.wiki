@@ -628,7 +628,9 @@ Please note that Virtual Motion Tracker is a separated program from MocapForAll.
 
 - Set "Settings > Data export > Destination IP address for VMT and VMC" as follows:
   - If the destination is the same PC: "127.0.0.1"
-  - If the destination is another PC: IP address of the destination PC (You can check it by typing "ipconfig / all" in the command prompt)
+  - If the destination is another PC: IP address of the destination PC
+    - You can check it by typing "ipconfig / all" in the command prompt
+    - By running MocapForAll and SteamVR on different PCs, you can offload the mocap calculation and play VR games comfortably.
 - Turn on "Settings > Data export > VMT protocol > Send tracking points"
 - Set the port of "Settings> Data export> VMT protocol> Send tracking points" to "39570".
 - Turn on the required parts under "Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent".
@@ -691,40 +693,41 @@ The coordinate of the HMD and controller tracked by SteamVR and the coordinate o
 
 
 
-## VMCプロトコルによるアプリ連携
-### VRMモデル読み込み
+## Use in other apps via VMC protocol
+### Load VRM models
 
-- VMCプロトコル連携先と同じVRMモデルを読み込みます。  
-  VRMモデルを読み込むには、キャプチャを停止した状態で、VRMファイルをMocapForAllのウィンドウにドラッグ&ドロップしてください。  
+- Load the same VRM model with the other app linking via VMC protocol.  
+  To load the VRM model, drag and drop the VRM file into the MocapForAll window when the capture stopped. 
 
 <img src="Settings-General-Character-VRM.gif" alt="Settings-General-Character-VRM" style="zoom:50%;" />　　
 
-### モーションデータの送信
+### Send motion data
 
 ![Settings-DataExport-VMC](Settings-DataExport-VMC.png)　　
 
-- 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
-  - 送信先が同じPCの場合：「127.0.0.1」
-  - 送信先が別のPCの場合： 送信先のデバイスのIPアドレス
-- 「Settings > Data export > VMC protocol > Send bones」をオンにします
-- 「Settings > Data export > VMT protocol > Send bones」のポートを、送信先のポートに合わせて設定します
+- Set "Settings > Data export > Destination IP address for VMT and VMC" as follows:
+  - If the destination is the same PC: "127.0.0.1"
+  - If the destination is another PC: IP address of the destination PC
+    - You can check it by typing "ipconfig / all" in the command prompt
+- Turn on "Settings > Data export > VMC protocol > Send bones""
+- Set the port of "Settings> Data export> VMC protocol> Send tracking points" according to the destination port.
 
-ボーン（/VMC/Ext/Bone/Pos）としてではなく、トラッカー（/VMC/Ext/Tra/Pos）としてデータを送信したい場合は、下記を設定します。  
-（例えば、VirtualMotionCaptureにデータを送信するにはこの設定が必要です）
+If you want to send as trackers (/VMC/Ext/Tra/Pos), not bones (/VMC/Ext/Bone/Pos), set the following:  
+(For example, this setting is required to send data to VirtualMotionCapture.)
 
-- 「Settings > Data export > VMC protocol > Send bones > As trackers (/VMC/Ext/Tra/Pos) 」をオンにします
+- Turn on "Settings > Data export > VMC protocol > Send bones > As trackers (/VMC/Ext/Tra/Pos)"
 
-### 表情モーフデータの受信・送信
+### Receive and send facial expression morphs
 
-表情モーフデータを受信するには、下記の通り設定します。
+To receive facial expression morph data, set as follows:
 
-- 「Settings > Data export > VMC protocol > Receive facial morphs」をオンにします
-- 「Settings > Data export > VMC protocol > Receive facial morphs」のポートを、送信元のアプリが指定している送信先ポートに合わせて設定します
-- 「Settings > Data export > VMC protocol > Receive facial morphs > From other device」を下記の通り設定します。
-  - 送信元が同じPCの場合：オフ
-  - 送信元が別のデバイスの場合：オン
+- Turn on "Settings > Data export > VMC protocol > Receive facial morphs"
+- Set the port of "Settings > Data export > VMC protocol > Receive facial morphs" according to the destination port specified by the source app.
+- Set "Settings > Data export > VMC protocol > Receive facial morphs > From other device" as follows:
+  - If the source app is running on the same PC: Off
+  - If the source app is running on other device: On
 
-受信した表情モーフデータは、[モーションデータの送信](#モーションデータの送信)の設定がされていれば、そのまま送信されます。
+The received facial expression morph data will be sent as it is if [Send motion data](#Send-motion-data) is set.
 
 ## BVH形式での書き出し
 ### ボーン構造はVRM準拠
