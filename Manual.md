@@ -11,9 +11,9 @@
   
 - [How to use 2: Export captured motion](#How-to-use-2-Export-captured-motion)
   - [Use in SteamVR via VMT](#Use-in-SteamVR-via-VMT)
-  - [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol)
+  - [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol-1)
   - [Save as BVH files](#Save-as-BVH-files)
-  - [Examples to use in UE4, UE5, Unity](#Examples-to-use-in-UE4-UE5-Unity)
+  - [Use in UE4, UE5, Unity](#Use-in-UE4-UE5-Unity)
 
 - [How to use 3: Other settings](#How-to-use-3-Other-settings)
 
@@ -49,7 +49,7 @@ An option for projects with limited budgets, such as indie games, indie films, o
 ## What you can do with MocapForAll
 You can output captured motion to the network via VMT protocol(\*1) and [VMC protocol](https://protocol.vmc.info/) in real time(\*2). Also, you can save the captured motion to files in BVH format.
 
-> (\*1 The "VMT protocol" here refers to the message format used in the communication of [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/). The official HP of Virtual Motion Tracker does not use the word "VMT protocol", but MocapForAll uses the word "VMT protocol" for convenience.)
+> (\*1 The "VMT protocol" here refers to the [message format](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/api/#osc-protocol-osc) used in the communication of [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/). The official HP of Virtual Motion Tracker does not use the word "VMT protocol", but MocapForAll uses the word "VMT protocol" for convenience.)
 >
 > (\*2 Both VMT protocol and VMC protocol use UDP/OpenSound Control.)
 >
@@ -729,145 +729,149 @@ To receive facial expression morph data, set as follows:
 
 The received facial expression morph data will be sent as it is if [Send motion data](#Send-motion-data) is set.
 
-## BVH形式での書き出し
-### ボーン構造はVRM準拠
+## Save as BVH files
+### Bone structure is based on VRM
 
-MocapForAll上でVRMモデルにアニメーションをリターゲットした上で、BVH形式でアニメーションをエクスポートするしくみとしています。  
-そのため、BVH形式でのデータ書き出し時は、自動的にVRMを使用するモードに切り替わります。
+After retargeting the animation to the VRM model on MocapForAll, the animation is exported in BVH format.  
+Therefore, when exporting data in BVH format, it automatically switches to the mode that uses VRM.  
 
-VRMモデルをお持ちでない場合は、実際にモデルをロードせずに、「Settings > General > Character」で「VRM runtime load」を選択してください。  
-ダミーのVRMモデルがバックグラウンドで使用されます。
+If you do not own VRM models, please select "VRM runtime load" in "Settings > General > Character" without actually loading a model.  
+A dummy VRM model runs in background.  
 
-### BVH形式での書き出し方法
+### How to save as BVH files
 
 ![Settings-DataExport-BVH](Settings-DataExport-BVH.gif)
 
-- 「Settings > Data export > Record to BVH file」を有効にします。
-  - 「Settings  > General > Character」が「VRM runtime load」に自動的に設定されます。
-- 「Start capture」をクリックすると、BVH形式でのデータ保存が開始されます。
-- 「Stop capture」をクリックすると、最終的なBVHファイルが生成されます。
-  - 無料試用版の場合は、300フレーム経過時点で自動的にBVHファイルが生成され、データ保存が停止されます。
+- Turn on "Settings > Data export > Record to BVH file"
+  - "Settings  > General > Character" will be automatically set to "VRM runtime load"
+- Click "Start capture" to start saving the data in BVH format.
+- Click "Stop capture" to generate the final BVH file.
+  - In the case of the free trial version, a BVH file will be automatically generated after 300 frames have passed, and data saving will be stopped.
 
-### 長さの単位はメートル
+### The unit of length is meters
 
-生成されるBVHファイルのボーンの長さの単位はメートルとしています。読み込み先のアプリケーションで単位を適切に設定してください。
+The unit of bone length in the generated BVH file is meters. Set the appropriate unit in the application which load the BVH file.
 
-## UE4, UE5, Unityへのデータ連携具体例
-### VMTプロトコルでの直接連携プラグイン
+## Use in UE4, UE5, Unity
+### Direct link plugins
 
-VMTプロトコルを用いて、（Virtual Motion TrackerとSteamVRは使わずに）UnrealEngine4, UnrealEngine5, Unityへ直接データを連携するためのプラグインを[こちら](https://booth.pm/ja/items/3026430)で公開しています。
+Plugins for linking data directly to UE4, UE5, or Unity are available [here](https://booth.pm/ja/items/3026430). 
 
-使い方の詳細は下記をご覧ください。
+- These plugin uses VMT protocol for the communication, though they do not need Virtual Motion Tracker itself and SteamVR. 
 
-- [UE4版データ受信プラグインの使い方](https://github.com/Akiya-Research-Institute/MocapForAll-Receiver-Plugin-for-UE4/wiki)
-- [UE5版データ受信プラグインの使い方](https://github.com/Akiya-Research-Institute/MocapForAll-Receiver-Plugin-for-UE5/wiki)
-- Unity版：  MocapForAllで下記の通り設定します
-  - 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
-    - 送信先が同じPCの場合：「127.0.0.1」
-    - 送信先が別のPCの場合： 送信先のPCのIPアドレス（コマンドプロンプトを開いて、"ipconfig /all" で確認できます）
-  - 下記の何れかを設定します。
-    - 「Settings > Data export > VMT protocol > Send bones」をオンにし、ポートを送信先に合わせて設定します
-    - 「Settings > Data export > VMT protocol > Send tracking points」をオンにし、ポートを送信先に合わせて設定します
+See the followings for how to use:
 
-### VMC4UE、EVMC4Uによる連携
+- [How to use data receiving plugin for UE4](https://github.com/Akiya-Research-Institute/MocapForAll-Receiver-Plugin-for-UE4/wiki)
+- [How to use data receiving plugin for UE5](https://github.com/Akiya-Research-Institute/MocapForAll-Receiver-Plugin-for-UE5/wiki)
+- For Unity：  Set as follows in MocapForAll:
+  - Set "Settings > Data export > Destination IP address for VMT and VMC" as follows
+    - If the destination is the same PC: "127.0.0.1"
+    - If the destination is another PC: IP address of the destination PC
+      - You can check it by typing "ipconfig / all" in the command prompt
+  - Set one of the followings:
+    - Turn on "Settings > Data export > VMT protocol > Send bones" and set the port according to the destination app
+    - Turn on "Settings > Data export > VMT protocol > Send tracking points" and set the port according to the destination app
 
-- [VMCプロトコルによるアプリ連携](#VMCプロトコルによるアプリ連携)に記載の通り、MocapForAllの設定を行います。
+### Link by VMC4UE or EVMC4U
+
+- As described in [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol-1) section, set MocapForAll settings.
 - VMC4UE
-  - https://github.com/HAL9HARUKU/VMC4UE/wiki に記載の「UE4 の使い方」の通りUE4の設定を行い、UE4上でPlayを実行します。（最後の「VirtualMotionCapture の使い方」は不要）
+  - As described in "UE4 の使い方" of https://github.com/HAL9HARUKU/VMC4UE/wiki, set up UE4 and click "Play" on UE4 editor. (You do not need last  "VirtualMotionCapture の使い方" section.)
 - EVMC4U
-  - https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity/wiki/How-to-use#externalreceiverpack%E3%82%92%E4%BD%BF%E3%81%86%E5%A0%B4%E5%90%88%E3%81%8B%E3%82%93%E3%81%9F%E3%82%93 に記載の「0. Unityを準備する」から「4. 再生して実行」を実施します。
+  - Execute "0. Open Unity project" to "4. Let's play" of https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity/wiki/How-to-use#externalreceiverpack-easy
 
-# 使い方３：その他の設定編
-## 手と顔のキャプチャ
-- 「Settings > General > Capture hand」をオンにすると、指の動きをキャプチャします
-- 「Settings > General > Capture face」をオンにすると、顔の表情をキャプチャします
+# How to use 3: Other settings
+## Capture hand and face
+- Turn on "Settings > General > Capture hand" to capture finger movements
+- Turn on "Settings > General > Capture face" to capture facial expressions
 
-上記はいずれも実験的な機能です。処理負荷が高いこと、精度が低いことに注意してください。
+Note that these are experimental features. The accuracy is low and CPU / GPU usage is high.
 
-### キャプチャ時のトリミングのサイズ
+### Cropping size for hand / face
 
-「Settings > Advanced > Cropping size for hand」「Cropping size for face」から、手と顔のキャプチャ時に画像を切り抜いてAIへの入力とする際のサイズを設定できます。人によって手や顔の大きさが異なるため、この値を調整すると精度が向上することがあります。
+You can adjust the crop size of the image used to capture your hands and face from "Settings > Advanced > Cropping size for hand" and "Cropping size for face". Since different people have different hand and face sizes, adjusting these values may improve accuracy.
 
-### 顔のモーフターゲット名の設定
+### Specify facial morph target names
 
-VRM モデルを使用している場合にのみ、顔のモーフターゲット名を指定することができます。
+You can specify the names of facial morph targets if you are using VRM models.
 
-- 「Settings > Advanced > Specify facial morph target names」をオンにします
-- 各モーフターゲットの名前を入力します。
+- Turn on "Settings > Advanced > Specify facial morph target names"
+- Input morph target names
 
-## キャラクターへの視点の追随
+## Lock-on to the character
 
-- 「Settings > General > Look at character」をオンにすると、視点がキャラクターの動きに追随します
+- Turn on "Settings > General > Look at character" to make the view follow the movement of the character.
 
-## トラッキング位置の表示・非表示
+## Display the tracking positions
 
-- 「Settings > General > Draw tracking points」で、トラッキング位置を表す黄色い四角形の表示をオンオフできます
+- Turn on "Settings > General > Draw tracking points" to show the yellowish cubes to display the tracking positions.
 
-## 言語
+## Language
 
-- 「Settings > General > Language」で、使用する言語を設定できます。現状、日本語と英語に対応しています。
+- You can change the language in "Settings > General > Language". Currently, Japanese and English are supported.
 
-## 設定のリセット
+## Reset all the settings
 
-すべての設定をリセットするには、「C:\Users\【ユーザ名】\AppData\Local\MocapForAll」を削除します。
+Delete "C:\Users\\[User name]\AppData\Local\MocapForAll" to reset all the settings
 
-MocapForAllが何らかの原因で起動しなくなった場合、設定をリセットすると起動することがあります。
+If MocapForAll does not launch for some reason, resetting the settings may solve the problem.
 
 # FAQ
-## カメラが認識されません
+## The camera does not work
 
-- [カメラ制御フレームワークの選択](#カメラ制御フレームワークの選択)で、UE4 media playerを選択します
-  - Image sizeから、異なるフォーマットを指定してみてください
-- カメラ制御フレームワークの選択で、Direct Showを選択します
-  - カメラの仕様に基づき、適切なImage sizeを指定してください
+- Select UE4 media player in [Select camera control framework](#select-camera-control-framework)
+  - Try selecting different formats in "Image size"
+- Select Direct Show in Select camera control framework
+  - Select proper image size based on the camera specification
 
-いずれでも動作しない場合、残念ですがMocapForAllでそのカメラは使用できません。
+If none of these work, unfortunately MocapForAll will not be able to use the camera.
 
-## 同機種のカメラ複数が認識されません
-同機種のカメラをPCに接続する場合、アプリ内のカメラ選択のプルダウン内に一部のカメラが表示されない（検出されない）問題がございます。その場合は表示されないカメラデバイスにレジストリエディタから任意のFriendlyNameを設定すると認識される可能性がございます。  
-FriendlyNameの設定・変更の方法はお使いの環境により異なりますので検索等で各自お調べください。レジストリの書換となりますのでバックアップを取るなど対策をお勧めいたします。  
+## Multiple cameras of the same model are not recognized
+When connecting multiple cameras of the same model to a PC, there is a problem that some of them are not displayed (not detected) in the pull-down of camera selection in the app. In that case, try setting an arbitrary FriendlyName from the registry editor to the camera device that is not displayed.  
+The method of setting / changing the FriendlyName differs depending on your environment, so please google it yourself. Since you are editing the registry, it is recommended to make a backup.  
 
-## 仮想カメラが認識されません
+## Virtual camera is not recognized
 
-OBSに標準で入っている仮想カメラは機能しないことがわかっています。OBS-VirtualCamプラグインをインストールし、[カメラ制御フレームワークの選択](#カメラ制御フレームワークの選択)で、Direct Showを選択してください。
+The default virtual camera in OBS does not work. Install [OBS-VirtualCam plugin](https://obsproject.com/forum/resources/obs-virtualcam.539/) and select Direct Show in [camera control framework](#select-camera-control-framework).
 
-## モノクロのカメラは使えますか
-いいえ、このアプリではモノクロのカメラは使用できません。RGBカメラをご使用ください。  
-## ARマーカが認識されません
+## Can I use a black-white camera?
+No, you can't use a monochrome camera with this app. Please use an RGB camera. 
+## AR marker is not recognized
 
-- カメラの画像が鏡像になっていないことを確認してください。
-- カメラの画像がARマーカに対してフォーカスが合っていることを確認してください。
-- カメラの画像内でARマーカが十分に大きく映っていることを確認してください。
-  - ARマーカのサイズを大きく印刷すると解決するかもしれません
-  - 外部パラメータのカメラ校正においては、[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を参照してください。
+- Make sure the camera image is not a mirror image.
+- Make sure the camera image is in focus on the AR marker.
+- Make sure the AR marker is large enough in the camera image.
+  - Printing a larger size of the AR marker may help
+  - For camera calibration of extrinsic parameters, see [If the marker cannot be read properly](#If-the-marker-cannot-be-read-properly) section.
 
-## 外部パラメータのカメラ校正がうまくいきません
+## Camera calibration of extrinsic parameters does not work
 
-[マーカをうまく読み取れない場合](#マーカをうまく読み取れない場合)を参照してください。
+See [If the marker cannot be read properly](#If-the-marker-cannot-be-read-properly) section.
 
-## カメラ校正をしてもモーションキャプチャができません
-- キャプチャ開始時点は人が真っすぐ立っている画像でなければ認識できません。カメラの設置状況に合わせてカメラ画像を適切に回転してください。
-- カメラ校正が完了した二つ以上のカメラから全身が映ることを確認してください。
-- 最終的なフレームレートが 4FPS 以下の場合、動作しません。[フレームレートを確認](#フレームレートの確認)してください。
+## It does not capture even after camera calibration
+- At the start of capture, only a person standing upright can be recognized. So, rotate the image appropriately according to the actual orientation of the camera.
+- Make sure that two or more cameras that have been calibrated can see your whole body.
+- It will not work if the final frame rate is below 4 fps. [Check the frame rate](#check-the-frame-rate).
 
-## 複数人のキャプチャに対応していますか？
-いいえ、現在のところ1名のみのトラッキングが可能です。そのためカメラには原則1名のみが映るようにしてください。  
-## VMTが動きません
+## Does it support capturing multi-person?
+No, currently only one person can be captured. Therefore, only one person should be shown on the camera.  
+## VMT doesn't work
 
-VMT Managerでエラーを確認してください。特に、[Room Matrixの設定](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/trouble/#room-matrix-is-not-set)がされているか確認してください。
+Check errors in VMT Manager. Especially, check if [Room Matrix](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/trouble/#room-matrix-is-not-set) is set.
 
-## VMTの動きがおかしいです
+## The motion of Virtual trackers are wrong
 
-[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)が適切にされているか確認してください。
+Make sure that the [alignment of coordinates between SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll) is correct.
 
-## シリアルナンバーの入力欄がありません
-最新のMocapForAllをインストールしてください。バージョン1.0以降からHMDのシリアルナンバー入力は不要です。  
-## MocapForAllと他のツールとの違い
+## There is no serial number input field
+Please install the latest MocapForAll. From version 1.0 and above, you do not need to input the HMD serial number.  
+## Difference between MocapForAll and others
 
-- OpenPose： 基本的な実装方針は近いですが、ライセンスが大きく異なります。OpenPoseは基本的に研究目的以外での使用ができません。
+- [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose/blob/master/doc/advanced/3d_reconstruction_module.md)： The basic idea is similar, but the licenses are very different. Basically, you can use OpenPose only for "ACADEMIC OR NON-PROFIT ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY"
 
   
 
-# 既知のバグ
-## RTX30xx シリーズで TensorRT モードが動作しません
+# Known issues
+## TensorRT mode does not work on RTX30xx series
 
+Use DirectML mode.
