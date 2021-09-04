@@ -65,7 +65,7 @@ Through [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTracke
 
 You can send the captured motion to UnrealEngine4, UnrealEngine5, or Unity for game development or video production.  
 Plugins for linking data directly to UE4, UE5, or Unity are available [here](https://booth.pm/ja/items/3026430).  
-In addition, as described in [Use in other apps via VMC protocol](#Use in other apps via VMC protocol), it is also possible to link by EVMC4U and VMC4UE using VMC Protocol.
+In addition, as described in [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol), it is also possible to link by EVMC4U and VMC4UE using VMC Protocol.
 
 ### Use in other apps via VMC protocol
 
@@ -182,7 +182,7 @@ RTX30** series is not supported.
 
 3. Select the required Appendix. See [Appendix](#Appendix-optional) for the contents.
 
-   To use "Appendix4_TensorRT_mode", see [Installation of TensorRT] (#Installation-of-TensorRT) and install the required software.
+   To use "Appendix4_TensorRT_mode", see [Installation of TensorRT](#Installation-of-TensorRT) and install the required software.
 
 4. Run MocapForAll from the Start menu or MocapForAll.exe in the installation path.
 
@@ -192,28 +192,28 @@ RTX30** series is not supported.
 
 ### Manual update
 
-1. Download and unzip (decompress) "MocapForAll_Full_vN.N.N.zip".
-2. Overwrite the old version of "MocapForAll_Full_vM.M.M" with "MocapForAll_Full_vN.N.N".
+1. Download and unzip "MocapForAll_Full_vN.N.N.zip".
+2. Overwrite the old version of "MocapForAll_Full_vM.M.M" with new "MocapForAll_Full_vN.N.N".
 
 ### Update by Network Installer
 
 Same as installation.
 
-If you wan to reduce the data size to download, please select only "Main Files" in "Select Components" screen without selecting "Appendix" and execute installation.   
+If you wan to reduce the data size to download, select only "Main Files" in "Select Components" screen without selecting "Appendix" and execute installation.   
 Since the installer does not delete files, the previous Appendix remains .  
 After that, Appendix will be treated as not installed on the "Select Components" screen of the installer, but this cause no problem.
 
 # How to use 1: Preparations to capture motion
 
 ## Get cameras
-You need webcams that can be connected to the PC with MocapForAll installed.  
+You need webcams that can be connected to the PC in which MocapForAll installed.  
 To use smartphones or tablets, use apps that turns your smartphones or tablets into webcams, such as [DroidCam](https://www.dev47apps.com/) or [Iriun](https://iriun.com/).   
 
 ### What kind of camera should I use?
 #### Webcams or smartphones
 There is no quantitative data on which is more accurate when using a webcam or smartphone. It is best to actually plug and test your device.  
 When using battery-powered equipment such as smartphones, be careful not to run out of battery.  
-For your information, all official videos of MocapForAll are taken using wirelessly connected Android smartphone and tablet, except those that state  wired cameras are used.
+For your information, all official videos of MocapForAll are taken using wirelessly connected smartphone and tablet, except those that state  wired cameras are used.
 
 #### Wired or wireless
 The delay of motion capture by MocapForAll mainly consists of the time it takes for the camera image to be transferred to the PC.
@@ -223,7 +223,7 @@ To use with VR devices, it is recommended to make the delay as small as possible
 #### FOV, frame rate, image size
 - The wider the **FOV**, the wider the space for motion capture. However, MocapForAll calculates the 3D position with a simple pinhole camera model, so if the image is distorted like a fisheye lens, the movement cannot be captured correctly. A camera with low distortion and a wide FOV is most suitable. Some people use 120 degree FOV cameras, and it seems they work very well.  
 - If the **frame rate** is low, that value can be a bottleneck in the frame rate of the capture. Considering the performance of your PC, get cameras with a higher frame rate than that of your desired capture result. The performance of MocapForAll itself is, using GTX1080Ti for example, about 60fps when MocapForAll is operated alone, and about 20fps when used with VR at the same time.   
-- **Image size** does not contribute much to the precision of the capture of body movement. About 640x480 pixels is enough. This is due to the pipeline of the image processing: firstly the image is cropped around the person in the image and then reduced to, for example, 256x256 pixel to input to the AI. However, when capturing hands and faces, the same processing is performed for small areas such as hands and faces, so the larger the image size (and resolution), the better the accuracy. We usually use cameras with image sizes around HD.
+- **Image size** does not contribute much to the precision of the capture of body movement. About 640x480 pixels is enough. This is due to the pipeline of the image processing: firstly the image is cropped around the person and then reduced to, for example, 256x256 pixel to input to the AI. However, when capturing hands and faces, the same processing is performed for small areas of hands and face, so the larger the image size (and resolution), the better the accuracy. We usually use cameras with image sizes around HD.
 
 ### Where should I put cameras?
 Put cameras where they can see your whole body as well as the following conditions are satisfied:
@@ -245,17 +245,17 @@ This is an example of our camera placement:
 
 By increasing the number of cameras, the occlusion is reduced, so it is expected to improve the accuracy. However, there is no quantitative data on this.    
 Since the CPU / GPU usage increases almost in proportion to the number of cameras, increasing the number of cameras will reduce the frame rate of the capture depending on the performance of your PC.  
-We recommend that you start with two cameras and consider adding more cameras if you find that occlusion cause problems.  
+We recommend that you start with two cameras and consider adding more if you find that occlusion cause problems.  
 
-（参考）  
-[Capture a person sitting in a chair - with 2 cameras](https://twitter.com/i/status/1397023364623998977)  
-[Capture a person sitting in a chair - with 4 cameras](https://twitter.com/i/status/1397121208257110019)  
+（Examples）  
+[Capturing a person sitting in a chair with 2 cameras](https://twitter.com/i/status/1397023364623998977)  
+[Capturing a person sitting in a chair with 4 cameras](https://twitter.com/i/status/1397121208257110019)  
 
 
 
 ## Calibrate cameras
 ### What is camera calibration?
-Camera calibration is the process of obtaining information about the relationship between positions in the camera image with positions in the real world. This section describes the concept of what you are doing with camera calibration and some tips.
+Camera calibration is the process of obtaining information about the relationship between the positions in the camera image and the positions in the real world. This section describes the concept of what you are doing with camera calibration and some tips for it.
 
 In camera calibration in MocapForAll, the following 2 types of information are obtained:
 
@@ -272,7 +272,7 @@ Mathematically, it is represented by a matrix that describes the relationship be
 
 ##### Notes on autofocus
 If you use a camera with autofocus, keep in mind that as the focus changes, the focal length changes, so the intrinsic parameter also changes.  
-In our experiences, it does not cause much problems when using regular webcams or mobile phones, but if high accuracy is not obtained, you may be need to suspect camera autofocus.  
+In our experiences, it does not cause much problems when using regular webcams or mobile phones, but if high accuracy is not obtained, you may be need to disable autofocus.  
 
 #### What is extrinsic parameters?
 Extrinsic parameters are **the position and the orientation of the camera in the real world**.  
@@ -298,7 +298,7 @@ In MocapForAll, there are 4 methods to get extrinsic parameters. Please note tha
 ### Preparation for camera calibration 1: Print AR markers
 In order to calibrate a camera, it is necessary to "find the positions of points in the camera image whose positions in the real world are known". To do that, you need to take pictures of the "specific images" described below with the camera that actually you are using, so that the application can calculate the before-mentioned camera information from the pictures.  
 
-In this section, we will print the specific images in preparation for camera calibration.
+In this section, we will print the "specific images" in preparation for camera calibration.
 
 #### Print the image for intrinsic parameter calibration
 We will use [this image](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/IntrinsicCalibration.png).  
@@ -312,7 +312,7 @@ The image differs depending on the [4 methods to get extrinsic parameters](#4-me
 Either way, the size does not have to be exact.
 
 1. Method using ChArUco board  
-    We will use [this image](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/ExtrinsicCalibration.png). Print this in a size of **A2 or larger**.  
+    We will use [this image](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/resources/calibration/ExtrinsicCalibration.png). Print this in **A2 or larger**.  
     You don't have a printer which can print A2? (Me too) Then, it is recommended to divide the image into two pieces, print them on two sheets of A3 paper, and tape them together.  
     ![Camera-Calibration-Extrinsic-Marker-Charuco](Camera-Calibration-Extrinsic-Marker-Charuco.jpg)  
     If you tape it on a cardboard like this so that it keeps in a clean flat state, you can continue to use it for a long time.  
@@ -324,7 +324,7 @@ Either way, the size does not have to be exact.
     We will use "diamondMarker0.png" and others in [this zip](https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/resources/calibration/DiamondMarkers.zip). Print them in A2 or larger in the same way as "1. Method using ChArUco board".  
     ![Camera-Calibration-Extrinsic-Marker-Diamond](Camera-Calibration-Extrinsic-Marker-Diamond.jpg)
 5. Method using human motion  
-    There is nothing to prepare.
+    There is nothing to print.
 
 
 
@@ -360,16 +360,16 @@ Somtimes it fails to change the image size. In that case, please close camera, w
 
 You can flip the image horizontally. Note that some cameras have a mirror image by default. If the image is a mirror image, the AR marker cannot be read.  
 
-You can rotate the image. At the start of capture, only an image in which a person is standing upright can be recognized, so rotate the image appropriately according to the actual orientation of the camera.
+You can rotate the image. At the start of capture, only a person standing upright can be recognized. So, rotate the image appropriately according to the actual orientation of the camera.
 
 
 #### Select camera control framework
-You can select the framework to use to control the camera by pressing the "▼" next to "Add camera" at the top of the MocapForAll window.    
+You can select the framework to control the camera by pressing the "▼" next to "Add camera" at the top of the MocapForAll window.    
 
  ![Camera-Add-Framework](Camera-Add-Framework.png)
 
-- **Direct show:** Microsoft's media framework. You can use the OBS-VirtualCam plugin.
-- **UE4 media player:** UE4's media framework. Better performance at high resolution. Some cameras don't work.
+- **Direct show:** Microsoft's media framework. You can use the OBS-VirtualCam plugin with this.
+- **UE4 media player:** UE4's media framework. Better performance at high resolution. Some cameras don't work with this.
 
 If the camera works with UE4 media player, it is recommended to use it. If it doesn't work, use Direct Show.
 
@@ -609,86 +609,83 @@ With the following settings, you can reduce the drawing on MocapForAll and reduc
 
 
 
-# 使い方２：キャプチャしたモーションの利用編
+# How to use 2: Export captured motion
 
-## VMTによるSteamVR連携
-gpsnmeajp様が作成した「[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)」と組み合わせて使用することで、MocapForAllでキャプチャした結果を仮想トラッカーとしてSteamVRで使用することができます。
-仮想トラッカーを用いることで、例えばVRChatでフルボディトラッキングを実現することができます。
+## Use in SteamVR via VMT
+You can use captured motion as virtual trackers in SteamVR by using "[Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/)" created by gpsnmeajp.    
 
-Virtual Motion Tracker は MocapForAll とは別のプログラムであることに注意してください。Virtual Motion Tracker と MocapForAll を一緒に利用して発生したいかなる問題についても、Virtual Motion Tracker の作成者様に問い合わせしないでください。
+Please note that Virtual Motion Tracker is a separated program from MocapForAll. DO NOT contact the author of Virtual Motion Tracker for any issues you encountered when using MocapForAll and Virtual Motion Tracker together.
 
-### Virtual Motion Trackerのインストール
+### Install Virtual Motion Tracker
 
-- Virtual Motion Tracker を [セットアップ手順](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/) の通りにインストールします。
-  - (準備中)　~~後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で[自動調整機能を使う場合](#自動調整機能を使う場合)は、Virtual Motion Trackerは MocapForAll向けに改造したバージョンを使用する必要があります。[こちらからダウンロード](https://github.com/KenjiAsaba/VirtualMotionTracker/releases)し、上記のセットアップ手順と同じ手順でインストールしてください。また、MocapForAllはv1.10以降を使用する必要があります。~~
-- 一部のアプリケーションでVMTを利用するには、[コントローラーバンディングの設定](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/advanced/#how-to-set-the-controller-bainding)を行う必要があります。
+- Follow the [setup procedure](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/setup/) of Virtual Motion Tracker.  
+  - (WIP)　~~If you [align automatically](#Align-automatically) the [coordinates of SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll), you need to install modified version of Virtual Motion Tracker for MocapForAll. [Download it from here](https://github.com/KenjiAsaba/VirtualMotionTracker/releases), and set it up in the same way above. Also, you need to use MocapForAll v1.10 or above.~~
+- Some application requires [settings of controller binding](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/advanced/#how-to-set-the-controller-bainding).
 
-### MocapForAllのVMT送信設定
+### MocapForAll's settings to send to VMT
 
 ![Settings-DataExport-VMT-SteamVR](Settings-DataExport-VMT-SteamVR.png)  
 
-- 「Settings > Data export > Destination IP address for VMT and VMC」を下記の通り設定します
-  - 送信先が同じPCの場合：「127.0.0.1」
-  - 送信先が別のPCの場合： 送信先のPCのIPアドレス（コマンドプロンプトを開いて、"ipconfig /all" で確認できます）
-- 「Settings > Data export > VMT protocol > Send tracking points」をオンにします
-- 「Settings > Data export > VMT protocol > Send tracking points」のポートを「39570」にします
-- 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の必要な箇所をオンにします
-  - 例えばVRChatで使用する場合は、「Pelvis」と「Feet」をオンにします
-    - 「Pelvis」と「Feet」については、それぞれの左横の「>」をクリックすると、仮想トラッカー位置のオフセットを調整できます。
+- Set "Settings > Data export > Destination IP address for VMT and VMC" as follows:
+  - If the destination is the same PC: "127.0.0.1"
+  - If the destination is another PC: IP address of the destination PC (You can check it by typing "ipconfig / all" in the command prompt)
+- Turn on "Settings > Data export > VMT protocol > Send tracking points"
+- Set the port of "Settings> Data export> VMT protocol> Send tracking points" to "39570".
+- Turn on the required parts under "Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent".
+  - For example, if you want to use it in VRChat, turn on "Pelvis" and "Feet"
+    - For "Pelvis" and "Feet", you can adjust the offset of the virtual tracker position by clicking the ">" on the left side of each.
 
-下記設定については、好みに応じてオンオフを決定してください。まずはオンで試し、動きにこだわりたい場合にオフを試すことをおすすめします。
+For the following settings, please decide on/off by your preference. We recommend that you try turning on first, and then try turning off if you are really serious about the motion.
 
-- 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」
+- "Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD"
 
-  - **オフ**にすると、各部位の実際のトラッキング位置が、そのまま各部位の仮想トラッカーの位置として使われます。
-    - ヘッドマウントディスプレイに対する、各部位の仮想トラッカーの位置情報の**遅延がそのまま見えてしまう**状態になります。  
-      (例えば歩き出しは、頭だけが先行し、残りの部位が後からついてくるような見た目になります)
-    - 後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で、**スケールと位置を適切に設定**する必要があります。
-      (スケールが一致していない場合、部屋の中での移動に応じてヘッドマウントディスプレイと各部位の水平方向の位置がずれます)
+  - When turned **off**, the actual tracking positions will be used as the positions of the virtual trackers.  
+    - The delay of the movements of the virtual trackers with respect to the head-mounted display will be **visible as it is**.  
+      (For example, when you start walking, it looks like only the head moves first and the rest moves later.)
+    - You **need to adjust the scale and the positions properly** in [Align coordinates of SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll) section described below.  
+      (If the scale is not set properly, the horizontal position of the virtual trackers relative to the HMD shifts as you move in the room.)
+  - When turned **off**, the relative positions of your head and the rest parts will be transformed to the relative positions of HMD and the virtual trackers.  
+    - The delay of the movements of the virtual trackers with respect to the HMD will be **less noticeable**.  
+      (For example, when you start walking, it looks like the rest part slides along with the head.)
+    - You **do not need to input precise number to the scale, and do not need to input the positions** in [Align coordinates of SteamVR and MocapForAll](#Align-coordinates-of-SteamVR-and-MocapForAll) section described below.  
 
-  - **オン**にすると、頭と各部位の相対位置が、ヘッドマウントディスプレイと各部位の相対位置に変換されて仮想トラッカーの位置に使われます。
-    - ヘッドマウントディスプレイに対して、各部位の仮想トラッカーの位置情報の**遅延が目立ちにくくなります**。  
-      (例えば歩き出しは、頭に連れて各部位が横滑りするような見た目になります)
-    - 後述の[SteamVRとMocapForAllの座標合わせ](#SteamVRとMocapForAllの座標合わせ)で、**スケールは適当でOK、位置の設定は不要**になります。
+### Align coordinates of SteamVR and MocapForAll
 
-### SteamVRとMocapForAllの座標合わせ
+The coordinate of the HMD and controller tracked by SteamVR and the coordinate of the body positions tracked by MocapForAll do not match as they are. You need to align them manually or automatically.
 
-SteamVRでトラッキングされているHMDおよびコントローラの座標系と、MocapForAllでトラッキングされている体の位置の座標系は、そのままでは一致しません。これらを一致させるよう、手動または自動で調整する必要があります。
+#### Align manually
 
-#### 手動で調整する場合
+- Preparation
+  - Click "Start capture" at the top of the MocapForAll window to start motion capture
+  - Put on your head-mounted display, quit apps running on SteamVR, including SteamVR Home, and make your virtual tracker visible on the SteamVR default screen.
 
-- 準備
-  - MocapForAll ウィンドウ上部の「Start capture」をクリックし、モーションのキャプチャを開始します。
-  - ヘッドマウントディスプレイを被り、SteamVR Homeを含むSteamVRで動いているアプリを終了し、SteamVRのデフォルト画面で仮想トラッカーを視認できる状態にします。
-
-- スケールの調整
-  - MocapForAllで
-    - 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の「Head」をオンにします。
-    - 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」をオフにします。
-  - 自分の目線の高さと、「Head」の仮想トラッカーの高さが一致するように、「Settings > Coordinates > Scale > Upper body」および「Settings > Coordinates > Scale > Lower body」の値を設定します。「Upper body」と「Lower body」は基本的に同じ値にします。
+- Adjust the scale
+  - In MocapForAll,
+    - Turn on "**Head**" under "Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent"
+    - Tunr **off** "Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD"
+  - Set the values of "Settings > Coordinates > Scale > Upper body" and "Lower body" so that the height of your eye level matches the height of the "Head" virtual tracker. "Upper body" and "Lower body" scales should basically have the same value.
   
-- 回転の調整
-  - MocapForAllで
-    - 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の「Feet」をオンにします。
-    - 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」をオンにします。
-  - 自分の足を前後に動かし、その動く向きが足元の「Feet」の仮想トラッカーの動く向きと一致するように、「Settings > Coordinates > Coord. rotation」の値を設定します。
+- Adjust the orientation
+  - In MocapForAll,
+    - Turn on "**Feet**" under "Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent"
+    - Tunr **on** "Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD"
+  - Move your foot back and forth and set the value of "Settings > Coordinates > Coord. rotation" so that the direction of the movement of "Foot" virtual tracker matches the direction of the actual movement of your foot.
   
-- 位置の調整
+- Adjust the position
 
-  - MocapForAllで
-    - 「Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent」の下の「Feet」をオンにします。
-    - 「Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD」をオフにします。
+  - In MocapForAll,
+    - Turn on "**Feet**" under "Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent"
+    - Tunr **off** "Settings > Data export > VMT protocol > Send tracking points > As relative position to HMD"
+- Set the value of "Settings > Coordinates > Origin position" so that the position of your feet matches the position of the virtual tracker of "Feet".
 
-  - 自分の足の位置と「Feet」の仮想トラッカーの位置が一致するよう、「Settings > Coordinates > Origin position」の値を設定します。
+#### Align automatically
 
-#### 自動調整機能を使う場合
+(WIP)  ~~As described in [Install Virtual Motion Tracker](#Install-Virtual-Motion-Tracker) section, you need to install [the modified version of Virtual Motion Tracker for MocapForAll](https://github.com/KenjiAsaba/VirtualMotionTracker/releases). Also, you need to use MocapForAll v1.10 or above.~~
 
-(準備中)  ~~[Virtual Motion Trackerのインストール](#virtual-motion-trackerのインストール)に記載の通り、この機能を使うには、Virtual Motion Trackerが[MocapForAll向けに改造したバージョン](https://github.com/KenjiAsaba/VirtualMotionTracker/releases)である必要があります。また、MocapForAllはv1.10以降を使用する必要があります。~~
-
-- ~~ヘッドマウントディスプレイを被り、SteamVRが起動している状態にします。~~
-- ~~SteamVRとMocapForAllの両方でトラッキングが成立する位置に立ちます。~~
-- ~~MocapForAllで、ウィンドウ上部の「Align coord. to VR」をクリックします。~~
-- ~~適当に歩き回ります。しばらくすると、自動的に「Settings > Coordinates」の値が更新され、SteamVRとMocapForAllの座標が一致した状態になります。~~
+- ~~Put on the head-mounted display and keep SteamVR running.~~
+- ~~Stand in a position where HMD is tracked by SteamVR and your body is tracked by MocapForAll.~~
+- ~~In MocapForAll, click "Align coord. To VR" at the top of the window.~~
+- ~~Walk around. After a while, the value of "Settings > Coordinates" will be updated automatically, and the coordinates of SteamVR and MocapForAll will be aligned.~~
 
 ![Settings-DataExport-VMT-SteamVR-Align](Settings-DataExport-VMT-SteamVR-Align.gif)　　
 
