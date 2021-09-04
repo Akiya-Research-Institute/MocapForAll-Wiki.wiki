@@ -684,7 +684,7 @@ The coordinate of the HMD and controller tracked by SteamVR and the coordinate o
 
 As described in [Install Virtual Motion Tracker](#Install-Virtual-Motion-Tracker) section, you need to install [the modified version of Virtual Motion Tracker for MocapForAll](https://github.com/KenjiAsaba/VirtualMotionTracker/releases). Also, you need to use MocapForAll v1.10 or above.
 
-- Close application which uses port 39571
+- Close application which uses port 39571 including VMT Manager.
 - Turn on "Settings > Data export > VMT protocol > Send tracking points"
 - Put on the head-mounted display and keep SteamVR running.
 - Stand in a position where HMD is tracked by SteamVR and your body is tracked by MocapForAll.
