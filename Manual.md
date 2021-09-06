@@ -139,9 +139,9 @@ RTX30** series is not supported.
 
 1. Install [CUDA 11.0.3](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)   
     Please note that the installer may fail to install the NVIDIA driver. In that case, please install the latest NVIDIA driver manually.    
-    <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/CUDA.png" alt="CUDA" style="zoom:80%;" />  
+    <img src="Install-TensorRT-CUDA.png" alt="CUDA" style="zoom:80%;" />  
 2. Download and unzip [cuDNN v8.0.2 (July 24th, 2020), for CUDA 11.0](https://developer.nvidia.com/rdp/cudnn-archive)  
-    <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/cuDNN.png" alt="cuDNN" style="zoom:50%;" />  
+    <img src="Install-TensorRT-cuDNN.png" alt="cuDNN" style="zoom:50%;" />  
 3. Overwrite the following folders  
     * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\bin
     * C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0\include
@@ -156,7 +156,7 @@ RTX30** series is not supported.
 4. Add an environment variable "CUDNN_PATH", and set its value to "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.0".  
 5. Download and unzip [TensorRT7.1.3.4](https://developer.nvidia.com/nvidia-tensorrt-7x-download)
     Note that a Nvidia account is required.  
-    <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/raw/main/images/TensorRT.png" alt="TensorRT" style="zoom:50%;" />  
+    <img src="Install-TensorRT.png" alt="TensorRT" style="zoom:50%;" />  
 
 6. Add the path of lib folder in that to the environment variable "PATH", for example "C:\Program Files\NVIDIA GPU Computing Toolkit\TensorRT-7.1.3.4\lib"  
 
@@ -237,7 +237,7 @@ It is recommended to place the camera at 45 degree left and right from the front
 If the capture target and the two cameras are positioned in a straight line, the accuracy tend to be poor because the depth information is insufficient.  
 This is an example of our camera placement:  
 
-  <img src="https://github.com/Akiya-Research-Institute/MocapForAll-Wiki/blob/main/images/camera_placing.png?raw=true" alt="カメラの設置位置" style="zoom: 50%;" />  
+  <img src="Camera-Placing.png" alt="カメラの設置位置" style="zoom: 50%;" />  
 
 
 
@@ -333,16 +333,16 @@ You need to measure the size of the actual printed image for extrinsic parameter
 The part to measure differs depending on the [4 methods to get extrinsic parameters](#4-methods-to-get-extrinsic-parameters) explained before.
 
 1. Method using ChArUco board  
-![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ChArUco_board_(default).png)   
+![Which_side_to_measure_-_ChArUco_board](Which_side_to_measure_-_ChArUco_board_(default).png)   
 Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **ChArUco board** [m]". The unit is meters.  
-![Which_side_to_measure_-_ChArUco_board](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Settings-Calibration.png)   
+![Which_side_to_measure_-_ChArUco_board](Settings-Calibration.png)   
 
 2. Method using ArUco cluster    
-![Which_side_to_measure_-_ArUco_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_ArUco_marker.png)  
+![Which_side_to_measure_-_ArUco_marker](Which_side_to_measure_-_ArUco_marker.png)  
 Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **ArUco marker** [m]". The unit is meters.
 
 3. Method using Diamond cluster  
-![Which_side_to_measure_-_Diamond_marker](https://raw.githubusercontent.com/Akiya-Research-Institute/MocapForAll-Wiki/main/images/Which_side_to_measure_-_Diamond_marker.png)  
+![Which_side_to_measure_-_Diamond_marker](Which_side_to_measure_-_Diamond_marker.png)  
 Put the value in "Settings > Calibration > Maker size (affects to coord. scale) > **Diamond marker** [m]". The unit is meters.
 
 4. Method using human motion  
