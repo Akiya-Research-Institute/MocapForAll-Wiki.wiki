@@ -147,7 +147,7 @@ For the RTX30 ** series, we only tested RTX3060Ti and RTX3070. Others are not te
 
 > (\*3: The versions for RTX30** series were provided by [漆原 鎌足](https://twitter.com/kamatari_san/status/1435536643901902852) san. Thank you!)   
 
-From now on, we will only explain the case of **other than RTX30\*\* series **. If you are using RTX30\*\* series, please read the versions as appropriate.
+From now on, we will only explain the case of **other than RTX30\*\* series**. If you are using RTX30\*\* series, please read the versions as appropriate.
 
 1. Install [CUDA 11.0.3](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)   
     Please note that the installer may fail to install the NVIDIA driver. In that case, please install the latest NVIDIA driver manually.    
