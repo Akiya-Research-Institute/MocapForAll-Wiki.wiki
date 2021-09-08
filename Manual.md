@@ -135,7 +135,7 @@ This section is only for enthusiasts who want to improve performance even by 1ms
 （Using GTX1080Ti in our dev env, TensorRT has better performance than DirectML by 1ms/frame/camera in Precision mode, for example.)    
 
 Requires an Nvidia GPU that supports CUDA, cuDNN, and TensorRT.    
-Please note that the versions of cuDNN and TensorRT are different for RTX30** series and others as shown below.  
+Please note that the versions of cuDNN and TensorRT are different for RTX30** series and others as shown below (\*3).  
 
 For the RTX30 ** series, we only tested RTX3060Ti and RTX3070. Others are not tested.
 
@@ -144,6 +144,8 @@ For the RTX30 ** series, we only tested RTX3060Ti and RTX3070. Others are not te
 | **CUDA**     | 11.0.3                                  | 11.0.3                                     |
 | **cuDNN**    | v8.0.2 (July 24th, 2020), for CUDA 11.0 | v8.0.5 (November 9th, 2020), for CUDA 11.0 |
 | **TensorRT** | 7.1.3.4 for CUDA 11.0                   | 7.2.2.3 for CUDA 11.0                      |
+
+> (\*3: The versions for RTX30** series were provided by [漆原 鎌足](https://twitter.com/kamatari_san/status/1435536643901902852) san. Thank you!)   
 
 From now on, we will only explain the case of **other than RTX30\*\* series **. If you are using RTX30\*\* series, please read the versions as appropriate.
 
