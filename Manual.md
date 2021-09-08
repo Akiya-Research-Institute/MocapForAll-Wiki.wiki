@@ -131,11 +131,21 @@ There are four types of Appendix as follows:
 ##### Installation of TensorRT
 <details>
 <summary>Details</summary>
-
 This section is only for enthusiasts who want to improve performance even by 1ms/frame.  
 （Using GTX1080Ti in our dev env, TensorRT has better performance than DirectML by 1ms/frame/camera in Precision mode, for example.)    
+
 Requires an Nvidia GPU that supports CUDA, cuDNN, and TensorRT.    
-RTX30** series is not supported.   
+Please note that the versions of cuDNN and TensorRT are different for RTX30** series and others as shown below.  
+
+For the RTX30 ** series, we only tested RTX3060Ti and RTX3070. Others are not tested.
+
+|              | Other than RTX30** series               | RTX30** series                             |
+| ------------ | --------------------------------------- | ------------------------------------------ |
+| **CUDA**     | 11.0.3                                  | 11.0.3                                     |
+| **cuDNN**    | v8.0.2 (July 24th, 2020), for CUDA 11.0 | v8.0.5 (November 9th, 2020), for CUDA 11.0 |
+| **TensorRT** | 7.1.3.4 for CUDA 11.0                   | 7.2.2.3 for CUDA 11.0                      |
+
+From now on, we will only explain the case of **other than RTX30\*\* series **. If you are using RTX30\*\* series, please read the versions as appropriate.
 
 1. Install [CUDA 11.0.3](https://developer.nvidia.com/cuda-11.0-update1-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)   
     Please note that the installer may fail to install the NVIDIA driver. In that case, please install the latest NVIDIA driver manually.    
