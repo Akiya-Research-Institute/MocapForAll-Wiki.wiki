@@ -648,7 +648,7 @@ Please note that Virtual Motion Tracker is a separated program from MocapForAll.
 - Set the port of "Settings> Data export> VMT protocol> Send tracking points" to "39570".
 - Turn on the required parts under "Settings > Data export > VMT protocol > Send tracking points > Tracking points to be sent".
   - For example, if you want to use it in VRChat, turn on "Pelvis" and "Feet"
-    - For "Pelvis" and "Feet", you can adjust the offset of the virtual tracker position by clicking the ">" on the left side of each.
+  - You can adjust the offset of the virtual tracker position by clicking the ">" on the left side of each.
 
 For the following settings, please decide on/off by your preference. We recommend that you try turning on first, and then try turning off if you are really serious about the motion.
 
