@@ -382,6 +382,7 @@ You can select the framework to control the camera by pressing the "▼" next to
 
 - **Direct show:** Microsoft's media framework. You can use the OBS-VirtualCam plugin with this.
 - **UE4 media player:** UE4's media framework. Better performance at high resolution. Some cameras don't work with this.
+- **Recorded video**: Use recorded video instead of camera. See [ Motion capture from recorded videos](#Motion-capture-from-recorded-videos).
 
 If the camera works with UE4 media player, it is recommended to use it. If it doesn't work, use Direct Show.
 
@@ -829,6 +830,26 @@ You can specify the names of facial morph targets if you are using VRM models.
 Delete "C:\Users\\[User name]\AppData\Local\MocapForAll" to reset all the settings
 
 If MocapForAll does not launch for some reason, resetting the settings may solve the problem.
+
+## Motion capture from recorded videos
+
+From v1.12, you can capture motion using recorded videos.
+
+### How to use
+
+- Select "Recorded video" from the "▼" next to "Add camera" at the top of the MocapForAll window.   
+- Press the "..." button and select the video file.  
+- After that, the usage is basically the same as a normal webcam.
+
+### Playback positions
+
+- The video will automatically loop.
+- The playback position of the video will return to the beginning of the video when you press "Start Capture".
+
+### Tips
+
+- It is recommended to separate the video files for intrinsic parameter calibration, extrinsic parameter calibration, and actual motion capture.
+- There is no function to analyze the videos and synchronize the movements between them, so it is necessary to edit the videos in advance so that the movements will be synchronized when they are played at the same time from the beginning. When recording videos, it is recommended to clarify the starting point with a clapperboard or the sound of clapping your hands.
 
 # FAQ
 ## The camera does not work
