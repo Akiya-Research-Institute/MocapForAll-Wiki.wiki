@@ -823,7 +823,7 @@ You can export bone transform and facial expression raw data to shared memory.
 
 The orientation and position of 15 bones are exported in the similar format as the Body data. The arrangement of bones is as follows.
 
-<img src="DataFormat-SharedMemory-Hand.png" alt="DataFormat-SharedMemory-Hand" style="zoom: 50%;" /> 
+<img src="DataFormat-SharedMemory-Hand.png" alt="DataFormat-SharedMemory-Hand" style="zoom: 33%;" /> 
 
 #### Face
 
@@ -873,7 +873,7 @@ You can specify the names of facial morph targets if you are using VRM models.
 
 ## Language
 
-- You can change the language in "Settings > General > Language". Currently, Japanese and English are supported.
+- You can change the language from the earth icon on the upper right corner of the window. Currently, Japanese, English, and French are supported.
 
 ## Reset all the settings
 
