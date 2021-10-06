@@ -1,25 +1,21 @@
 # Table of contents
 
 - [What is MocapForAll?](#What-is-MocapForAll)
-
 - [How to install MocapForAll](#How-to-install-MocapForAll)
-
 - [How to use 1: Preparations to capture motion](#How-to-use-1-Preparations-to-capture-motion)
   - [Get cameras](#Get-cameras)
   - [Calibrate cameras](#Calibrate-cameras)
   - [Settings on the app](#Settings-on-the-app)
-  
 - [How to use 2: Export captured motion](#How-to-use-2-Export-captured-motion)
   - [Use in SteamVR via VMT](#Use-in-SteamVR-via-VMT)
   - [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol-1)
   - [Save as BVH files](#Save-as-BVH-files)
   - [Use in UE4, UE5, Unity](#Use-in-UE4-UE5-Unity)
-
+  - [Export to shared memory](#Export-to-shared-memory)
 - [How to use 3: Other settings](#How-to-use-3-Other-settings)
-
 - [FAQ](#FAQ)
-
 - [Known issues](#Known-issues)
+- [Acknowledgements](Acknowledgements)
 
  
 
@@ -47,7 +43,9 @@ For examples, it runs at
 ### Cheap (JPY9999)
 An option for projects with limited budgets, such as indie games, indie films, or education.
 ## What you can do with MocapForAll
-You can output captured motion to the network via VMT protocol(\*1) and [VMC protocol](https://protocol.vmc.info/) in real time(\*2). Also, you can save the captured motion to files in BVH format.
+- You can output captured motion to the network via VMT protocol(\*1) and [VMC protocol](https://protocol.vmc.info/) in real time(\*2). 
+- You can save the captured motion to files in BVH format.
+- You can output captured motion to the shared memory in real time.
 
 > (\*1 The "VMT protocol" here refers to the [message format](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/api/#osc-protocol-osc) used in the communication of [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/). The official HP of Virtual Motion Tracker does not use the word "VMT protocol", but MocapForAll uses the word "VMT protocol" for convenience.)
 >
@@ -64,8 +62,10 @@ Through [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTracke
 ### Use in UnrealEngine4, UnrealEngine5, Unity
 
 You can send the captured motion to UnrealEngine4, UnrealEngine5, or Unity for game development or video production.  
-Plugins for linking data directly to UE4, UE5, or Unity are available [here](https://booth.pm/ja/items/3026430).  
-In addition, as described in [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol), it is also possible to link by EVMC4U and VMC4UE using VMC Protocol.
+
+- Plugins for linking data directly to UE4, UE5, or Unity are available [here](https://booth.pm/ja/items/3026430).  
+- As described in [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol), it is also possible to link by EVMC4U and VMC4UE using VMC Protocol.
+- A Unity sample to read data from the shared memory written by MocapForAll is available [here](https://github.com/Akiya-Research-Institute/MocapForAll-SharedMemory-Plugin-for-Unity).
 
 ### Use in other apps via VMC protocol
 
@@ -795,6 +795,56 @@ See the followings for how to use:
 - EVMC4U
   - Execute "0. Open Unity project" to "4. Let's play" of https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity/wiki/How-to-use#externalreceiverpack-easy
 
+
+
+## Export to shared memory
+
+You can export bone transform and facial expression raw data to shared memory.
+
+### Turn on writing to shared memory
+
+- Enable "Settings > Data export > Shared Memory > Export to shared memory"
+
+### Change the name of destination shared memory
+
+- Data will be written to the shared memory of the name specified in "Settings > Data export > Shared Memory > Names of shared memories"
+
+### Format of output data
+
+- The first 1 byte is a counter that is incremented by 1 each time the data is updated (after 255, it returns to 0).
+- The next 4 bytes are the int type value which describes the length of the remaining data in bytes.
+- The rest are array of 4-byte float values.
+
+#### Body
+
+![DataFormat-SharedMemory-Body](DataFormat-SharedMemory-Body.png)
+
+#### Hand
+
+The orientation and position of 15 bones are exported in the similar format as the Body data. The arrangement of bones is as follows.
+
+<img src="DataFormat-SharedMemory-Hand.png" alt="DataFormat-SharedMemory-Hand" style="zoom:60%;" /> 
+
+#### Face
+
+Only positions (no rotations) are exported for 468 face landmarks. The position is represented by a three-dimensional value with the XY coordinates in pixels in the camera image cropped to the area of the face and the Z coordinate of the same scale in the depth direction.
+
+<img src="C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\DataFormat-SharedMemory-Face1.png" alt="DataFormat-SharedMemory-Face1" style="zoom: 65%;" /> 
+
+Enlarge the image below to see where each landmark corresponds to your face.
+
+<img src="C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\DataFormat-SharedMemory-Face.jpg" alt="DataFormat-SharedMemory-Face" style="zoom: 10%;" /> 
+
+#### Eye
+
+In the same format as the Face data, the positions of 5 points for the iris and 71 points for the eyelid are exported.
+
+### Example for getting the value from shared memory
+
+Click [here](https://github.com/Akiya-Research-Institute/MocapForAll-SharedMemory-Plugin-for-Unity) for a sample project to read the transform data from shared memory with Unity and apply it to GameObjects.
+
+
+
 # How to use 3: Other settings
 ## Capture hand and face
 - Turn on "Settings > General > Capture hand" to capture finger movements
@@ -910,3 +960,9 @@ Please install the latest MocapForAll. From version 1.0 and above, you do not ne
 ## TensorRT mode does not work on RTX30xx series
 
 Use DirectML mode.
+
+
+
+# Acknowledgements
+
+We express our sincere thanks to Gonzales kévin, "Raybox41130" for the French translation.
