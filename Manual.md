@@ -823,17 +823,17 @@ You can export bone transform and facial expression raw data to shared memory.
 
 The orientation and position of 15 bones are exported in the similar format as the Body data. The arrangement of bones is as follows.
 
-<img src="DataFormat-SharedMemory-Hand.png" alt="DataFormat-SharedMemory-Hand" style="zoom:60%;" /> 
+<img src="DataFormat-SharedMemory-Hand.png" alt="DataFormat-SharedMemory-Hand" style="zoom: 50%;" /> 
 
 #### Face
 
 Only positions (no rotations) are exported for 468 face landmarks. The position is represented by a three-dimensional value with the XY coordinates in pixels in the camera image cropped to the area of the face and the Z coordinate of the same scale in the depth direction.
 
-<img src="C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\DataFormat-SharedMemory-Face1.png" alt="DataFormat-SharedMemory-Face1" style="zoom: 65%;" /> 
+<img src="DataFormat-SharedMemory-Face1.png" alt="DataFormat-SharedMemory-Face1" style="zoom: 65%;" /> 
 
 Enlarge the image below to see where each landmark corresponds to your face.
 
-<img src="C:\Users\AkiyaSouken\Documents\GitHub\MocapForAll-Wiki.wiki\DataFormat-SharedMemory-Face.jpg" alt="DataFormat-SharedMemory-Face" style="zoom: 10%;" /> 
+<img src="DataFormat-SharedMemory-Face.jpg" alt="DataFormat-SharedMemory-Face" style="zoom: 10%;" /> 
 
 #### Eye
 
