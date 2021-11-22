@@ -75,6 +75,7 @@ You can send the captured motion to various applications via the VMC protocol. T
 - Sending bones to [VSeeFace](https://www.vseeface.icu/), and receiving facial expression morphs from VSeeFace
 - Sending bones and facial expression morphs to [EVMC4U](https://github.com/gpsnmeajp/EasyVirtualMotionCaptureForUnity)
 - Sending bones and facial expression morphs to [VMC4UE](https://github.com/HAL9HARUKU/VMC4UE)
+- Sending bones to [VMC4B](https://tonimono.booth.pm/items/3432915)
 
 ### Export in BVH format
 
@@ -111,8 +112,8 @@ You can install MocapForAll [manually](#Manual-installation) or by using [networ
 
 #### Appendix (Optional)
 
- If you do not need the functions in Appendix, you can skip this step.  
-There are four types of Appendix as follows:
+If you do not need the functions in Appendix, you can skip this step.  
+There are four Appendix as follows:
 
 - Appendix1：Precision mode  
   Adds "Precision" mode for precise motion capture. Since the CPU / GPU usage is very high, it is not recommended to use with VR apps at the same time.
@@ -120,8 +121,9 @@ There are four types of Appendix as follows:
   Adds maps which use HDRI images from [HDRI Haven](https://hdrihaven.com).  
 - Appendix3：MetaHuman character  
   Adds a character created by Epic games' MetaHuman Creator. Used to test motion capture on MocapForAll.
-- Appendix4：TensorRT mode  
+- Appendix4：TensorRT mode (Deprecated)  
   Adds "GPU_TensorRT" mode which provides GPU acceleration on supported NVIDIA GPUs. As described below, CUDA, cuDNN, and TensorRT need to be installed. (In most cases, the standard "GPU_DirectML" mode will suffice.)
+  This feature is deprecated because the improvement of performance is often very small or sometimes negative, and whether it works depends on the user's environment.
 
 ##### How to install Appendix
 1. Download and unzip "AppendixN_xxxxx_yyyyy.zip".
@@ -133,9 +135,10 @@ There are four types of Appendix as follows:
 <summary>Details</summary>
 This section is only for enthusiasts who want to improve performance even by 1ms/frame.  
 （Using GTX1080Ti in our dev env, TensorRT has better performance than DirectML by 1ms/frame/camera in Precision mode, for example.)    
-
 Requires an Nvidia GPU that supports CUDA, cuDNN, and TensorRT.    
-Please note that the versions of cuDNN and TensorRT are different for RTX30** series and others as shown below (\*3).  
+Please note that the versions of cuDNN and TensorRT are different for RTX30** series and others as shown below (\*3).   
+
+If you are using RTX2080Ti, you might need to use cuDNN v8.0.5. Please try various combinations of the followings.
 
 For the RTX30 ** series, we only tested RTX3060Ti and RTX3070. Others are not tested.
 
@@ -225,11 +228,11 @@ To use smartphones or tablets, use apps that turns your smartphones or tablets i
 #### Webcams or smartphones
 There is no quantitative data on which is more accurate when using a webcam or smartphone. It is best to actually plug and test your device.  
 When using battery-powered equipment such as smartphones, be careful not to run out of battery.  
-For your information, all official videos of MocapForAll are taken using wirelessly connected smartphone and tablet, except those that state  wired cameras are used.
+For your information, all official videos of MocapForAll are taken using wirelessly connected smartphone and tablet, except those that state wired cameras are used.
 
 #### Wired or wireless
 The delay of motion capture by MocapForAll mainly consists of the time it takes for the camera image to be transferred to the PC.
-Wired cameras often have less delay than wireless cameras. Also, keep in mind that delays tend to increase when using apps that turn smartphones into webcams or virtual cameras.
+Wired cameras often have less delay than wireless cameras. Also, keep in mind that delays tend to be large when using apps that turn smartphones into webcams or virtual cameras.
 To use with VR devices, it is recommended to make the delay as small as possible.
 
 #### FOV, frame rate, image size
