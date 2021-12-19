@@ -616,7 +616,8 @@ With the following settings, you can reduce the drawing on MocapForAll and reduc
 
 - Select "**Empty**" character in "Settings > General > Character".
 - Select "**Minimum**" map in "Settings > General > Map".
-- Set small value (30% for example) and turn **on** "Settings > Performance > Set screen percentage to"
+- Set small value (30% for example) and turn **on** "Settings > Performance > Set screen percentage to",
+  or turn **off** "Settings > Performance > Render the viewport"
 
 #### Set the upper limit of frame rate
 
