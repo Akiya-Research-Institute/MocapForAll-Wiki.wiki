@@ -456,7 +456,7 @@ The procedure differs depending on the [4 methods to get extrinsic parameters](#
 
     In MocapForAll, select "**Human motion**" in "Settings > Calibration > Extrinsic calibration method".  
     Select "**GPU_DirectML**" in "Settings > General > Run DNN on" if your hardware support it. (If you have already installed the "GPU_TensorRT" mode in the Appendix, you can also use it.）  
-    Select "**Speed**" in "Settings > General > Prioirty on" if your PC's performance is enough for it. (If you have already installed the "Precision" mode in the Appendix, you can also use it.）  
+    Select "**Speed**" in "Settings > General > Capture body" if your PC's performance is enough for it. (If you have already installed the "Precision" mode in the Appendix, you can also use it.）  
 
     Click **"Start calibration" button at the top of the window**, and walk around on the floor where the cameras can see your whole body.  
     Your motion will be captured and the positions of your joints will be used to find the cameras relative positions.
@@ -475,7 +475,7 @@ In that case, you can **hang the marker on the wall to calibrate the camera and 
 Procedure:
 - Replace the word "on the floor" with "on the wall" and execute the calibration procedure.  
 - Select "**GPU_DirectML**" in "Settings > General > Run DNN on" if your hardware support it. (If you have already installed the "GPU_TensorRT" mode in the Appendix, you can also use it.）  
-  Select "**Speed**" in "Settings > General > Prioirty on" if your PC's performance is enough for it. (If you have already installed the "Precision" mode in the Appendix, you can also use it.）  
+  Select "**Speed**" in "Settings > General > Capture body" if your PC's performance is enough for it. (If you have already installed the "Precision" mode in the Appendix, you can also use it.）  
 - Click the "**Find Ground**" button at the top of the window and walk around where at least 2 cameras can see your whole body. After a while, the position of the floor level will be adjusted automatically.  
 
 ![Camera-Calibration-Extrinsic-Execution-FindGround](Camera-Calibration-Extrinsic-Execution-FindGround.gif)
@@ -604,7 +604,7 @@ When using a GPU, you have two options. TensorRT is difficult to install, takes 
 
 #### Speed mode
 
-From "Settings > General > Prioirty on", you can choose what to prioritize.
+From "Settings > General > Capture body", you can choose what to prioritize.
 
 - In many cases, "**Speed**" is recommended.
 - "Speed+" is recommended when using a PC with low performance such as a laptop PC or when using it together with a very heavy VR application.  
