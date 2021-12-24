@@ -906,7 +906,6 @@ Delete "C:\Users\\[User name]\AppData\Local\MocapForAll" to reset all the settin
 If MocapForAll does not launch for some reason, resetting the settings may solve the problem.
 
 
-
 ## Motion capture from recorded videos
 
 From v1.12, you can capture motion using recorded videos.
@@ -940,6 +939,13 @@ Example:
 
 ![App-Commandline-Args](C:/Users/AkiyaSouken/Documents/GitHub/MocapForAll-Wiki.wiki/App-Commandline-Args.png)  
 
+
+## Apply motion only to the upper body
+
+With the following settings, the motion will be applied only to the upper body of the character.
+- Turn off "Settings > General > Capture body > Apply to lower body".
+
+The lower body stops at the position of the last frame, so adjust the relative position of the upper and lower body with "Settings> Coordinates" if necessary.  
 
 
 # FAQ
