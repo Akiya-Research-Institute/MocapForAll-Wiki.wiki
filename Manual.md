@@ -937,7 +937,7 @@ From v1.13, you can execute a specific operation at startup by specifying the fo
 
 Example:
 
-![App-Commandline-Args](C:/Users/AkiyaSouken/Documents/GitHub/MocapForAll-Wiki.wiki/App-Commandline-Args.png)  
+![App-Commandline-Args](App-Commandline-Args.png)  
 
 
 ## Apply motion only to the upper body
