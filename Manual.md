@@ -88,7 +88,7 @@ You can save the captured motion as BVH files. It can be used with Blender etc.
 # How to install MocapForAll
 ## How to download
 ### Free trial version
-Free trial version is available on [BOOTH](https://akiya-souken.booth.pm/items/3026474) or [Steam](https://store.steampowered.com/app/1759710/MocapForAll/):  
+Free trial version is available on [BOOTH](https://akiya-souken.booth.pm/items/3026474) or [Steam](https://store.steampowered.com/app/1759710/MocapForAll/).  
 
 Before purchase, it is required to try free version and confirm that the software works without problems in your environment.   
 In the free version, there are limitations on data export functions.  
@@ -108,9 +108,8 @@ You need a pixiv account to purchase at BOOTH.
 Before purchase, please read and accept the terms and conditions from the following link.  
 https://store.steampowered.com//eula/1759710_eula_0
 
-## How to install
+## How to install from BOOTH
 You can install MocapForAll [manually](#Manual-installation) or by using [network installer](#Installation-by-Network-Installer) from BOOTH.  
-If you bought on Steam, you can just install by Steam client.  
 
 ### Manual installation
 
@@ -212,6 +211,8 @@ From now on, we will only explain the case of **other than RTX30\*\* series**. I
 
 5. If the "UE4 Prerequisites" installation screen is displayed, install it.
 
+If you bought on Steam, you can just install by Steam client.  
+
 ## How to update
 
 ### Manual update
@@ -226,6 +227,11 @@ Same as installation.
 If you wan to reduce the data size to download, select only "Main Files" in "Select Components" screen without selecting "Appendix" and execute installation.   
 Since the installer does not delete files, the previous Appendix remains .  
 After that, Appendix will be treated as not installed on the "Select Components" screen of the installer, but this cause no problem.
+
+## How to install and update from Steam
+You can just install and update using Steam client app.  
+Note that all [Appendix](#appendix-optional) are installed automatically.  
+You need to manually [install CUDA, cuDNN, and TensorRT](#installation-of-tensorrt) to use GPU acceleration by TensorRT.  
 
 # How to use 1: Preparations to capture motion
 
