@@ -44,7 +44,7 @@ For examples, it runs at
 - around 17 fps on Surface Pro 7 which does not have a dedicated GPU
 - 30 to 60 fps on GTX 1080 Ti
 
-### Cheap (JPY9999)
+### Cheap
 An option for projects with limited budgets, such as indie games, indie films, or education.
 ## What you can do with MocapForAll
 - You can output captured motion to the network via VMT protocol(\*1) and [VMC protocol](https://protocol.vmc.info/) in real time(\*2). 
@@ -63,9 +63,9 @@ By using these, you can do the followings, as well as  you can even create your 
 ### Use in SteamVR via Virtual Motion Tracker
 Through [Virtual Motion Tracker](https://gpsnmeajp.github.io/VirtualMotionTrackerDocument/), the capture motion can be used as virtual trackers in applications running on SteamVR.
 
-### Use in UnrealEngine4, UnrealEngine5, Unity
+### Use in Unreal Engine4, Unreal Engine5, Unity
 
-You can send the captured motion to UnrealEngine4, UnrealEngine5, or Unity for game development or video production.  
+You can send the captured motion to Unreal Engine4, Unreal Engine5, or Unity for game development or video production.  
 
 - Plugins for linking data directly to UE4, UE5, or Unity are available [here](https://booth.pm/ja/items/3026430).  
 - As described in [Use in other apps via VMC protocol](#Use-in-other-apps-via-VMC-protocol), it is also possible to link by EVMC4U and VMC4UE using VMC Protocol.
@@ -88,24 +88,29 @@ You can save the captured motion as BVH files. It can be used with Blender etc.
 # How to install MocapForAll
 ## How to download
 ### Free trial version
-Free trial version is available at BOOTH:  
-https://akiya-souken.booth.pm/items/3026474
+Free trial version is available on [BOOTH](https://akiya-souken.booth.pm/items/3026474) or [Steam](https://store.steampowered.com/app/1759710/MocapForAll/):  
 
 Before purchase, it is required to try free version and confirm that the software works without problems in your environment.   
-In this free version, there are limitations on data export functions.  
+In the free version, there are limitations on data export functions.  
 
 - Data sending via VMT protocol and VMC protocol stops and restarts every 10 seconds
 - Maximum frames in a BVH file is limited to 300
 
 ### Paid version
+#### Buy on BOOTH
 Before purchase, please read and accept the terms and conditions from the following link.  
 If you agree, you can get your purchase password and proceed to the purchase page at BOOTH.  
 https://vrlab.akiya-souken.co.jp/product#buy
 
 You need a pixiv account to purchase at BOOTH.
 
+#### Buy on [Steam](https://store.steampowered.com/app/1759710/MocapForAll/)
+Before purchase, please read and accept the terms and conditions from the following link.  
+https://store.steampowered.com//eula/1759710_eula_0
+
 ## How to install
-You can install MocapForAll [manually](#Manual-installation) or by using [network installer](#Installation-by-Network-Installer).  
+You can install MocapForAll [manually](#Manual-installation) or by using [network installer](#Installation-by-Network-Installer) from BOOTH.  
+If you bought on Steam, you can just install by Steam client.  
 
 ### Manual installation
 
