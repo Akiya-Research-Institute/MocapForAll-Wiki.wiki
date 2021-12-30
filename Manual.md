@@ -213,7 +213,7 @@ From now on, we will only explain the case of **other than RTX30\*\* series**. I
 
 If you bought on Steam, you can just install by Steam client.  
 
-## How to update
+## How to update from BOOTH
 
 ### Manual update
 
