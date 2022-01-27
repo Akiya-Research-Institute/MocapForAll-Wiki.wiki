@@ -1,3 +1,7 @@
+---
+# [Moved to new manual page](https://akiya-research-institute.github.io/MocapForAll-Manual/)
+---
+
 (Quick start guide which covers ["How to install"](#How-to-install-MocapForAll) section and ["How to use 1: Preparations"](#How-to-use-1-Preparations-to-capture-motion) section.)  
 
 [![Quick start guide at youtube](http://img.youtube.com/vi/SP72wWWFcHU/0.jpg)](http://www.youtube.com/watch?v=SP72wWWFcHU)
